@@ -5,7 +5,7 @@
     requesters never do (NFR-03).
 -->
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layouts/app :: layout(${@display.requestId(detail.request.id)}, 'admin-requests', ~{::main})}">
+      th:replace="~{layouts/app :: layout('Blood Request Details', 'admin-requests', ~{::main})}">
 <body>
 <main id="main" class="hl-page-content" th:with="r=${detail.request}">
 

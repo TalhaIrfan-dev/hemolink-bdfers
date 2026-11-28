@@ -107,8 +107,8 @@
                     </div></td>
                     <td data-label="">
                         <a class="hl-button hl-button-secondary hl-button-sm"
-                           th:href="@{/admin/blood-requests/{id}(id=${r.id})}"
-                           th:attr="aria-label=${'Open ' + @display.requestId(r.id)}">Open</a>
+                            th:href="@{/admin/blood-requests/{id}(id=${r.id})}"
+                            th:attr="aria-label=${'Open request ' + r.id}">Open</a>
                     </td>
                 </tr>
                 </tbody>
