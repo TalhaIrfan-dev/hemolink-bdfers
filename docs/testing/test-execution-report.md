@@ -15,7 +15,8 @@ This report records actual testing performed for HemoLink. Automated unit result
 | Test framework | JUnit 5 / Spring Boot Test / Mockito |
 | Database | MySQL 9.2, as shown in local test log |
 | Active profile | `local` |
-| Execution date recorded for automated tests | 28 November 2026 |
+| Execution date recorded for initial unit tests | 28 November 2026 |
+| Controller test batches completed | 29 November 2026 (user-confirmed) |
 | Manual system-test date | 29 November 2026 (conversation confirmation; exact session timestamps not separately recorded) |
 | Automated command | `.\mvnw.cmd test` (Windows PowerShell) |
 | Manual environment | Locally running HemoLink web application; browser/version and machine details not recorded |
@@ -24,38 +25,74 @@ The automated log showed connection to local `hemolink_db`. Do not infer browser
 
 ## 3. Automated Test Execution Summary
 
-| Run / ID | Test class | Level | Count | Result | Notes |
-|---|---|---|---:|---|---|
-| AUTO-UT-01 | `HemolinkApplicationTests` | Spring application-context test | 1 | PASS | Context loaded successfully. |
-| AUTO-UT-02 | `BloodCompatibilityTest` | Unit | 6 | PASS | Compatibility rules and null-input behavior. |
-| AUTO-UT-03 | `RequestStatusPolicyTest` | Unit | 17 | PASS | Request status transition policy. |
-| AUTO-UT-04 | `TrendCalculatorTest` | Unit | 10 | PASS | Trend period/date-bucket calculations. |
-| AUTO-UT-05 | `EligibilityAdvisorTest` | Unit | 19 | PASS | Eligibility advisory logic. |
-| AUTO-UT-06 | `DonorMatchingServiceTest` | Unit | 8 | PASS after correction | Notification mock setup corrected; retest user-confirmed. |
-| **Total** | **6 classes** | | **61** | **61 passed** | **0 failures, 0 errors, 0 skipped** |
+### 3.1 Unit and application-context tests
 
-### 3.1 Final Automated Summary
+| Run / ID | Test class | Count | Result | Notes |
+|---|---|---:|---|---|
+| AUTO-UT-01 | `HemolinkApplicationTests` | 1 | PASS | Application context loaded successfully. |
+| AUTO-UT-02 | `BloodCompatibilityTest` | 6 | PASS | Configured compatibility rules and null-input behavior. |
+| AUTO-UT-03 | `RequestStatusPolicyTest` | 17 | PASS | Request status transition policy. |
+| AUTO-UT-04 | `TrendCalculatorTest` | 10 | PASS | Trend period/date-bucket calculations. |
+| AUTO-UT-05 | `EligibilityAdvisorTest` | 19 | PASS | Advisory eligibility logic. |
+| AUTO-UT-06 | `DonorMatchingServiceTest` | 8 | PASS after correction | Notification mock setup corrected; retest user-confirmed. |
+| **Subtotal** | **6 classes** | **61** | **61 passed** | **0 failures, 0 errors, 0 skipped** |
 
-| Measure | Final result |
+### 3.2 Controller / Spring MVC tests
+
+The following controller tests use Spring MVC test slices (`@WebMvcTest` / MockMvc) to verify controller routes, model/redirect behavior, validation, and access restrictions. They are controller/web-layer tests; they do not by themselves prove full database or end-to-end integration.
+
+| Run / ID | Test class | Count | Main coverage | Result |
+|---|---|---:|---|---|
+| AUTO-MVC-01 | `AuthControllerTest` | 5 | Registration/login entry pages, authentication redirects, and access-denied response. | PASS (user-confirmed) |
+| AUTO-MVC-02 | `BloodRequestControllerTest` | 5 | Request form/list/details, valid submission, and close action. | PASS (user-confirmed) |
+| AUTO-MVC-03 | `DonorRequestControllerTest` | 4 | Donor request list and response/consent/donation-report actions. | PASS (user-confirmed) |
+| AUTO-MVC-04 | `DonorProfileControllerTest` | 5 | Donor profile display/update and availability update. | PASS (user-confirmed) |
+| AUTO-MVC-05 | `AccountControllerTest` | 5 | Account settings, profile update, password change, and validation. | PASS (user-confirmed) |
+| AUTO-MVC-06 | `AdminControllerTest` | 4 | Admin dashboard, access restriction, request queue, and trend response. | PASS (user-confirmed) |
+| AUTO-MVC-07 | `DonorAdminControllerTest` | 4 | Donor administration, access restriction, deactivation, and reactivation. | PASS (user-confirmed) |
+| AUTO-MVC-08 | `DonorAvailabilityControllerTest` | 3 | Donor availability summary page/data and unauthenticated access. | PASS (user-confirmed) |
+| AUTO-MVC-09 | `DonorHistoryControllerTest` | 2 | Donor donation-history page and unauthenticated access. | PASS (user-confirmed) |
+| AUTO-MVC-10 | `GuidanceSettingsControllerTest` | 3 | Guidance settings page/update and role restriction. | PASS (user-confirmed) |
+| AUTO-MVC-11 | `MatchingControllerTest` | 3 | Matching results, refresh action, and blocked refresh behavior. | PASS (user-confirmed) |
+| AUTO-MVC-12 | `NotificationControllerTest` | 4 | Notification list/filter, mark-all-read, and open/read behavior. | PASS (user-confirmed) |
+| **Subtotal** | **12 classes** | **47** | | **47 passed** |
+
+### 3.3 Cumulative automated result across confirmed batches
+
+| Measure | Result |
 |---|---:|
-| Test classes | 6 |
-| Tests executed | 61 |
-| Passed | 61 |
-| Failed assertions | 0 |
-| Errors | 0 |
-| Skipped | 0 |
-| Final build | BUILD SUCCESS (user-confirmed after correction) |
+| Unit/application-context test classes | 6 |
+| Controller/MVC test classes | 12 |
+| **Total automated test classes** | **18** |
+| Unit/application-context tests passed | 61 |
+| Controller/MVC tests passed | 47 |
+| **Total test methods passed across the recorded batches** | **108** |
+| Failed assertions in final confirmed batches | 0 |
+| Errors in final confirmed batches | 0 |
+| Skipped in final confirmed batches | 0 |
 
-### 3.2 Initial Run and Retest
+**Important execution qualification:** 108 is the cumulative total from separately executed and user-confirmed test batches. It is not a claim that one final `mvn test` command was run after all 18 classes were present. The latest eight-class controller batch ran 28 tests and was confirmed fully passed. A final full-suite run remains recommended after all test files are in the project.
+
+### 3.4 Controller batch history and corrections
 
 | Stage | Tests run | Passed | Failures | Errors | Result |
 |---|---:|---:|---:|---:|---|
-| Initial run | 61 | 59 | 0 | 2 | BUILD FAILURE |
-| Retest after mock setup correction | 61 | 61 | 0 | 0 | BUILD SUCCESS (user-confirmed) |
+| Initial eight-class batch | 28 | 22 | 0 | 6 | Test setup/rendering errors |
+| Retest after response-fixture corrections | 28 | 26 | 0 | 2 | Remaining Thymeleaf helper bean missing from test slices |
+| Final batch after importing application helper/configuration | 28 | 28 | 0 | 0 | PASS (user-confirmed) |
 
-The two initial errors occurred in `DonorMatchingServiceTest` because the mocked notification service returned `null` when `build(...)` had not been stubbed. The test setup was corrected to return a `Notification` object. This is classified as a test setup issue, not a confirmed production defect. See `defect-report.md`.
+The initial six errors were caused by null mocked view data being rendered by Thymeleaf. The remaining two errors were caused by the `display` helper bean not being included in the `@WebMvcTest` slices. Test fixtures and test-slice imports were corrected; production application code was not changed to address these test setup issues. See `defect-report.md`.
 
-### 3.3 Detailed Blood Compatibility Results
+### 3.5 Initial unit-test run and retest
+
+| Stage | Tests run | Passed | Failures | Errors | Result |
+|---|---:|---:|---:|---:|---|
+| Initial unit-test run | 61 | 59 | 0 | 2 | BUILD FAILURE |
+| Retest after notification mock correction | 61 | 61 | 0 | 0 | BUILD SUCCESS (user-confirmed) |
+
+The two initial errors occurred in `DonorMatchingServiceTest` because the mocked notification service returned `null` when `build(...)` had not been stubbed. The test setup was corrected to return a `Notification` object. This is a test setup issue, not a confirmed production defect.
+
+### 3.6 Detailed Blood Compatibility Results
 
 | Coverage | Expected behavior | Actual result | Status |
 |---|---|---|---|
@@ -159,8 +196,10 @@ Store evidence under `docs/testing/evidence/`. Use exact filenames. Current stat
 
 | Evidence ID | Filename | Evidence required | Status |
 |---|---|---|---|
-| AUTO-E01 | `AUTO-E01.png` | Final Maven output showing 61 tests, 0 failures, 0 errors, BUILD SUCCESS. | Pending upload |
-| AUTO-E02 | `AUTO-E02.png` | Test summary showing six classes and per-class counts, if available. | Pending upload |
+| AUTO-E01 | `AUTO-E01.png` | Final unit/application-context test output: 61 passed, 0 failures, 0 errors. | Pending upload |
+| AUTO-E02 | `AUTO-E02.png` | Per-class summary for the six unit/application-context test classes. | Pending upload |
+| AUTO-E03 | `AUTO-E03.png` | Final eight-class controller batch: 28 passed, 0 failures, 0 errors. | Pending upload |
+| AUTO-E04 | `AUTO-E04.png` | One full-suite run after all 18 classes are present. Capture only after execution. | Not yet executed |
 
 
 ### 5.2 System-Test Evidence
@@ -224,26 +263,28 @@ Store evidence under `docs/testing/evidence/`. Use exact filenames. Current stat
 - Keep the original evidence filename and ID stable.
 
 ## 6. Defects and Observations
-- Initial automated run: two errors in `DonorMatchingServiceTest` caused by an unstubbed Mockito notification-service mock returning `null`.
-- Test setup was corrected to return a `Notification`; user confirmed subsequent full run passed.
-- Classified as test setup issue, not a confirmed production defect; see `DEF-TEST-001`.
-- Application-context test confirms context loading only.
+- Initial unit-test run: two errors in `DonorMatchingServiceTest` caused by an unstubbed Mockito notification-service mock returning `null`; corrected and retested.
+- Initial controller batch: six rendering errors caused by null mocked view data. After realistic DTO/page fixtures were added, two errors remained because the `display` Thymeleaf helper was missing from two MVC test slices.
+- The `DisplayFormat` helper and its `TimeConfig` dependency were imported into those test slices; the final eight-class controller batch passed (28 passed, 0 failures, 0 errors).
+- These were test setup/configuration issues, not confirmed production application defects; see `DEF-TEST-001` to `DEF-TEST-003`.
+- Application-context and unit tests cover only their respective context/business logic; controller/MVC tests cover web-layer behavior.
 - Compatibility unit tests do not replace clinical cross-matching.
 - Ten manual scenarios are user-confirmed; screenshot evidence remains pending.
 - Do not infer that all FR/NFR requirements have passed from these selected tests.
 
 ## 7. Remaining Work Before D6 Closure
-1. Attach AUTO-E01 and retain the final Maven output.
-2. Execute/capture the ST-01 to ST-10 evidence register and update each evidence status/link.
-3. Complete the outstanding integration scenarios IT-01 to IT-04 or document why they are not applicable/not completed.
-4. Complete formal UAT with participant/date/tasks/feedback/outcome.
-5. Execute non-functional checks: performance target (5,000 donor records and 20 runs if still applicable), usability, responsive design, maintainability review, and browser compatibility.
-6. Review every functional test case and RTM mapping; distinguish PASS, PARTIAL, NOT RUN, FAIL and BLOCKED.
-7. Update defect report if new issues are found; retest corrections and retain evidence.
-8. Perform final evidence-link and document-consistency review.
+1. Run the full `.\mvnw.cmd test` suite after all 18 test classes are present; attach AUTO-E04 only after a successful run.
+2. Attach AUTO-E01 to AUTO-E03 terminal evidence and retain the relevant Maven outputs.
+3. Execute/capture the ST-01 to ST-10 evidence register and update each evidence status/link.
+4. Complete the outstanding integration scenarios IT-01 to IT-04 or document why they are not applicable/not completed.
+5. Complete formal UAT with participant/date/tasks/feedback/outcome.
+6. Execute non-functional checks: performance target (5,000 donor records and 20 runs if still applicable), usability, responsive design, maintainability review, and browser compatibility.
+7. Review every functional test case and RTM mapping; distinguish PASS, PARTIAL, NOT RUN, FAIL and BLOCKED.
+8. Update the defect report if new issues are found; retest corrections and retain evidence.
+9. Perform final evidence-link and document-consistency review.
 
 ## 8. Overall Status
-**Automated testing:** six classes, 61 tests, 61 passed, zero failures, zero errors, zero skipped (user-confirmed final run).  
+**Automated testing:** 18 classes and 108 tests passed across separately executed, user-confirmed batches (61 unit/application-context + 47 controller/MVC); zero failures/errors in the final runs. A single full-suite run after all classes were added is still pending.  
 **Manual system testing:** ST-01 to ST-10 reported passed by the user; screenshots pending.  
-**Defect record:** one test setup issue corrected and retested; no confirmed production application defect reported in these walkthroughs.  
+**Defect record:** three test setup/configuration issues corrected and retested; no confirmed production application defect reported in these walkthroughs.  
 **Deliverable 6:** still in progress until screenshot evidence, remaining integration/UAT/NFR work, and final traceability review are completed.

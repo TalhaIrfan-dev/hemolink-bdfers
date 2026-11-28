@@ -96,7 +96,7 @@ The project team is responsible for preparing and reviewing test cases, executin
 A deliverable must not be described as fully complete while required evidence or planned test activities remain outstanding.
 
 ## 10. Test Records and Evidence
-- `test-cases.md`: detailed test cases, including automated unit-test class register and manual ST-01 to ST-10 procedures.
+- `test-cases.md`: detailed functional/NFR cases, automated unit and controller test registers, and manual ST-01 to ST-10 procedures.
 - `requirements-traceability-matrix.md`: mapping from FR/NFR requirements to test cases and execution coverage.
 - `test-execution-report.md`: actual results, run summaries, evidence register, and outstanding work.
 - `defect-report.md`: defect log, correction, retest, and known limitations.
@@ -106,9 +106,9 @@ Evidence filenames must match the IDs in the execution report (for example, `ST0
 
 ## 11. Current Execution Snapshot
 As of 29 November 2026, the user confirmed:
-- Six automated test classes, 61 total tests, 61 passed, zero failures and zero errors after a test-mock setup correction.
+- Six unit/application-context test classes (61 tests) and twelve controller/MVC test classes (47 tests) were user-confirmed passed across separate batches; 108 cumulative automated tests.
 - Manual system scenarios ST-01 through ST-10 reported as passed.
 - Screenshots for these results have not yet been supplied in the evidence folder.
-- Formal UAT, remaining integration coverage, and non-functional verification are not established as complete.
+- A single full-suite run after all 18 classes were added, formal UAT, remaining service/repository integration coverage, and non-functional verification are not established as complete.
 
 See `test-execution-report.md` for the detailed and qualified record.

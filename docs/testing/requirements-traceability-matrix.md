@@ -41,7 +41,7 @@ This matrix links the HemoLink SRS requirements to the detailed test cases in `t
 | NFR-07 | Maintainability | TC-NFR07-01 | Not formally assessed |
 | NFR-08 | Compatibility | TC-NFR08-01 | Browser compatibility not run |
 
-## 3. Automated Test-Class Traceability
+## 3. Unit / Application-Context Test-Class Traceability
 
 | Automated test ID | Test class | Related requirement / behavior | Result |
 |---|---|---|---|
@@ -52,9 +52,28 @@ This matrix links the HemoLink SRS requirements to the detailed test cases in `t
 | AUTO-UT-05 | `EligibilityAdvisorTest` | FR-06 eligibility advisory logic | 19 passed |
 | AUTO-UT-06 | `DonorMatchingServiceTest` | FR-11 donor matching service behavior | 8 passed after test setup correction |
 
-**Automated total:** 61 tests, 61 passed, 0 failures, 0 errors, 0 skipped, based on user-confirmed final Maven result. This table maps class-level coverage; it does not claim all requirements listed in each row are fully verified.
+**Unit/application-context total:** 61 tests, 61 passed, 0 failures, 0 errors, 0 skipped (user-confirmed). This table maps class-level coverage; it does not claim all requirements listed in each row are fully verified.
 
-## 4. Manual System-Test Traceability
+## 4. Controller / Web-Layer Test Traceability
+
+| Test ID | Controller test class | Main related requirements / behavior | Result |
+|---|---|---|---|
+| AUTO-MVC-01 | `AuthControllerTest` | FR-01 to FR-03: registration/login entry, authentication redirects, access denied | 5 passed |
+| AUTO-MVC-02 | `BloodRequestControllerTest` | FR-07, FR-09, FR-19: request form, submission, listing/details, closure | 5 passed |
+| AUTO-MVC-03 | `DonorRequestControllerTest` | FR-14, FR-15, FR-18: donor request list, response, consent, donation report | 4 passed |
+| AUTO-MVC-04 | `DonorProfileControllerTest` | FR-04, FR-05, FR-06: profile, advisory display, availability | 5 passed |
+| AUTO-MVC-05 | `AccountControllerTest` | FR-20: account profile/password settings and validation | 5 passed |
+| AUTO-MVC-06 | `AdminControllerTest` | FR-03, FR-16, FR-17: admin dashboard, queue, trend and access restriction | 4 passed |
+| AUTO-MVC-07 | `DonorAdminControllerTest` | FR-03, FR-17: donor administration and role restriction | 4 passed |
+| AUTO-MVC-08 | `DonorAvailabilityControllerTest` | FR-05: availability summary page/data and access restriction | 3 passed |
+| AUTO-MVC-09 | `DonorHistoryControllerTest` | FR-18: donation-history page and access restriction | 2 passed |
+| AUTO-MVC-10 | `GuidanceSettingsControllerTest` | FR-06: administrator guidance settings and role restriction | 3 passed |
+| AUTO-MVC-11 | `MatchingControllerTest` | FR-11, FR-12, FR-19: matching results, refresh and blocked refresh | 3 passed |
+| AUTO-MVC-12 | `NotificationControllerTest` | FR-13: notification listing/filter/read actions | 4 passed |
+
+**Controller/MVC total:** 12 classes, 47 tests passed (user-confirmed across separate batches). These controller tests provide web-layer coverage; they do not establish complete database integration or full requirement verification.
+
+## 5. Manual System-Test Traceability
 
 | Scenario | Main workflow | Related SRS requirements | Reported result |
 |---|---|---|---|
@@ -69,23 +88,26 @@ This matrix links the HemoLink SRS requirements to the detailed test cases in `t
 | ST-09 | Account settings and requester/donor data isolation | FR-20, FR-21, FR-09 | PASS – user-confirmed; evidence pending |
 | ST-10 | Admin dashboard, request filtering/decisions, role access and queues | FR-03, FR-16, FR-17 | PASS – user-confirmed; evidence pending |
 
-## 5. Coverage Summary
+## 6. Coverage Summary
 
 | Coverage category | Count | Interpretation |
 |---|---:|---|
 | Functional requirements in SRS | 21 | All mapped to planned functional test cases |
 | Non-functional requirements in SRS | 8 | All mapped to planned NFR test cases |
 | Total SRS requirements | 29 | Mapping exists; mapping does not mean all requirements passed |
-| Automated test classes | 6 | 61 tests reported passed |
+| Unit/application-context test classes | 6 | 61 tests reported passed |
+| Controller/MVC test classes | 12 | 47 tests reported passed |
+| Total automated test classes | 18 | 108 tests passed across separately executed batches |
 | Manual system scenarios | 10 | User-confirmed passed; screenshot evidence pending |
 | Formal UAT scenarios | 3 | Planned; not yet executed/recorded |
 | Integration scenarios | 4 | Planned; not yet executed/recorded |
 
-## 6. Traceability Notes and Limitations
+## 7. Traceability Notes and Limitations
 - Test case IDs are maintained in `test-cases.md`; this matrix does not create alternative IDs.
 - `PASS – user-confirmed` means the user reported the behavior during the walkthrough; it is not the same as independently reviewed screenshot evidence.
 - A scenario can exercise only part of a requirement. Partial coverage is explicitly identified above.
-- Unit tests verify isolated logic and do not replace system, integration, or UAT.
+- Unit tests verify isolated logic; controller/MVC tests verify web-layer behavior. Neither replaces service/repository integration, system testing, or UAT.
+- The 108 automated passes are cumulative across separately executed batches; a single full-suite run after all test classes were added remains pending.
 - Blood compatibility tests verify configured software rules only; they do not replace clinical blood typing or hospital cross-matching.
 - Evidence IDs and attachment status are maintained in `test-execution-report.md`.
 - Update this matrix whenever a test is executed, blocked, failed, corrected, or newly added.

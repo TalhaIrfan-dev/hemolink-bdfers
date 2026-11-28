@@ -128,7 +128,16 @@ The following six automated test classes were executed. The individual method na
 
 **Automated total:** 6 classes, 61 test methods, 61 passed, 0 assertion failures, 0 errors, 0 skipped (user-confirmed final Maven run). These are automated test results, not proof that all end-to-end requirements pass.
 
-## 10. Manual System Test Scenarios (ST-01 to ST-10)
+## 10. Automated Controller / Web-Layer Test Register
+
+These tests use Spring MVC test slices and MockMvc. They verify controller-level behavior and selected view rendering; they are not a substitute for full service/repository integration tests.
+
+| Test ID | Test class | Count | Main coverage | Recorded result |
+|---|---|---:|---|---|
+| AUTO-MVC-01 | `AuthControllerTest` | 5 | Registration/login entry pages, authentication redirects, and access-denied response. | PASS (user-confirmed) |\n| AUTO-MVC-02 | `BloodRequestControllerTest` | 5 | Request form/list/details, valid submission, and close action. | PASS (user-confirmed) |\n| AUTO-MVC-03 | `DonorRequestControllerTest` | 4 | Donor request list and response/consent/donation-report actions. | PASS (user-confirmed) |\n| AUTO-MVC-04 | `DonorProfileControllerTest` | 5 | Donor profile display/update and availability update. | PASS (user-confirmed) |\n| AUTO-MVC-05 | `AccountControllerTest` | 5 | Account settings, profile update, password change, and validation. | PASS (user-confirmed) |\n| AUTO-MVC-06 | `AdminControllerTest` | 4 | Admin dashboard, access restriction, request queue, and trend response. | PASS (user-confirmed) |\n| AUTO-MVC-07 | `DonorAdminControllerTest` | 4 | Donor administration, access restriction, deactivation, and reactivation. | PASS (user-confirmed) |\n| AUTO-MVC-08 | `DonorAvailabilityControllerTest` | 3 | Donor availability summary page/data and unauthenticated access. | PASS (user-confirmed) |\n| AUTO-MVC-09 | `DonorHistoryControllerTest` | 2 | Donor donation-history page and unauthenticated access. | PASS (user-confirmed) |\n| AUTO-MVC-10 | `GuidanceSettingsControllerTest` | 3 | Guidance settings page/update and role restriction. | PASS (user-confirmed) |\n| AUTO-MVC-11 | `MatchingControllerTest` | 3 | Matching results, refresh action, and blocked refresh behavior. | PASS (user-confirmed) |\n| AUTO-MVC-12 | `NotificationControllerTest` | 4 | Notification list/filter, mark-all-read, and open/read behavior. | PASS (user-confirmed) |\n
+**Controller test total:** 12 classes, 47 tests passed across the recorded batches. The final eight-class batch accounted for 28 tests and was confirmed passed.
+
+## 11. Manual System Test Scenarios (ST-01 to ST-10)
 
 The ten scenarios below are the manual end-to-end walkthroughs reported by the user as passed. Detailed evidence files are still to be collected by the assigned team member. Each scenario must be executed against the running application; do not fabricate screenshots or mark a new execution as passed based solely on this document.
 
@@ -257,7 +266,7 @@ The ten scenarios below are the manual end-to-end walkthroughs reported by the u
 **Recorded result:** User confirmed all five checks passed. **Status:** PASS (user-confirmed; screenshot evidence pending).  
 **Evidence IDs:** ST10-E01 to ST10-E05.
 
-## 11. Integration Testing and UAT – Outstanding Register
+## 12. Integration Testing and UAT – Outstanding Register
 The recorded six automated classes do not establish that controller/repository/database integration tests have all been executed. The ten ST scenarios are user-confirmed manual system tests, not a substitute for formal UAT.
 
 | Test ID | Type | Scenario | Expected result | Actual result | Status |
@@ -270,7 +279,7 @@ The recorded six automated classes do not establish that controller/repository/d
 | UAT-02 | UAT | Representative donor reviews request, health advisory, response and consent. | Participant completes tasks and feedback is recorded. | | NOT RUN / participant evidence pending |
 | UAT-03 | UAT | Administrator manages request and donor records. | Participant completes tasks and feedback is recorded. | | NOT RUN / participant evidence pending |
 
-## 12. Execution Status Legend
+## 13. Execution Status Legend
 - **PASS:** executed and passed; source of confirmation/evidence must be stated.
 - **FAIL:** executed and did not meet expected result; create defect record.
 - **PARTIAL:** some but not all expected behavior has been confirmed.
