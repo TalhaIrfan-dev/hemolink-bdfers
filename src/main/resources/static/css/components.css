@@ -281,3 +281,23 @@
     .hl-legend-list { width: 100%; }
     .hl-chart-wrap { height: 240px; }
 }
+
+
+/* Donation records nested under the request timeline's Donations stage. */
+.hl-timeline-donations {
+    display: grid;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0 0 0 16px;
+    color: var(--hl-muted);
+    font-size: 12px;
+}
+.hl-timeline-donations li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: baseline;
+}
+.hl-timeline-donations strong {
+    color: var(--hl-text);
+}
