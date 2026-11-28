@@ -57,3 +57,19 @@ This matrix links the requirements in the HemoLink SRS to the planned test cases
 - Actual results, pass/fail status, and evidence will be added after test execution.
 - If a requirement or test case changes, this matrix must also be updated.
 
+
+
+## 5. Execution Coverage Update – 28 November 2026
+
+The following requirements have been exercised in the user-confirmed manual system tests:
+
+| Requirement ID | Related test case(s) | System-test scenario | Reported result |
+|---|---|---|---|
+| FR-06 | TC-FR06-02 | ST-03 – Not Advised eligibility guidance and acknowledgement | PASS |
+| FR-11 | TC-FR11-01, TC-FR11-02 | ST-01 – Critical immediate matching; ST-02 – Normal matching after approval | PASS |
+| FR-12 | TC-FR12-01 | ST-01 – Anonymous matching results | PASS |
+| FR-13 | TC-FR13-01 | ST-01 and ST-02 – Donor notifications at the correct workflow stage | PASS |
+| FR-14 | TC-FR14-01, TC-FR14-02 | ST-03 – Health-check advisory, acceptance, decline, and duplicate-response prevention | PASS |
+| FR-15 | TC-FR15-01 | ST-01 – Contact details hidden before donor response/consent | PASS |
+
+**Important:** These are user-confirmed system-test results, not a claim that all test cases for the listed requirements have passed. FR-15 consent-based disclosure after acceptance, and contact revocation scenarios, remain to be tested. Evidence screenshots for ST-01 to ST-03 are pending. The planned test-case totals above remain unchanged; execution status must not be inferred for untested cases.

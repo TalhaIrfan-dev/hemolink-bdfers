@@ -111,6 +111,14 @@
                         <div class="hl-timeline-detail" th:if="${step.detail != null}" th:text="${step.detail}">Detail</div>
                         <div class="hl-timeline-time" th:if="${step.time != null}" th:text="${@display.dateTime(step.time)}">26 Nov 2026, 10:00</div>
                         <div class="hl-timeline-time" th:if="${step.time == null and step.stateName == 'current'}">In progress</div>
+                        <ul class="hl-timeline-donations" th:if="${!#lists.isEmpty(step.donations)}">
+                            <li th:each="donation : ${step.donations}">
+                                <strong th:text="${donation.outcome}">Completed</strong>
+                                <span th:text="${donation.units + ' unit(s)'}">1 unit</span>
+                                <span th:if="${donation.date != null}"
+                                      th:text="${#temporals.format(donation.date, 'dd MMM yyyy')}">28 Nov 2026</span>
+                            </li>
+                        </ul>
                     </div>
                 </li>
             </ol>

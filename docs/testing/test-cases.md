@@ -12,7 +12,7 @@ This document contains the planned test cases for HemoLink. The test case IDs ma
 | TC-FR01-02 | FR-01 | Register with missing or already-registered details. | Registration is rejected with a suitable validation message. |  |  |
 | TC-FR02-01 | FR-02 | Log in with valid credentials, then log out. | User is logged in and can log out successfully. |  |  |
 | TC-FR02-02 | FR-02 | Log in with incorrect credentials. | Login is rejected with a generic error message. |  |  |
-| TC-FR03-01 | FR-03 | Regular user attempts to open an administrator-only page. | Access is denied. |
+| TC-FR03-01 | FR-03 | Regular user attempts to open an administrator-only page. | Access is denied. |  |  |
 | TC-FR03-02 | FR-03 | Administrator opens an authorized admin page; regular user opens their own dashboard. | Each user can access the pages allowed for their role. |  |  |
 
 ## 2. Donor Profile and Eligibility
@@ -24,7 +24,7 @@ This document contains the planned test cases for HemoLink. The test case IDs ma
 | TC-FR05-01 | FR-05 | Change donor availability to Available. | Availability is updated and reflected in the profile. |  |  |
 | TC-FR05-02 | FR-05 | Change donor availability to Unavailable and check matching. | Donor is not included in new matching results. |  |  |
 | TC-FR06-01 | FR-06 | Submit health information that meets the configured advisory guidance. | System displays the applicable advisory result and explanation. |  |  |
-| TC-FR06-02 | FR-06 | Submit information that produces Not Advised or Requires Review. | System displays the advisory result; it does not automatically prevent matching or acceptance. |  |  |
+| TC-FR06-02 | FR-06 | Submit information that produces Not Advised or Requires Review. | System displays the advisory result; it does not automatically prevent matching or acceptance. | System displayed Not Advised; donor acknowledged the advisory and was allowed to continue with the response. | PASS (user-confirmed system test; ST-03) |
 
 ## 3. Blood Requests and Matching
 
@@ -38,21 +38,21 @@ This document contains the planned test cases for HemoLink. The test case IDs ma
 | TC-FR09-02 | FR-09 | User attempts to access another user's request or perform a disallowed status change. | Unauthorized access or invalid status change is rejected. |  |  |
 | TC-FR10-01 | FR-10 | Check matching using a compatible blood group. | Compatibility is identified according to the project's documented blood-group rules. |  |  |
 | TC-FR10-02 | FR-10 | Check matching using an incompatible blood group. | Incompatible donor is not included. |  |  |
-| TC-FR11-01 | FR-11 | Submit a Critical request with eligible active and available donor records. | Matching starts immediately without waiting for admin approval. |  |  |
-| TC-FR11-02 | FR-11 | Submit a Normal request and leave it Pending. | Matching and donor responses remain unavailable until admin approval. |  |  |
+| TC-FR11-01 | FR-11 | Submit a Critical request with eligible active and available donor records. | Matching starts immediately without waiting for admin approval. | Critical request was created with the correct status; compatible active donors appeared immediately without admin approval. | PASS (user-confirmed system test; ST-01) |
+| TC-FR11-02 | FR-11 | Submit a Normal request and leave it Pending. | Matching and donor responses remain unavailable until admin approval. | Normal request remained Pending; matching and donor notification were absent before approval. After admin approval, matching started and donor notification was received. | PASS (user-confirmed system test; ST-02) |
 | TC-FR11-03 | FR-11 | Check matching with unavailable, deactivated, or advisory Not Advised donors. | Unavailable and deactivated donors are excluded; advisory result alone does not exclude an otherwise matching donor. |  |  |
-| TC-FR12-01 | FR-12 | Requester views matching results for their own request. | Match counts and response counts are displayed without donor names or contact details. |  |  |
+| TC-FR12-01 | FR-12 | Requester views matching results for their own request. | Match counts and response counts are displayed without donor names or contact details. | Requester viewed anonymous matching results; donor identity and contact information remained hidden before acceptance/consent. | PASS (user-confirmed system test; ST-01) |
 | TC-FR12-02 | FR-12 | Open another user's results or check a request with no matches. | Private results are denied; own request shows a clear no-match message when applicable. |  |  |
 
 ## 4. Notifications, Responses, and Contact Privacy
 
 | Test Case ID | Requirement | Test description / input | Expected result | Actual result | Status |
 |---|---|---|---|---|---|
-| TC-FR13-01 | FR-13 | Generate a matching or request-related event. | Relevant user receives the correct in-app notification. |  |  |
+| TC-FR13-01 | FR-13 | Generate a matching or request-related event. | Relevant user receives the correct in-app notification. | Matched donor received an in-app notification for the Critical request; for the Normal request, notification was withheld while Pending and delivered after approval. | PASS (user-confirmed system tests; ST-01 and ST-02) |
 | TC-FR13-02 | FR-13 | Open a notification, mark all as read, and attempt to access another user's notification. | Own notification is marked read; unread count updates; another user's notification is inaccessible. |  |  |
-| TC-FR14-01 | FR-14 | Matched donor completes the health-check form and accepts a request. | Advisory guidance is shown and the response is recorded. |  |  |
-| TC-FR14-02 | FR-14 | Donor attempts acceptance without required health-check acknowledgement, or submits a second response. | Required acknowledgement is enforced and duplicate response is rejected. |  |  |
-| TC-FR15-01 | FR-15 | Requester views donor contact details before donor acceptance and consent. | Contact details remain hidden. |  |  |
+| TC-FR14-01 | FR-14 | Matched donor completes the health-check form and accepts a request. | Advisory guidance is shown and the response is recorded. | Health-check form displayed Not Advised; donor acknowledged the advisory and acceptance was recorded. | PASS (user-confirmed system test; ST-03) |
+| TC-FR14-02 | FR-14 | Donor attempts acceptance without required health-check acknowledgement, or submits a second response. | Required acknowledgement is enforced and duplicate response is rejected. | Not Advised acknowledgement was required to proceed; a second response for the same donor-request match was prevented. | PASS (user-confirmed system test; ST-03) |
+| TC-FR15-01 | FR-15 | Requester views donor contact details before donor acceptance and consent. | Contact details remain hidden. | Requester saw anonymous matching results and could not see donor identity/contact details before donor response and consent. | PASS (user-confirmed system test; ST-01) |
 | TC-FR15-02 | FR-15 | Donor accepts and explicitly consents to sharing contact details. | Contact details become visible only to the requester of that request. |  |  |
 | TC-FR15-03 | FR-15 | Request is closed/rejected/fulfilled or donor is deactivated after contact sharing. | Contact details become inaccessible again; disclosure record remains available to authorized administration. |  |  |
 

@@ -77,7 +77,75 @@ The initial Maven output is retained as evidence of the two test errors. The fin
 - Blood compatibility unit tests verify the application's predefined lookup rules only. They do not replace clinical blood typing or hospital cross-matching.
 - The current automated tests cover selected business logic and application startup; they do not establish that every SRS requirement has passed system testing.
 
-## 6. Remaining Work
+## 6. System Testing – User-Confirmed Results
+
+The following end-to-end checks were performed manually in the locally running HemoLink application. Results are based on the user's direct confirmations during the test walkthrough. Screenshots were requested as evidence but have not yet been supplied in this report; evidence status is therefore pending.
+
+### 6.1 ST-01 – Critical Blood Request and Immediate Donor Matching
+
+| Check | Actual result reported | Status |
+|---|---|---|
+| Submit Critical blood request | Request submitted successfully. | PASS |
+| Verify request status | User confirmed the displayed status was correct. | PASS |
+| Verify immediate matching | Compatible active donors appeared immediately. | PASS |
+| Verify donor notification | Matched donor received an in-app notification. | PASS |
+| Verify anonymous matching results | Requester saw matching results without donor identity/contact details. | PASS |
+| Verify no admin approval delay | Matching worked without waiting for admin approval. | PASS |
+
+**Overall result:** PASS (user-confirmed).
+
+### 6.2 ST-02 – Normal Blood Request and Admin Approval
+
+| Check | Actual result reported | Status |
+|---|---|---|
+| Submit Normal blood request | Request submitted successfully. | PASS |
+| Verify initial status | Request displayed Pending. | PASS |
+| Verify matching before approval | Matching was not started while Pending. | PASS |
+| Verify notification before approval | Donor did not receive a notification while Pending. | PASS |
+| Approve request as administrator | Administrator approved the request; status displayed Approved. | PASS |
+| Verify matching after approval | Compatible donor matching started after approval. | PASS |
+| Verify notification after approval | Donor received the notification after approval. | PASS |
+
+**Overall result:** PASS (user-confirmed).
+
+### 6.3 ST-03 – Donor Response and Eligibility Advisory
+
+| Check | Actual result reported | Status |
+|---|---|---|
+| Open donor response workflow | Health-check form was available before acceptance. | PASS |
+| Submit health-check information | System displayed Not Advised. | PASS |
+| Verify advisory acknowledgement | Donor could acknowledge the warning and proceed. | PASS |
+| Verify acceptance | Donor acceptance was recorded successfully. | PASS |
+| Verify decline | A donor decline was recorded successfully. | PASS |
+| Verify duplicate response prevention | A second response for the same donor-request match was prevented. | PASS |
+
+**Overall result:** PASS (user-confirmed).
+
+### 6.4 System-Test Evidence Register
+
+| Evidence ID | Required screenshot / evidence | Status |
+|---|---|---|
+| ST01-E01 | Critical request submission / confirmation | Pending upload |
+| ST01-E02 | Critical request status | Pending upload |
+| ST01-E03 | Critical matching results (anonymous) | Pending upload |
+| ST01-E04 | Donor in-app notification for Critical request | Pending upload |
+| ST02-E01 | Normal request submission | Pending upload |
+| ST02-E02 | Normal request Pending status | Pending upload |
+| ST02-E03 | No matching while Pending | Pending upload |
+| ST02-E04 | No donor notification while Pending | Pending upload |
+| ST02-E05 | Administrator approval / Approved status | Pending upload |
+| ST02-E06 | Matching after approval | Pending upload |
+| ST02-E07 | Donor notification after approval | Pending upload |
+| ST03-E01 | Donor health-check form | Pending upload |
+| ST03-E02 | Not Advised eligibility guidance | Pending upload |
+| ST03-E03 | Acknowledgement and continue action | Pending upload |
+| ST03-E04 | Accepted donor response | Pending upload |
+| ST03-E05 | Declined donor response | Pending upload |
+| ST03-E06 | Duplicate response prevention message/result | Pending upload |
+
+**Evidence note:** PASS statuses record the user's reported observations. Attach corresponding screenshots before final submission. Do not describe pending screenshots as already captured or attached.
+
+## 7. Remaining Work
 
 The following planned tests have not yet been recorded as executed:
 
@@ -89,7 +157,7 @@ The following planned tests have not yet been recorded as executed:
 - Performance verification against the SRS target using 5,000 donor records and 20 matching runs.
 - Recording actual results and evidence for the remaining planned test cases.
 
-## 7. Evidence
+## 8. Evidence – Automated Tests
 
 | Evidence ID | Evidence | Status |
 |---|---|---|
@@ -101,4 +169,4 @@ Evidence should show the command, test count, failures/errors, and build result.
 
 ---
 
-**Status:** Six automated test classes have been executed. The user confirmed that all 61 tests passed after correcting the donor matching test setup. Full Deliverable 6 execution remains in progress.
+**Status:** Six automated test classes and three user-confirmed system-test scenarios have been executed. The user confirmed that all 61 tests passed after correcting the donor matching test setup. Screenshot evidence for ST-01 to ST-03, further system tests, integration tests, UAT, and non-functional testing remain outstanding. Full Deliverable 6 execution remains in progress.

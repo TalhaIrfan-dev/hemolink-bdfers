@@ -14,7 +14,7 @@ This document records defects and test-related issues discovered during test exe
 | Fixed test-related issues | 1 |
 | Retested successfully | 1 |
 
-These counts apply only to the automated tests recorded in `test-execution-report.md`. They do not mean the complete application is defect-free.
+These counts describe the automated-test issue log. The three manual system-test scenarios ST-01 to ST-03 have also been reported as passing by the user; no additional defect was reported during those walkthroughs. Their screenshot evidence is still pending, and these results do not mean the complete application is defect-free.
 
 ## 3. Defect Log
 
@@ -55,7 +55,14 @@ The user confirmed that the complete Maven test run passed after the correction.
 
 This was an issue in the test setup, not a confirmed defect in the production application. It is retained in this report because it caused the initial automated test run to fail and required correction before the tests could pass.
 
-## 5. Known Limitations / Pending Verification
+## 5. System-Test Observations
+
+- ST-01 (Critical request and immediate donor matching), ST-02 (Normal request and admin approval), and ST-03 (donor response and eligibility advisory) were reported as passing by the user during manual walkthroughs.
+- No new application defect was reported during these three walkthroughs.
+- These observations are based on user confirmation; supporting screenshots have not yet been attached to the report.
+- Continue defect logging if later system, integration, UAT, or non-functional tests reveal failures.
+
+## 6. Known Limitations / Pending Verification
 
 - The six automated test classes currently recorded cover application-context loading and selected business logic.
 - Controller and repository integration behavior, role-based access, notifications in complete workflows, and end-to-end user journeys still require further testing.
