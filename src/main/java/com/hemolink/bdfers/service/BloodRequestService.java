@@ -3,6 +3,7 @@ package com.hemolink.bdfers.service;
 import com.hemolink.bdfers.dto.request.BloodRequestRequest;
 import com.hemolink.bdfers.dto.response.MyRequestsView;
 import com.hemolink.bdfers.dto.response.RequestDetailView;
+import com.hemolink.bdfers.dto.response.TimelineDonation;
 import com.hemolink.bdfers.dto.response.TimelineEntry;
 import com.hemolink.bdfers.dto.response.TimelineEntry.State;
 import com.hemolink.bdfers.entity.AppUser;
@@ -235,8 +236,11 @@ public class BloodRequestService {
         List<TimelineEntry> timeline = new ArrayList<>();
         RequestAdminStatus status = request.getAdminStatus();
         boolean critical = request.getUrgency() == RequestUrgency.CRITICAL;
+        boolean rejected = status == RequestAdminStatus.REJECTED;
+        boolean closed = status == RequestAdminStatus.CLOSED;
+        boolean isFulfilled = status == RequestAdminStatus.FULFILLED;
+        MatchingStatus matching = request.getMatchingStatus();
 
-        // 1. Submitted
         timeline.add(new TimelineEntry(
                 "Request submitted",
                 request.getUnitsRequired() + " unit(s) of "
@@ -245,63 +249,158 @@ public class BloodRequestService {
                 request.getCreatedAt(),
                 State.DONE));
 
-        // 2. Administrator review (optional for Critical requests, D-15)
-        if (request.getReviewedAt() != null) {
-            boolean rejected = status == RequestAdminStatus.REJECTED;
-            timeline.add(new TimelineEntry(
-                    rejected ? "Rejected by an administrator" : "Approved by an administrator",
-                    rejected ? "Reason: " + request.getRejectionReason() : null,
-                    request.getReviewedAt(),
-                    State.DONE));
-        } else if (status == RequestAdminStatus.PENDING) {
-            timeline.add(new TimelineEntry(
-                    critical ? "Administrator review (optional)" : "Awaiting administrator approval",
-                    critical
-                            ? "Critical requests are matched immediately; an administrator may still review it."
-                            : "Matching starts after an administrator approves this request.",
-                    null,
-                    critical ? State.PENDING : State.CURRENT));
+        // Normal requests cannot enter matching until an administrator approves.
+        if (!critical) {
+            if (request.getReviewedAt() != null) {
+                timeline.add(new TimelineEntry(
+                        rejected ? "Rejected by an administrator"
+                                : "Approved by an administrator",
+                        rejected ? "Reason: " + request.getRejectionReason()
+                                : "Administrator approval completed. Donor matching may proceed.",
+                        request.getReviewedAt(),
+                        State.DONE));
+            } else {
+                timeline.add(new TimelineEntry(
+                        "Administrator approval",
+                        "Matching cannot start until this request is approved.",
+                        null,
+                        status == RequestAdminStatus.PENDING ? State.CURRENT : State.PENDING));
+            }
         }
 
-        // 3. Matching
-        boolean matchingStarted = request.getMatchingStatus() != MatchingStatus.NOT_STARTED;
-        timeline.add(new TimelineEntry(
-                "Donor matching",
-                matchingStarted
-                        ? matchCount + " potential donor(s) found, " + accepted + " accepted."
-                        : "Not started yet.",
-                null,
-                matchingStarted
-                        ? (RequestStatusPolicy.isActive(status) ? State.CURRENT : State.DONE)
-                        : State.PENDING));
+        boolean matchingComplete = matching == MatchingStatus.MATCHES_FOUND
+                || matching == MatchingStatus.NO_MATCHES;
+        if (critical) {
+            timeline.add(new TimelineEntry(
+                    "Immediate donor matching",
+                    matching == MatchingStatus.MATCHES_FOUND
+                            ? matchCount + " potential donor(s) found."
+                            : matching == MatchingStatus.NO_MATCHES
+                                    ? "Matching completed; no eligible donors were found."
+                                    : matching == MatchingStatus.IN_PROGRESS
+                                            ? "Donor matching is currently running."
+                                            : "Matching starts immediately after submission.",
+                    null,
+                    matchingComplete ? State.DONE
+                            : (matching == MatchingStatus.IN_PROGRESS ? State.CURRENT : State.PENDING)));
+        } else {
+            timeline.add(new TimelineEntry(
+                    "Donor matching",
+                    rejected ? "Matching was not started because the request was rejected."
+                            : matching == MatchingStatus.MATCHES_FOUND
+                                    ? matchCount + " potential donor(s) found."
+                                    : matching == MatchingStatus.NO_MATCHES
+                                            ? "Matching completed; no eligible donors were found."
+                                            : matching == MatchingStatus.IN_PROGRESS
+                                                    ? "Donor matching is currently running."
+                                                    : "Starts after administrator approval.",
+                    null,
+                    matchingComplete ? State.DONE
+                            : (matching == MatchingStatus.IN_PROGRESS ? State.CURRENT : State.PENDING)));
+        }
 
-        // 4. Donations
-        LocalDateTime lastDonation = donationRecordRepository
-                .findAllByRequestId(request.getId())
+        // Donor responses are a separate stage; acceptance is not a donation.
+        long pendingResponses = donorMatchRepository.findAllWithDonorByRequestId(request.getId())
                 .stream()
+                .filter(m -> m.getDonorResponse() == DonorResponse.PENDING)
+                .count();
+        State responseState;
+        if (rejected || closed) {
+            responseState = State.DONE;
+        } else if (!matchingComplete) {
+            responseState = State.PENDING;
+        } else if (pendingResponses > 0) {
+            responseState = State.CURRENT;
+        } else {
+            responseState = State.DONE;
+        }
+        String responseDetail = rejected
+                ? "The request was rejected; no further donor responses can be submitted."
+                : closed
+                        ? "The request is closed; no further donor responses can be submitted."
+                : !matchingComplete
+                ? "Donor responses will be collected after matching is complete."
+                : matchCount == 0
+                        ? "No matched donors are available to respond."
+                        : accepted + " accepted; " + pendingResponses
+                                + " awaiting response. Donor acceptance does not mean a donation occurred.";
+        timeline.add(new TimelineEntry(
+                "Donor responses", responseDetail, null, responseState));
+
+        // Critical-request review is optional and runs independently of matching.
+        if (critical) {
+            if (request.getReviewedAt() != null) {
+                timeline.add(new TimelineEntry(
+                        rejected ? "Administrator review: request rejected"
+                                : "Administrator review completed",
+                        rejected ? "Reason: " + request.getRejectionReason()
+                                : "Optional review completed; it did not delay donor matching.",
+                        request.getReviewedAt(),
+                        State.DONE));
+            } else if (status == RequestAdminStatus.PENDING) {
+                timeline.add(new TimelineEntry(
+                        "Administrator review (optional)",
+                        "This review may happen in parallel and does not block matching or donor responses.",
+                        null,
+                        State.PENDING));
+            }
+        }
+
+        List<DonationRecord> records =
+                donationRecordRepository.findAllByRequestId(request.getId());
+
+        List<TimelineDonation> donationItems = new ArrayList<>();
+
+        for (DonationRecord record : records) {
+        String outcomeLabel = record.getOutcome() != null
+                ? record.getOutcome().getLabel()
+                : "Unknown";
+
+        int units = record.getUnitsDonated() != null
+                ? record.getUnitsDonated()
+                : 0;
+
+        donationItems.add(new TimelineDonation(
+                outcomeLabel,
+                units,
+                record.getDonationDate()
+        ));
+        }
+
+        LocalDateTime lastDonation = records.stream()
                 .filter(dr -> dr.getOutcome() == DonationOutcome.COMPLETED)
                 .map(DonationRecord::getReportedAt)
                 .filter(Objects::nonNull)
                 .max(Comparator.naturalOrder())
                 .orElse(null);
 
+        State donationState = fulfilled > 0
+                ? (isFulfilled ? State.DONE : (closed ? State.DONE : State.CURRENT))
+                : (closed ? State.DONE : State.PENDING);
         timeline.add(new TimelineEntry(
-                status == RequestAdminStatus.FULFILLED ? "Request fulfilled" : "Donations",
-                fulfilled + " of " + request.getUnitsRequired() + " unit(s) donated.",
+                "Donations",
+                fulfilled + " of " + request.getUnitsRequired()
+                        + " required unit(s) recorded as donated.",
                 lastDonation,
-                status == RequestAdminStatus.FULFILLED
-                        ? State.DONE
-                        : (fulfilled > 0 ? State.CURRENT : State.PENDING)));
+                donationState,
+                donationItems));
 
-        // 5. Closed
-        if (status == RequestAdminStatus.CLOSED) {
+        timeline.add(new TimelineEntry(
+                "Request fulfilled",
+                isFulfilled
+                        ? "All required units have been recorded as donated."
+                        : closed
+                                ? "The request was closed before all required units were recorded."
+                                : "Completed when the required number of donated units is reached.",
+                null,
+                isFulfilled ? State.DONE : State.PENDING));
+
+        if (closed) {
             boolean closedByRequester = request.getClosedBy() != null
                     && request.getClosedBy().getId().equals(request.getRequester().getId());
-
             String who = request.getClosedBy() == null
                     ? "Closed"
                     : (closedByRequester ? "Closed by you" : "Closed by an administrator");
-
             timeline.add(new TimelineEntry(
                     who,
                     request.getCloseReason() == null ? null : "Reason: " + request.getCloseReason(),
@@ -311,4 +410,5 @@ public class BloodRequestService {
 
         return timeline;
     }
+
 }
