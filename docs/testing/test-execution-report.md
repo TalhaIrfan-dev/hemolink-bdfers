@@ -1,8 +1,7 @@
 # HemoLink – Test Execution Report
 
-## 1. Purpose
-
-This report records the test execution performed for HemoLink. Results are limited to tests that have actually been run. Passing an automated unit test does not by itself prove that the complete end-to-end feature has passed system testing.
+## 1. Purpose and Reporting Rules
+This report records actual testing performed for HemoLink. Automated unit results, user-confirmed manual system results, and screenshot evidence are distinguished. A PASS result reported by the user is not described as independently screenshot-verified until the evidence file is attached and reviewed.
 
 ## 2. Test Environment
 
@@ -10,31 +9,32 @@ This report records the test execution performed for HemoLink. Results are limit
 |---|---|
 | Project | HemoLink – Blood Donor Finder and Emergency Request System |
 | Backend | Java / Spring Boot |
-| Java runtime shown in test log | Java 23.0.2 |
+| Java runtime shown in automated test log | Java 23.0.2 |
 | Java compilation target | Java 21 |
 | Build tool | Maven Wrapper |
-| Test framework | JUnit 5 / Spring Boot Test |
-| Database | MySQL 9.2, as shown in the local test log |
+| Test framework | JUnit 5 / Spring Boot Test / Mockito |
+| Database | MySQL 9.2, as shown in local test log |
 | Active profile | `local` |
-| Execution date | 28 November 2026 |
-| Execution command | `.\mvnw.cmd test` (Windows PowerShell) |
+| Execution date recorded for automated tests | 28 November 2026 |
+| Manual system-test date | 29 November 2026 (conversation confirmation; exact session timestamps not separately recorded) |
+| Automated command | `.\mvnw.cmd test` (Windows PowerShell) |
+| Manual environment | Locally running HemoLink web application; browser/version and machine details not recorded |
 
-The test log shows the application connecting to the local `hemolink_db` database. Machine details and exact browser/version were not recorded for these automated test runs.
+The automated log showed connection to local `hemolink_db`. Do not infer browser or machine specifications that were not captured.
 
-## 3. Execution Summary
+## 3. Automated Test Execution Summary
 
-The first full run included all six test classes. Two methods in `DonorMatchingServiceTest` initially errored because the notification-service mock returned `null`. The test setup was corrected and the user confirmed that the subsequent test run passed.
+| Run / ID | Test class | Level | Count | Result | Notes |
+|---|---|---|---:|---|---|
+| AUTO-UT-01 | `HemolinkApplicationTests` | Spring application-context test | 1 | PASS | Context loaded successfully. |
+| AUTO-UT-02 | `BloodCompatibilityTest` | Unit | 6 | PASS | Compatibility rules and null-input behavior. |
+| AUTO-UT-03 | `RequestStatusPolicyTest` | Unit | 17 | PASS | Request status transition policy. |
+| AUTO-UT-04 | `TrendCalculatorTest` | Unit | 10 | PASS | Trend period/date-bucket calculations. |
+| AUTO-UT-05 | `EligibilityAdvisorTest` | Unit | 19 | PASS | Eligibility advisory logic. |
+| AUTO-UT-06 | `DonorMatchingServiceTest` | Unit | 8 | PASS after correction | Notification mock setup corrected; retest user-confirmed. |
+| **Total** | **6 classes** | | **61** | **61 passed** | **0 failures, 0 errors, 0 skipped** |
 
-| Run | Test class / method | Test level | Result | Notes |
-|---|---|---|---|---|
-| 1 | `HemolinkApplicationTests.contextLoads()` | Spring application-context test | PASS | Spring application context loaded successfully. One test, zero failures, and zero errors. |
-| 2 | `BloodCompatibilityTest` | Unit testing | PASS | Six test methods covering compatibility rules and null-input behavior. |
-| 3 | `RequestStatusPolicyTest` | Unit testing | PASS | Seventeen test methods covering request status transition rules. |
-| 4 | `TrendCalculatorTest` | Unit testing | PASS | Ten test methods covering trend period and date-bucket calculations. |
-| 5 | `EligibilityAdvisorTest` | Unit testing | PASS | Nineteen test methods covering donor eligibility advisory logic. |
-| 6 | `DonorMatchingServiceTest` | Unit testing | PASS after correction | Eight test methods. Two initially errored because the notification mock was not stubbed; the test setup was corrected and the user confirmed the retest passed. |
-
-### 3.1 Final Automated Test Summary
+### 3.1 Final Automated Summary
 
 | Measure | Final result |
 |---|---:|
@@ -44,210 +44,206 @@ The first full run included all six test classes. Two methods in `DonorMatchingS
 | Failed assertions | 0 |
 | Errors | 0 |
 | Skipped | 0 |
-| Final build result | BUILD SUCCESS (confirmed by user after correction) |
-
-The six test classes contain 1 + 6 + 17 + 10 + 19 + 8 = **61 test methods**.
+| Final build | BUILD SUCCESS (user-confirmed after correction) |
 
 ### 3.2 Initial Run and Retest
 
 | Stage | Tests run | Passed | Failures | Errors | Result |
 |---|---:|---:|---:|---:|---|
 | Initial run | 61 | 59 | 0 | 2 | BUILD FAILURE |
-| Retest after test setup correction | 61 | 61 | 0 | 0 | BUILD SUCCESS (user-confirmed) |
+| Retest after mock setup correction | 61 | 61 | 0 | 0 | BUILD SUCCESS (user-confirmed) |
 
-The initial Maven output is retained as evidence of the two test errors. The final successful retest output should also be saved or captured for the project submission.
+The two initial errors occurred in `DonorMatchingServiceTest` because the mocked notification service returned `null` when `build(...)` had not been stubbed. The test setup was corrected to return a `Notification` object. This is classified as a test setup issue, not a confirmed production defect. See `defect-report.md`.
 
-## 4. Detailed Results – Blood Compatibility
+### 3.3 Detailed Blood Compatibility Results
 
 | Coverage | Expected behavior | Actual result | Status |
 |---|---|---|---|
-| Compatibility lookup for all eight recipient groups | Return the donor groups defined in the project's compatibility table | Test passed for all eight groups | PASS |
-| Compatible donation | Return `true` for a compatible donor-recipient pair | Test passed | PASS |
-| Incompatible donation | Return `false` for an incompatible donor-recipient pair | Test passed | PASS |
-| Null donor | Return `false` | Test passed | PASS |
-| Null recipient in `canDonate` | Return `false` | Test passed | PASS |
-| Null recipient in `compatibleDonorGroups` | Throw `IllegalArgumentException` | Test passed | PASS |
+| Compatibility lookup for all eight recipient groups | Return configured compatible donor groups. | All eight group lookups passed. | PASS |
+| Compatible donor-recipient pair | Return true. | Test passed. | PASS |
+| Incompatible donor-recipient pair | Return false. | Test passed. | PASS |
+| Null donor | Return false. | Test passed. | PASS |
+| Null recipient in `canDonate` | Return false. | Test passed. | PASS |
+| Null recipient in `compatibleDonorGroups` | Throw `IllegalArgumentException`. | Test passed. | PASS |
 
-## 5. Defects and Observations
+These tests verify configured software rules only, not clinical compatibility.
 
-- The initial full test run reported two errors in `DonorMatchingServiceTest`. The cause was incomplete Mockito test setup: the mocked notification service returned `null`, and the service attempted to set the notification message.
-- A notification mock stub was added to the test setup. The user confirmed that the subsequent test run passed.
-- This was a test setup issue, not a confirmed production application defect. It is documented in `defect-report.md` for traceability.
-- The application-context test confirms startup/context loading only; it does not verify all user workflows.
-- Blood compatibility unit tests verify the application's predefined lookup rules only. They do not replace clinical blood typing or hospital cross-matching.
-- The current automated tests cover selected business logic and application startup; they do not establish that every SRS requirement has passed system testing.
+## 4. Manual System Testing – Execution Results
 
-## 6. System Testing – User-Confirmed Results
+The following results were confirmed by the user during manual walkthroughs in the locally running application. The assigned team member must capture and attach evidence. All evidence IDs below are currently **pending upload**.
 
-The following end-to-end checks were performed manually in the locally running HemoLink application. Results are based on the user's direct confirmations during the test walkthrough. Screenshots were requested as evidence but have not yet been supplied in this report; evidence status is therefore pending.
-
-### 6.1 ST-01 – Critical Blood Request and Immediate Donor Matching
-
+### 4.1 ST-01 – Critical Blood Request and Immediate Donor Matching
+**Related requirements:** FR-07, FR-11, FR-12, FR-13, NFR-03  
+**Test data:** A+; 2 units; Critical; same city as test donor; Test Hospital; future required date.
 | Check | Actual result reported | Status |
 |---|---|---|
-| Submit Critical blood request | Request submitted successfully. | PASS |
-| Verify request status | User confirmed the displayed status was correct. | PASS |
-| Verify immediate matching | Compatible active donors appeared immediately. | PASS |
-| Verify donor notification | Matched donor received an in-app notification. | PASS |
-| Verify anonymous matching results | Requester saw matching results without donor identity/contact details. | PASS |
-| Verify no admin approval delay | Matching worked without waiting for admin approval. | PASS |
+| Request submitted | Successful. | PASS |
+| Request status | Correct status displayed. | PASS |
+| Immediate matching | Compatible active donors appeared immediately. | PASS |
+| Donor notification | Matched donor received in-app notification. | PASS |
+| Anonymous requester results | Donor identity/contact remained hidden. | PASS |
+| No admin approval delay | Matching did not wait for admin approval. | PASS |
+**Overall:** PASS (user-confirmed). Evidence pending: ST01-E01 to ST01-E04.
 
-**Overall result:** PASS (user-confirmed).
-
-### 6.2 ST-02 – Normal Blood Request and Admin Approval
-
+### 4.2 ST-02 – Normal Blood Request and Admin Approval
+**Related requirements:** FR-07, FR-11, FR-13, FR-16  
+**Test data:** B+; 1 unit; Normal; same city as test donor; Test Hospital; future required date.
 | Check | Actual result reported | Status |
 |---|---|---|
-| Submit Normal blood request | Request submitted successfully. | PASS |
-| Verify initial status | Request displayed Pending. | PASS |
-| Verify matching before approval | Matching was not started while Pending. | PASS |
-| Verify notification before approval | Donor did not receive a notification while Pending. | PASS |
-| Approve request as administrator | Administrator approved the request; status displayed Approved. | PASS |
-| Verify matching after approval | Compatible donor matching started after approval. | PASS |
-| Verify notification after approval | Donor received the notification after approval. | PASS |
+| Request submitted | Successful. | PASS |
+| Initial status | Pending. | PASS |
+| Matching before approval | Not started. | PASS |
+| Notification before approval | Not sent. | PASS |
+| Admin approval | Approved successfully; status changed to Approved. | PASS |
+| Matching after approval | Started after approval. | PASS |
+| Notification after approval | Donor received in-app notification. | PASS |
+**Overall:** PASS (user-confirmed). Evidence pending: ST02-E01 to ST02-E07.
 
-**Overall result:** PASS (user-confirmed).
-
-### 6.3 ST-03 – Donor Response and Eligibility Advisory
-
+### 4.3 ST-03 – Donor Response and Eligibility Advisory
+**Related requirements:** FR-06, FR-14, FR-19
 | Check | Actual result reported | Status |
 |---|---|---|
-| Open donor response workflow | Health-check form was available before acceptance. | PASS |
-| Submit health-check information | System displayed Not Advised. | PASS |
-| Verify advisory acknowledgement | Donor could acknowledge the warning and proceed. | PASS |
-| Verify acceptance | Donor acceptance was recorded successfully. | PASS |
-| Verify decline | A donor decline was recorded successfully. | PASS |
-| Verify duplicate response prevention | A second response for the same donor-request match was prevented. | PASS |
+| Health-check form | Displayed before acceptance. | PASS |
+| Advisory result | Not Advised displayed. | PASS |
+| Acknowledgement | Donor could acknowledge and proceed. | PASS |
+| Acceptance | Recorded successfully. | PASS |
+| Decline | Separate donor account recorded Declined. | PASS |
+| Duplicate response | Second response was prevented. | PASS |
+**Overall:** PASS (user-confirmed). Evidence pending: ST03-E01 to ST03-E06.
 
-**Overall result:** PASS (user-confirmed).
-
-
-### 6.4 ST-04 – Donor Consent and Contact Information Disclosure
-
+### 4.4 ST-04 – Donor Consent and Contact Information Disclosure
+**Related requirements:** FR-15, NFR-03, FR-09
 | Check | Actual result reported | Status |
 |---|---|---|
-| Verify contact details before consent | Contact details remained hidden before donor consent. | PASS |
-| Verify disclosure after donor acceptance and explicit consent | Requester could see donor contact details after consent. | PASS |
-| Verify requester isolation | A requester could not access another requester's request. | PASS |
-| Verify health-information privacy | Requester could not see donor health information such as date of birth, weight, or health-check answers. | PASS |
+| Before consent | Donor contact details hidden. | PASS |
+| After acceptance and explicit consent | Requester could see donor contact details. | PASS |
+| Requester isolation | One requester could not access another requester's request. | PASS |
+| Health-information privacy | DOB, weight, and health-check answers were not visible to requester. | PASS |
+**Overall:** PASS (user-confirmed). Evidence pending: ST04-E01 to ST04-E05.
 
-**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
+### 4.5 ST-05 – Donation Outcome Reporting and Request Fulfillment
+**Related requirements:** FR-18, FR-19
+User confirmed: Completed outcome accepted a valid date and positive units; Not Occurred used zero units; duplicate outcomes and units exceeding remaining requested amount were prevented; request became Fulfilled when completed donation units reached requested units.
+**Overall:** PASS (user-confirmed). Evidence pending: ST05-E01 to ST05-E04.
 
-### 6.5 ST-05 – Donation Outcome Reporting and Request Fulfillment
+### 4.6 ST-06 – Request Closure and Status Restrictions
+**Related requirements:** FR-09, FR-16, FR-19
+User confirmed: admin closed a request with a reason; closed requests no longer accepted donor responses or donation updates; fulfilled/rejected requests could not be reopened or modified through normal actions.
+**Overall:** PASS (user-confirmed). Evidence pending: ST06-E01 to ST06-E03.
 
-The user confirmed that completed donation outcomes accepted a valid date and positive units; Not Occurred outcomes used zero units; duplicate outcomes and units exceeding the remaining request amount were prevented; and the request became Fulfilled when completed donation units met the requested amount.
+### 4.7 ST-07 – Administrator Donor Management
+**Related requirements:** FR-17, FR-11, FR-14
+User confirmed: donor deactivation with reason; deactivated donor excluded from matching and unable to respond; admin reactivation; activation/deactivation history retained.
+**Overall:** PASS (user-confirmed). Evidence pending: ST07-E01 to ST07-E04.
 
-**Overall result:** PASS (user-confirmed). Detailed screenshots / transaction evidence remain pending.
+### 4.8 ST-08 – Notifications
+**Related requirements:** FR-13, NFR-03
+User confirmed: relevant notifications generated; recipient-only visibility; unread count/read-unread behavior; opening marks read and navigates; mark-all-as-read works; private health information is not exposed.
+**Overall:** PASS (user-confirmed). Evidence pending: ST08-E01 to ST08-E05.
 
-### 6.6 ST-06 – Request Closure and Status Restrictions
+### 4.9 ST-09 – Account Settings and Data Isolation
+**Related requirements:** FR-20, FR-21, FR-09
+User confirmed: name and phone can be updated; login email remains read-only; password can be changed; users cannot modify another user's account; requester/donor dashboards show only their own relevant records.
+**Overall:** PASS (user-confirmed). Evidence pending: ST09-E01 to ST09-E05.
 
-The user confirmed that an administrator could close a request with a reason, closed requests no longer accepted donor responses or donation updates, and fulfilled/rejected requests could not be reopened or modified through normal actions.
+### 4.10 ST-10 – Administrator Dashboard and Access Control
+**Related requirements:** FR-03, FR-16, FR-17
+User confirmed: admin dashboard summary counts correct; request filtering/pagination works; approve/reject/close actions with reasons work; regular users are blocked from admin-only pages/actions; Critical and Pending Normal queues are correct.
+**Overall:** PASS (user-confirmed). Evidence pending: ST10-E01 to ST10-E05.
 
-**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
+## 5. Screenshot and Test Evidence Register
 
-### 6.7 ST-07 – Administrator Donor Management
+Store evidence under `docs/testing/evidence/`. Use exact filenames. Current status for all screenshots is **Pending upload**; do not change to Attached until the file exists and has been checked.
 
-The user confirmed donor deactivation with a reason, exclusion of deactivated donors from matching, prevention of responses by deactivated donors, reactivation, and retention of activation/deactivation history.
+### 5.1 Automated Evidence
 
-**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
-
-### 6.8 ST-08 – Notifications
-
-The user confirmed notification generation for relevant events, recipient-only visibility, unread counts and read/unread status, opening a notification marking it read and navigating to the relevant record, mark-all-as-read, and protection of private donor health information.
-
-**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
-
-### 6.9 ST-09 – Account Settings and Data Isolation
-
-The user confirmed that users could update their name and phone number, login email remained read-only, password changes worked, users could not modify another user's account, and requester/donor dashboards showed only their own relevant records.
-
-**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
-
-### 6.10 ST-10 – Administrator Dashboard and Access Control
-
-The user confirmed correct administrator dashboard summary counts, request filtering and pagination, approve/reject/close actions with reasons, restriction of administrator pages/actions from regular users, and correct Critical / Pending Normal request queues.
-
-**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
-
-### 6.11 System-Test Evidence Register – Additional Scenarios
-
-| Evidence ID | Required screenshot / evidence | Status |
-|---|---|---|
-| ST04-E01 | Requester view before donor consent (contact hidden) | Pending upload |
-| ST04-E02 | Donor explicit consent action | Pending upload |
-| ST04-E03 | Requester view after consent (contact visible) | Pending upload |
-| ST04-E04 | Requester blocked from another user's request | Pending upload |
-| ST04-E05 | Requester-visible donor details showing no private health data | Pending upload |
-| ST05-E01 | Completed donation outcome with date and units | Pending upload |
-| ST05-E02 | Not Occurred outcome | Pending upload |
-| ST05-E03 | Duplicate / excessive units validation | Pending upload |
-| ST05-E04 | Request fulfilled after required units reached | Pending upload |
-| ST06-E01 | Admin closure with reason | Pending upload |
-| ST06-E02 | Closed / final status action restrictions | Pending upload |
-| ST07-E01 | Donor deactivation with reason | Pending upload |
-| ST07-E02 | Deactivated donor excluded from matching / response | Pending upload |
-| ST07-E03 | Donor reactivation and history | Pending upload |
-| ST08-E01 | Recipient notification and unread state | Pending upload |
-| ST08-E02 | Read navigation and mark-all-as-read | Pending upload |
-| ST08-E03 | Notification privacy | Pending upload |
-| ST09-E01 | Account profile update and read-only email | Pending upload |
-| ST09-E02 | Password change | Pending upload |
-| ST09-E03 | Own-account / dashboard data isolation | Pending upload |
-| ST10-E01 | Admin dashboard summary | Pending upload |
-| ST10-E02 | Request filters and pagination | Pending upload |
-| ST10-E03 | Admin decision with reason and queue views | Pending upload |
-| ST10-E04 | Regular-user denial of admin-only access | Pending upload |
-
-**Evidence note:** ST-04 to ST-10 results are based on the user's direct confirmations during this walkthrough. The screenshots listed above have not yet been supplied and must be attached before final submission.
-
-### 6.12 System-Test Evidence Register – ST-01 to ST-03
+| Evidence ID | Filename | Evidence required | Status |
+|---|---|---|---|
+| AUTO-E01 | `AUTO-E01.png` | Final Maven output showing 61 tests, 0 failures, 0 errors, BUILD SUCCESS. | Pending upload |
+| AUTO-E02 | `AUTO-E02.png` | Test summary showing six classes and per-class counts, if available. | Pending upload |
 
 
+### 5.2 System-Test Evidence
 
-| Evidence ID | Required screenshot / evidence | Status |
-|---|---|---|
-| ST01-E01 | Critical request submission / confirmation | Pending upload |
-| ST01-E02 | Critical request status | Pending upload |
-| ST01-E03 | Critical matching results (anonymous) | Pending upload |
-| ST01-E04 | Donor in-app notification for Critical request | Pending upload |
-| ST02-E01 | Normal request submission | Pending upload |
-| ST02-E02 | Normal request Pending status | Pending upload |
-| ST02-E03 | No matching while Pending | Pending upload |
-| ST02-E04 | No donor notification while Pending | Pending upload |
-| ST02-E05 | Administrator approval / Approved status | Pending upload |
-| ST02-E06 | Matching after approval | Pending upload |
-| ST02-E07 | Donor notification after approval | Pending upload |
-| ST03-E01 | Donor health-check form | Pending upload |
-| ST03-E02 | Not Advised eligibility guidance | Pending upload |
-| ST03-E03 | Acknowledgement and continue action | Pending upload |
-| ST03-E04 | Accepted donor response | Pending upload |
-| ST03-E05 | Declined donor response | Pending upload |
-| ST03-E06 | Duplicate response prevention message/result | Pending upload |
+| Evidence ID | Filename | Evidence required | Status |
+|---|---|---|---|
+| ST01-E01 | `ST01-E01.png` | Critical request submission/confirmation. | Pending upload |
+| ST01-E02 | `ST01-E02.png` | Critical request status. | Pending upload |
+| ST01-E03 | `ST01-E03.png` | Immediate anonymous matching results. | Pending upload |
+| ST01-E04 | `ST01-E04.png` | Donor in-app notification for Critical request. | Pending upload |
+| ST02-E01 | `ST02-E01.png` | Normal request submission. | Pending upload |
+| ST02-E02 | `ST02-E02.png` | Initial Pending status. | Pending upload |
+| ST02-E03 | `ST02-E03.png` | No matching while Pending. | Pending upload |
+| ST02-E04 | `ST02-E04.png` | No donor notification while Pending, if the UI can evidence it. | Pending upload |
+| ST02-E05 | `ST02-E05.png` | Admin approval / Approved status. | Pending upload |
+| ST02-E06 | `ST02-E06.png` | Matching after approval. | Pending upload |
+| ST02-E07 | `ST02-E07.png` | Donor notification after approval. | Pending upload |
+| ST03-E01 | `ST03-E01.png` | Health-check form. | Pending upload |
+| ST03-E02 | `ST03-E02.png` | Not Advised guidance. | Pending upload |
+| ST03-E03 | `ST03-E03.png` | Acknowledgement and continue action. | Pending upload |
+| ST03-E04 | `ST03-E04.png` | Accepted donor response. | Pending upload |
+| ST03-E05 | `ST03-E05.png` | Declined donor response. | Pending upload |
+| ST03-E06 | `ST03-E06.png` | Duplicate response prevention. | Pending upload |
+| ST04-E01 | `ST04-E01.png` | Requester view before consent; contact hidden. | Pending upload |
+| ST04-E02 | `ST04-E02.png` | Donor explicit consent action. | Pending upload |
+| ST04-E03 | `ST04-E03.png` | Requester view after consent; permitted contact visible. | Pending upload |
+| ST04-E04 | `ST04-E04.png` | Another requester blocked from accessing request. | Pending upload |
+| ST04-E05 | `ST04-E05.png` | Requester-visible details showing no private health information. | Pending upload |
+| ST05-E01 | `ST05-E01.png` | Completed donation outcome with date and units. | Pending upload |
+| ST05-E02 | `ST05-E02.png` | Not Occurred outcome. | Pending upload |
+| ST05-E03 | `ST05-E03.png` | Duplicate/excessive-units validation. | Pending upload |
+| ST05-E04 | `ST05-E04.png` | Request Fulfilled after required units reached. | Pending upload |
+| ST06-E01 | `ST06-E01.png` | Admin closure with reason. | Pending upload |
+| ST06-E02 | `ST06-E02.png` | Closed/final status displayed. | Pending upload |
+| ST06-E03 | `ST06-E03.png` | Donor response/donation update blocked after closure. | Pending upload |
+| ST07-E01 | `ST07-E01.png` | Donor deactivation with reason. | Pending upload |
+| ST07-E02 | `ST07-E02.png` | Deactivated donor excluded from matching / response blocked. | Pending upload |
+| ST07-E03 | `ST07-E03.png` | Donor reactivation. | Pending upload |
+| ST07-E04 | `ST07-E04.png` | Activation/deactivation history. | Pending upload |
+| ST08-E01 | `ST08-E01.png` | Recipient notification list. | Pending upload |
+| ST08-E02 | `ST08-E02.png` | Unread notification and unread count. | Pending upload |
+| ST08-E03 | `ST08-E03.png` | Opened notification marked read and navigation. | Pending upload |
+| ST08-E04 | `ST08-E04.png` | Mark all as read. | Pending upload |
+| ST08-E05 | `ST08-E05.png` | Notification content without private health information. | Pending upload |
+| ST09-E01 | `ST09-E01.png` | Profile update and read-only login email. | Pending upload |
+| ST09-E02 | `ST09-E02.png` | Password change confirmation (do not show password). | Pending upload |
+| ST09-E03 | `ST09-E03.png` | Own requester dashboard records. | Pending upload |
+| ST09-E04 | `ST09-E04.png` | Own donor dashboard records. | Pending upload |
+| ST09-E05 | `ST09-E05.png` | Unauthorized attempt to modify another account blocked. | Pending upload |
+| ST10-E01 | `ST10-E01.png` | Admin dashboard summary. | Pending upload |
+| ST10-E02 | `ST10-E02.png` | Request filtering and pagination. | Pending upload |
+| ST10-E03 | `ST10-E03.png` | Admin decision with reason. | Pending upload |
+| ST10-E04 | `ST10-E04.png` | Regular user denied admin-only access. | Pending upload |
+| ST10-E05 | `ST10-E05.png` | Critical and Pending Normal queues. | Pending upload |
 
-**Evidence note:** PASS statuses record the user's reported observations. Attach corresponding screenshots before final submission. Do not describe pending screenshots as already captured or attached.
+### 5.3 Evidence Handling Rules
+- Capture genuine application/terminal output; do not fabricate or edit results.
+- Use synthetic data and conceal passwords, personal phone numbers, and private health data.
+- A single screenshot may support multiple evidence IDs only if it clearly proves each listed point; record that mapping explicitly.
+- If a state cannot be shown in a screenshot (for example, absence of a notification), use a reproducible test record or supporting log where appropriate.
+- Keep the original evidence filename and ID stable.
 
-## 7. Remaining Work
+## 6. Defects and Observations
+- Initial automated run: two errors in `DonorMatchingServiceTest` caused by an unstubbed Mockito notification-service mock returning `null`.
+- Test setup was corrected to return a `Notification`; user confirmed subsequent full run passed.
+- Classified as test setup issue, not a confirmed production defect; see `DEF-TEST-001`.
+- Application-context test confirms context loading only.
+- Compatibility unit tests do not replace clinical cross-matching.
+- Ten manual scenarios are user-confirmed; screenshot evidence remains pending.
+- Do not infer that all FR/NFR requirements have passed from these selected tests.
 
-The ten system-test scenarios ST-01 to ST-10 have been reported as passing by the user. The following work remains before D6 can be considered fully evidenced and complete:
+## 7. Remaining Work Before D6 Closure
+1. Attach AUTO-E01 and retain the final Maven output.
+2. Execute/capture the ST-01 to ST-10 evidence register and update each evidence status/link.
+3. Complete the outstanding integration scenarios IT-01 to IT-04 or document why they are not applicable/not completed.
+4. Complete formal UAT with participant/date/tasks/feedback/outcome.
+5. Execute non-functional checks: performance target (5,000 donor records and 20 runs if still applicable), usability, responsive design, maintainability review, and browser compatibility.
+6. Review every functional test case and RTM mapping; distinguish PASS, PARTIAL, NOT RUN, FAIL and BLOCKED.
+7. Update defect report if new issues are found; retest corrections and retain evidence.
+8. Perform final evidence-link and document-consistency review.
 
-- Attach the requested screenshots for ST-01 to ST-10 and retain the final successful Maven output.
-- Execute and record any remaining planned test cases not covered by these ten walkthrough scenarios.
-- Run service/repository integration tests and additional controller/security tests where not already covered by the recorded scenarios.
-- Complete formal user acceptance testing and record participant, date, feedback, and outcome.
-- Perform and record non-functional testing (performance, usability, responsive layout, and browser compatibility).
-- Verify the SRS performance target using 5,000 donor records and 20 matching runs, if this target remains applicable to the submission.
-- Review the test-case list and RTM so each requirement is accurately marked as tested, partially tested, or not tested. User-confirmed walkthroughs are not a substitute for retained evidence.
-
-## 8. Evidence – Automated Tests
-
-| Evidence ID | Evidence | Status |
-|---|---|---|
-| E-01 | Initial Maven output showing 61 tests run, 59 passed, and 2 errors | Available in the captured terminal log |
-| E-02 | Corrected `DonorMatchingServiceTest` setup with notification mock stub | Retain the updated test source / commit |
-| E-03 | Final Maven output showing 61 tests passed, 0 failures, and 0 errors | Capture and save the successful retest output |
-
-Evidence should show the command, test count, failures/errors, and build result. The successful retest result is currently recorded based on the user's confirmation; attach its terminal output when available.
-
----
-
-**Status:** Six automated test classes and ten user-confirmed system-test scenarios have been executed. The user confirmed that all 61 tests passed after correcting the donor matching test setup. Screenshot evidence for ST-01 to ST-03, further system tests, integration tests, UAT, and non-functional testing remain outstanding. Full Deliverable 6 execution remains in progress.
+## 8. Overall Status
+**Automated testing:** six classes, 61 tests, 61 passed, zero failures, zero errors, zero skipped (user-confirmed final run).  
+**Manual system testing:** ST-01 to ST-10 reported passed by the user; screenshots pending.  
+**Defect record:** one test setup issue corrected and retested; no confirmed production application defect reported in these walkthroughs.  
+**Deliverable 6:** still in progress until screenshot evidence, remaining integration/UAT/NFR work, and final traceability review are completed.

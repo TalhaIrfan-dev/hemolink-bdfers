@@ -1,75 +1,91 @@
 # HemoLink – Requirements Traceability Matrix
 
-This matrix links the requirements in the HemoLink SRS to the planned test cases in `test-cases.md`.
+This matrix links the HemoLink SRS requirements to the detailed test cases in `test-cases.md`. A planned or partially executed test must not be represented as full requirement verification.
 
 ## 1. Functional Requirements
 
-| SRS Requirement ID | Requirement | Related Test Case IDs |
-|---|---|---|
-| FR-01 | User Registration | TC-FR01-01, TC-FR01-02 |
-| FR-02 | User Login and Logout | TC-FR02-01, TC-FR02-02 |
-| FR-03 | Role-Based Access Control | TC-FR03-01, TC-FR03-02 |
-| FR-04 | Donor Profile Management | TC-FR04-01, TC-FR04-02 |
-| FR-05 | Donor Availability Management | TC-FR05-01, TC-FR05-02 |
-| FR-06 | Donor Eligibility Assessment (Advisory) | TC-FR06-01, TC-FR06-02 |
-| FR-07 | Blood Request Submission | TC-FR07-01, TC-FR07-02 |
-| FR-08 | Request Validation and Storage | TC-FR08-01, TC-FR08-02 |
-| FR-09 | Request Tracking and Management | TC-FR09-01, TC-FR09-02 |
-| FR-10 | Blood Group Compatibility | TC-FR10-01, TC-FR10-02 |
-| FR-11 | Automatic Donor Matching | TC-FR11-01, TC-FR11-02, TC-FR11-03 |
-| FR-12 | Viewing Matching Results | TC-FR12-01, TC-FR12-02 |
-| FR-13 | Donor Notifications | TC-FR13-01, TC-FR13-02 |
-| FR-14 | Donor Response Management | TC-FR14-01, TC-FR14-02 |
-| FR-15 | Donor Contact Privacy and Consent | TC-FR15-01, TC-FR15-02, TC-FR15-03 |
-| FR-16 | Administrator Request Management | TC-FR16-01, TC-FR16-02 |
-| FR-17 | Donor Record Administration | TC-FR17-01, TC-FR17-02 |
-| FR-18 | Donation Outcome Reporting | TC-FR18-01, TC-FR18-02 |
-| FR-19 | Input Validation and Data Integrity | TC-FR19-01, TC-FR19-02, TC-FR19-03 |
-| FR-20 | Account Settings | TC-FR20-01, TC-FR20-02, TC-FR20-03 |
-| FR-21 | Requester and Donor Dashboards | TC-FR21-01, TC-FR21-02, TC-FR21-03 |
+| SRS ID | Requirement | Related test case IDs | Current execution coverage |
+|---|---|---|---|
+| FR-01 | User Registration | TC-FR01-01, TC-FR01-02 | Not run |
+| FR-02 | User Login and Logout | TC-FR02-01, TC-FR02-02 | Not run |
+| FR-03 | Role-Based Access Control | TC-FR03-01, TC-FR03-02 | User-confirmed partial system coverage (ST-10); evidence pending |
+| FR-04 | Donor Profile Management | TC-FR04-01, TC-FR04-02 | Not run |
+| FR-05 | Donor Availability Management | TC-FR05-01, TC-FR05-02 | Not run |
+| FR-06 | Donor Eligibility Assessment (Advisory) | TC-FR06-01, TC-FR06-02 | Automated advisory tests and user-confirmed Not Advised flow (AUTO-UT-05, ST-03); partial requirement coverage |
+| FR-07 | Blood Request Submission | TC-FR07-01, TC-FR07-02 | Valid Critical/Normal submission confirmed (ST-01/ST-02); negative validation not run |
+| FR-08 | Request Validation and Storage | TC-FR08-01, TC-FR08-02 | Not fully verified |
+| FR-09 | Request Tracking and Management | TC-FR09-01, TC-FR09-02 | Own-request isolation and closure restrictions confirmed (ST-04/ST-06/ST-09); partial |
+| FR-10 | Blood Group Compatibility | TC-FR10-01, TC-FR10-02 | Automated unit coverage passed (AUTO-UT-02); not clinical validation |
+| FR-11 | Automatic Donor Matching | TC-FR11-01, TC-FR11-02, TC-FR11-03 | Critical and Normal timing, deactivation exclusion, advisory behavior confirmed (ST-01/ST-02/ST-03/ST-07); partial |
+| FR-12 | Viewing Matching Results | TC-FR12-01, TC-FR12-02 | Anonymous results and own-request isolation confirmed; no-match case not verified |
+| FR-13 | Donor Notifications | TC-FR13-01, TC-FR13-02 | Workflow notifications and read/unread behavior confirmed (ST-01/ST-02/ST-08); evidence pending |
+| FR-14 | Donor Response Management | TC-FR14-01, TC-FR14-02 | Advisory, accept/decline and duplicate prevention confirmed (ST-03); evidence pending |
+| FR-15 | Donor Contact Privacy and Consent | TC-FR15-01, TC-FR15-02, TC-FR15-03 | Hidden-before-consent, visible-after-consent, requester isolation and health privacy confirmed (ST-04); revocation after closure/deactivation not separately verified |
+| FR-16 | Administrator Request Management | TC-FR16-01, TC-FR16-02 | Dashboard/filter/pagination and decisions with reasons confirmed (ST-10); missing-reason negative test not separately verified |
+| FR-17 | Donor Record Administration | TC-FR17-01, TC-FR17-02 | Deactivation/reactivation/reason/history and matching restriction confirmed (ST-07); donor search/pagination not verified |
+| FR-18 | Donation Outcome Reporting | TC-FR18-01, TC-FR18-02 | Completed/Not Occurred, duplicate/excess-unit validation and fulfillment confirmed (ST-05); evidence pending |
+| FR-19 | Input Validation and Data Integrity | TC-FR19-01, TC-FR19-02, TC-FR19-03 | Selected authorization, duplicate and status restrictions confirmed; broad validation remains partial |
+| FR-20 | Account Settings | TC-FR20-01, TC-FR20-02, TC-FR20-03 | Name/phone, read-only email and password change confirmed (ST-09); password negative/hash verification not recorded |
+| FR-21 | Requester and Donor Dashboards | TC-FR21-01, TC-FR21-02, TC-FR21-03 | Own-record isolation confirmed (ST-09); individual dashboard content/no-profile state not fully verified |
 
 ## 2. Non-Functional Requirements
 
-| SRS Requirement ID | Requirement | Related Test Case IDs |
-|---|---|---|
-| NFR-01 | Performance | TC-NFR01-01 |
-| NFR-02 | Security | TC-NFR02-01, TC-NFR02-02 |
-| NFR-03 | Privacy | TC-NFR03-01, TC-NFR03-02 |
-| NFR-04 | Reliability | TC-NFR04-01, TC-NFR04-02 |
-| NFR-05 | Usability | TC-NFR05-01 |
-| NFR-06 | Responsive Design | TC-NFR06-01 |
-| NFR-07 | Maintainability | TC-NFR07-01 |
-| NFR-08 | Compatibility | TC-NFR08-01 |
-
-## 3. Testing Coverage Summary
-
-| Category | Number of Requirements | Number of Planned Test Cases |
-|---|---:|---:|
-| Functional Requirements | 21 | 48 |
-| Non-Functional Requirements | 8 | 11 |
-| **Total** | **29** | **59** |
-
-## 4. Notes
-
-- Test case identifiers follow the identifiers already listed in the SRS.
-- Each test case is described in `test-cases.md`.
-- A planned test case does not mean the requirement has passed.
-- Actual results, pass/fail status, and evidence will be added after test execution.
-- If a requirement or test case changes, this matrix must also be updated.
-
-
-
-## 5. Execution Coverage Update – 28 November 2026
-
-The following requirements have been exercised in the user-confirmed manual system tests:
-
-| Requirement ID | Related test case(s) | System-test scenario | Reported result |
+| SRS ID | Requirement | Related test case IDs | Current execution coverage |
 |---|---|---|---|
-| FR-06 | TC-FR06-02 | ST-03 – Not Advised eligibility guidance and acknowledgement | PASS |
-| FR-11 | TC-FR11-01, TC-FR11-02 | ST-01 – Critical immediate matching; ST-02 – Normal matching after approval | PASS |
-| FR-12 | TC-FR12-01 | ST-01 – Anonymous matching results | PASS |
-| FR-13 | TC-FR13-01 | ST-01 and ST-02 – Donor notifications at the correct workflow stage | PASS |
-| FR-14 | TC-FR14-01, TC-FR14-02 | ST-03 – Health-check advisory, acceptance, decline, and duplicate-response prevention | PASS |
-| FR-15 | TC-FR15-01 | ST-01 – Contact details hidden before donor response/consent | PASS |
+| NFR-01 | Performance | TC-NFR01-01 | Not run; 5,000-record/20-run measurement outstanding |
+| NFR-02 | Security | TC-NFR02-01, TC-NFR02-02 | Role/access checks confirmed in ST-10; password storage and comprehensive security checks not verified |
+| NFR-03 | Privacy | TC-NFR03-01, TC-NFR03-02 | Contact disclosure and health-information/notification privacy confirmed in ST-04/ST-08; evidence pending |
+| NFR-04 | Reliability | TC-NFR04-01, TC-NFR04-02 | Not formally verified |
+| NFR-05 | Usability | TC-NFR05-01 | Formal usability/UAT not run |
+| NFR-06 | Responsive Design | TC-NFR06-01 | Not run |
+| NFR-07 | Maintainability | TC-NFR07-01 | Not formally assessed |
+| NFR-08 | Compatibility | TC-NFR08-01 | Browser compatibility not run |
 
-**Important:** These are user-confirmed system-test results, not a claim that all test cases for the listed requirements have passed. FR-15 consent-based disclosure after acceptance, and contact revocation scenarios, remain to be tested. Evidence screenshots for ST-01 to ST-03 are pending. The planned test-case totals above remain unchanged; execution status must not be inferred for untested cases.
+## 3. Automated Test-Class Traceability
+
+| Automated test ID | Test class | Related requirement / behavior | Result |
+|---|---|---|---|
+| AUTO-UT-01 | `HemolinkApplicationTests` | Application context startup | 1 passed |
+| AUTO-UT-02 | `BloodCompatibilityTest` | FR-10 blood compatibility rules | 6 passed |
+| AUTO-UT-03 | `RequestStatusPolicyTest` | FR-09/FR-16/FR-19 request status policy | 17 passed |
+| AUTO-UT-04 | `TrendCalculatorTest` | Dashboard trend/date-bucket calculation (related dashboard behavior) | 10 passed |
+| AUTO-UT-05 | `EligibilityAdvisorTest` | FR-06 eligibility advisory logic | 19 passed |
+| AUTO-UT-06 | `DonorMatchingServiceTest` | FR-11 donor matching service behavior | 8 passed after test setup correction |
+
+**Automated total:** 61 tests, 61 passed, 0 failures, 0 errors, 0 skipped, based on user-confirmed final Maven result. This table maps class-level coverage; it does not claim all requirements listed in each row are fully verified.
+
+## 4. Manual System-Test Traceability
+
+| Scenario | Main workflow | Related SRS requirements | Reported result |
+|---|---|---|---|
+| ST-01 | Critical request and immediate anonymous matching/notification | FR-07, FR-11, FR-12, FR-13, NFR-03 | PASS – user-confirmed; evidence pending |
+| ST-02 | Normal request waits for admin approval before matching/notification | FR-07, FR-11, FR-13, FR-16 | PASS – user-confirmed; evidence pending |
+| ST-03 | Donor health-check advisory, acknowledgement, accept/decline, duplicate prevention | FR-06, FR-14, FR-19 | PASS – user-confirmed; evidence pending |
+| ST-04 | Explicit consent, controlled contact disclosure, requester isolation, health privacy | FR-15, FR-09, NFR-03 | PASS – user-confirmed; evidence pending; revocation not separately checked |
+| ST-05 | Completed/Not Occurred outcomes, duplicate/excess-unit validation, fulfillment | FR-18, FR-19 | PASS – user-confirmed; evidence pending |
+| ST-06 | Admin closure and final-state action restrictions | FR-09, FR-16, FR-19 | PASS – user-confirmed; evidence pending |
+| ST-07 | Donor deactivation/reactivation, reason/history, matching/response restrictions | FR-17, FR-11, FR-14 | PASS – user-confirmed; evidence pending |
+| ST-08 | Notification generation, recipient privacy, read/unread and navigation | FR-13, NFR-03 | PASS – user-confirmed; evidence pending |
+| ST-09 | Account settings and requester/donor data isolation | FR-20, FR-21, FR-09 | PASS – user-confirmed; evidence pending |
+| ST-10 | Admin dashboard, request filtering/decisions, role access and queues | FR-03, FR-16, FR-17 | PASS – user-confirmed; evidence pending |
+
+## 5. Coverage Summary
+
+| Coverage category | Count | Interpretation |
+|---|---:|---|
+| Functional requirements in SRS | 21 | All mapped to planned functional test cases |
+| Non-functional requirements in SRS | 8 | All mapped to planned NFR test cases |
+| Total SRS requirements | 29 | Mapping exists; mapping does not mean all requirements passed |
+| Automated test classes | 6 | 61 tests reported passed |
+| Manual system scenarios | 10 | User-confirmed passed; screenshot evidence pending |
+| Formal UAT scenarios | 3 | Planned; not yet executed/recorded |
+| Integration scenarios | 4 | Planned; not yet executed/recorded |
+
+## 6. Traceability Notes and Limitations
+- Test case IDs are maintained in `test-cases.md`; this matrix does not create alternative IDs.
+- `PASS – user-confirmed` means the user reported the behavior during the walkthrough; it is not the same as independently reviewed screenshot evidence.
+- A scenario can exercise only part of a requirement. Partial coverage is explicitly identified above.
+- Unit tests verify isolated logic and do not replace system, integration, or UAT.
+- Blood compatibility tests verify configured software rules only; they do not replace clinical blood typing or hospital cross-matching.
+- Evidence IDs and attachment status are maintained in `test-execution-report.md`.
+- Update this matrix whenever a test is executed, blocked, failed, corrected, or newly added.

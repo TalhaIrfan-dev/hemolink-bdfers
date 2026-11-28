@@ -1,96 +1,114 @@
 # HemoLink – Test Plan
 
 ## 1. Introduction
-
-This document describes the basic testing plan for **HemoLink (Blood Donor Finder and Emergency Request System)**. The purpose is to check that the system works according to the requirements in the Software Requirements Specification (SRS).
+This plan defines the testing approach for **HemoLink – Blood Donor Finder and Emergency Request System (BDFERS)**. Testing evaluates the implemented system against the reconciled Software Requirements Specification (SRS), identifies defects, and records evidence. Test results must be based on actual execution; a planned test is not a passed test.
 
 ## 2. Testing Objectives
-
-- Check that the main system features work correctly.
-- Find errors before the final project demonstration.
-- Verify that users can access only the functions and information allowed for their roles.
-- Check that donor information and contact details remain private.
-- Confirm that the system handles invalid input correctly.
+- Verify the functional requirements and important user workflows.
+- Verify authorization, ownership checks, and privacy controls.
+- Verify validation, business rules, and data integrity.
+- Identify, classify, correct, and retest defects.
+- Assess relevant non-functional qualities where measurable.
+- Maintain traceability from SRS requirements to test cases and execution evidence.
 
 ## 3. Scope of Testing
-
-The following features will be tested:
-
-- User registration, login, and role-based access.
+The scope includes:
+- Registration, authentication, logout, and role-based access.
 - Donor profile and availability management.
-- Donor eligibility guidance.
-- Blood request submission and validation.
-- Donor matching and request urgency workflows.
-- Donor accept/decline responses and contact sharing.
-- Donation outcome reporting and request fulfillment.
-- Notifications and user dashboards.
+- Advisory donor eligibility assessment.
+- Blood request submission, validation, tracking, and status management.
+- Blood-group compatibility and donor matching.
+- Critical and Normal request workflows.
+- Donor health-check, accept/decline response, and duplicate-response prevention.
+- Explicit donor consent and controlled contact disclosure.
+- Donation outcome reporting, partial contributions, and request fulfillment.
+- In-app notifications and notification privacy.
 - Administrator request and donor management.
-- Account settings and data privacy.
+- Account settings and requester/donor dashboards.
+- Selected non-functional requirements: performance, security, privacy, reliability, usability, responsiveness, maintainability, and browser compatibility.
 
-## 4. Testing Types
+Out of scope are clinical validation of blood compatibility or medical suitability, external hospital/blood-bank integrations, email/SMS/push notifications, GPS/live maps, and other features excluded by the SRS.
 
-| Testing Type | Purpose |
-|---|---|
-| Unit Testing | Test individual methods or components, such as validation and matching logic. |
-| Integration Testing | Check that connected parts, such as controllers, services, repositories, and the database, work together. |
-| System Testing | Test the complete application against the SRS requirements. |
-| User Acceptance Testing (UAT) | Check the main workflows from the perspective of regular users and administrators. |
+## 4. Testing Levels and Types
+
+| Testing type | Purpose | Primary records |
+|---|---|---|
+| Unit testing | Verify individual methods/classes and business rules in isolation. | Automated test source and Maven/Surefire results |
+| Integration testing | Verify connected components such as controllers, services, repositories, and database operations. | Integration test cases and execution report |
+| System testing | Verify complete workflows in the running application against the SRS. | ST-01 to ST-10 in `test-cases.md` |
+| User Acceptance Testing (UAT) | Obtain user/administrator feedback on representative tasks and acceptance. | UAT scenarios, participant/date, feedback and outcome |
+| Non-functional testing | Evaluate measurable quality attributes such as performance, security, usability, responsiveness and compatibility. | NFR test cases and measured evidence |
 
 ## 5. Test Design Techniques
+- **Positive testing:** valid inputs and authorized workflows.
+- **Negative testing:** invalid inputs, unauthorized access, and prohibited transitions.
+- **Boundary Value Analysis (BVA):** values at, below, and above specified limits.
+- **Equivalence Partitioning (EP):** representative valid and invalid input classes.
+- **State-transition testing:** request statuses and donor response lifecycle.
+- **Decision/condition testing:** consent, request urgency, availability, and eligibility-advisory rules.
 
-The following techniques will be used where suitable:
-
-- **Positive Testing:** Check that valid input is accepted and the expected operation succeeds.
-- **Negative Testing:** Check that invalid input or unauthorized actions are rejected.
-- **Boundary Value Analysis (BVA):** Test values at and around limits, such as minimum and maximum allowed values.
-- **Equivalence Partitioning (EP):** Divide input values into valid and invalid groups and test representative values from each group.
+Use only limits defined by the SRS or implementation; do not invent validation thresholds.
 
 ## 6. Test Environment
+The recorded automated environment is:
+- Java runtime shown in test log: Java 23.0.2.
+- Java compilation target: Java 21.
+- Spring Boot application.
+- Maven Wrapper.
+- JUnit 5, Spring Boot Test, and Mockito.
+- MySQL 9.2 as shown in the local test log; active profile `local`.
+- Windows PowerShell command: `.\mvnw.cmd test`.
 
-Testing will be performed on the HemoLink web application using the project technology stack:
-
-- Backend: Java Spring Boot
-- Frontend: Thymeleaf, HTML, CSS, and JavaScript
-- Database: MySQL
-- Access: A supported web browser on a computer
-
-The actual browser, machine details, database configuration, and test data used will be recorded during test execution.
+Manual system testing was performed in the locally running HemoLink web application. The exact browser/version and machine details were not recorded and should be added by the team member if available. Do not publish passwords or real personal/health information in evidence.
 
 ## 7. Test Data
+Use synthetic/sample data only:
+- Administrator and regular-user accounts.
+- Donor profiles covering blood groups, cities, and availability states.
+- Critical and Normal blood requests.
+- Valid and invalid request values.
+- Donor health-check/advisory responses.
+- Accept, decline, and duplicate response attempts.
+- Consent granted/not granted states.
+- Completed and Not Occurred donation outcomes, including partial contributions.
+- Notifications and account-setting values.
 
-Test data will include:
-
-- Regular user and administrator accounts.
-- Donor profiles with different blood groups, cities, and availability statuses.
-- Valid and invalid blood requests.
-- Critical and Normal requests.
-- Donor accept and decline responses.
-- Valid and invalid donation outcome reports.
-- Notifications and account-setting data.
-
-Only sample project data will be used for testing.
+The ST-01/ST-02 walkthrough used A+ / 2 units / Critical and B+ / 1 unit / Normal respectively, with same-city test donors, Test Hospital, and future required dates. Avoid reusing personal data.
 
 ## 8. Test Responsibilities
-
-The project team will prepare test cases, execute tests, record actual results, and report defects. Team members will review the results and retest features after corrections.
+The project team is responsible for preparing and reviewing test cases, executing assigned tests, recording actual results, capturing evidence, reporting defects, and retesting corrections. The person assigned screenshot collection must execute the referenced scenarios rather than merely create illustrative screenshots. A reviewer should verify IDs, evidence links, and consistency with the SRS before closure.
 
 ## 9. Entry and Exit Conditions
+### Entry conditions
+- The relevant feature is implemented and available.
+- Application and required database are running.
+- Test accounts and sample data are prepared.
+- The applicable test case and expected result are understood.
 
-**Testing can start when:**
-- The feature being tested has been implemented.
-- The application and required database are available.
-- Suitable test data has been prepared.
+### Exit conditions
+- Planned tests in the agreed scope have execution results recorded.
+- Passed, failed, blocked, and not-run cases are distinguished.
+- Defects have IDs, severity, priority, status, reproduction steps, and retest details.
+- Evidence references resolve to actual files.
+- Outstanding tests and known limitations are explicitly listed.
+- Corrections are retested where applicable.
 
-**Testing can be considered complete when:**
-- All planned test cases have been executed.
-- Actual results and execution status have been recorded.
-- Failed test cases and known issues have been documented.
-- Corrected defects have been retested where possible.
+A deliverable must not be described as fully complete while required evidence or planned test activities remain outstanding.
 
-## 10. Test Records
+## 10. Test Records and Evidence
+- `test-cases.md`: detailed test cases, including automated unit-test class register and manual ST-01 to ST-10 procedures.
+- `requirements-traceability-matrix.md`: mapping from FR/NFR requirements to test cases and execution coverage.
+- `test-execution-report.md`: actual results, run summaries, evidence register, and outstanding work.
+- `defect-report.md`: defect log, correction, retest, and known limitations.
+- `evidence/`: screenshots and terminal output, named exactly by evidence IDs.
 
-Detailed test cases will be maintained in `test-cases.md`. Requirement coverage will be recorded in `requirements-traceability-matrix.md`. Actual results and pass/fail status will be filled in after tests are executed.
+Evidence filenames must match the IDs in the execution report (for example, `ST01-E01.png`). Do not mark evidence attached until the file is committed and the link has been checked.
 
----
+## 11. Current Execution Snapshot
+As of 29 November 2026, the user confirmed:
+- Six automated test classes, 61 total tests, 61 passed, zero failures and zero errors after a test-mock setup correction.
+- Manual system scenarios ST-01 through ST-10 reported as passed.
+- Screenshots for these results have not yet been supplied in the evidence folder.
+- Formal UAT, remaining integration coverage, and non-functional verification are not established as complete.
 
-**Note:** This is the test plan for the HemoLink semester project. Test results will be based on actual execution and will not be assumed in advance.
+See `test-execution-report.md` for the detailed and qualified record.
