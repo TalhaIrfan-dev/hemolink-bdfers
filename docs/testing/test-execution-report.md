@@ -121,7 +121,88 @@ The following end-to-end checks were performed manually in the locally running H
 
 **Overall result:** PASS (user-confirmed).
 
-### 6.4 System-Test Evidence Register
+
+### 6.4 ST-04 – Donor Consent and Contact Information Disclosure
+
+| Check | Actual result reported | Status |
+|---|---|---|
+| Verify contact details before consent | Contact details remained hidden before donor consent. | PASS |
+| Verify disclosure after donor acceptance and explicit consent | Requester could see donor contact details after consent. | PASS |
+| Verify requester isolation | A requester could not access another requester's request. | PASS |
+| Verify health-information privacy | Requester could not see donor health information such as date of birth, weight, or health-check answers. | PASS |
+
+**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
+
+### 6.5 ST-05 – Donation Outcome Reporting and Request Fulfillment
+
+The user confirmed that completed donation outcomes accepted a valid date and positive units; Not Occurred outcomes used zero units; duplicate outcomes and units exceeding the remaining request amount were prevented; and the request became Fulfilled when completed donation units met the requested amount.
+
+**Overall result:** PASS (user-confirmed). Detailed screenshots / transaction evidence remain pending.
+
+### 6.6 ST-06 – Request Closure and Status Restrictions
+
+The user confirmed that an administrator could close a request with a reason, closed requests no longer accepted donor responses or donation updates, and fulfilled/rejected requests could not be reopened or modified through normal actions.
+
+**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
+
+### 6.7 ST-07 – Administrator Donor Management
+
+The user confirmed donor deactivation with a reason, exclusion of deactivated donors from matching, prevention of responses by deactivated donors, reactivation, and retention of activation/deactivation history.
+
+**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
+
+### 6.8 ST-08 – Notifications
+
+The user confirmed notification generation for relevant events, recipient-only visibility, unread counts and read/unread status, opening a notification marking it read and navigating to the relevant record, mark-all-as-read, and protection of private donor health information.
+
+**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
+
+### 6.9 ST-09 – Account Settings and Data Isolation
+
+The user confirmed that users could update their name and phone number, login email remained read-only, password changes worked, users could not modify another user's account, and requester/donor dashboards showed only their own relevant records.
+
+**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
+
+### 6.10 ST-10 – Administrator Dashboard and Access Control
+
+The user confirmed correct administrator dashboard summary counts, request filtering and pagination, approve/reject/close actions with reasons, restriction of administrator pages/actions from regular users, and correct Critical / Pending Normal request queues.
+
+**Overall result:** PASS (user-confirmed). Screenshot evidence remains pending.
+
+### 6.11 System-Test Evidence Register – Additional Scenarios
+
+| Evidence ID | Required screenshot / evidence | Status |
+|---|---|---|
+| ST04-E01 | Requester view before donor consent (contact hidden) | Pending upload |
+| ST04-E02 | Donor explicit consent action | Pending upload |
+| ST04-E03 | Requester view after consent (contact visible) | Pending upload |
+| ST04-E04 | Requester blocked from another user's request | Pending upload |
+| ST04-E05 | Requester-visible donor details showing no private health data | Pending upload |
+| ST05-E01 | Completed donation outcome with date and units | Pending upload |
+| ST05-E02 | Not Occurred outcome | Pending upload |
+| ST05-E03 | Duplicate / excessive units validation | Pending upload |
+| ST05-E04 | Request fulfilled after required units reached | Pending upload |
+| ST06-E01 | Admin closure with reason | Pending upload |
+| ST06-E02 | Closed / final status action restrictions | Pending upload |
+| ST07-E01 | Donor deactivation with reason | Pending upload |
+| ST07-E02 | Deactivated donor excluded from matching / response | Pending upload |
+| ST07-E03 | Donor reactivation and history | Pending upload |
+| ST08-E01 | Recipient notification and unread state | Pending upload |
+| ST08-E02 | Read navigation and mark-all-as-read | Pending upload |
+| ST08-E03 | Notification privacy | Pending upload |
+| ST09-E01 | Account profile update and read-only email | Pending upload |
+| ST09-E02 | Password change | Pending upload |
+| ST09-E03 | Own-account / dashboard data isolation | Pending upload |
+| ST10-E01 | Admin dashboard summary | Pending upload |
+| ST10-E02 | Request filters and pagination | Pending upload |
+| ST10-E03 | Admin decision with reason and queue views | Pending upload |
+| ST10-E04 | Regular-user denial of admin-only access | Pending upload |
+
+**Evidence note:** ST-04 to ST-10 results are based on the user's direct confirmations during this walkthrough. The screenshots listed above have not yet been supplied and must be attached before final submission.
+
+### 6.12 System-Test Evidence Register – ST-01 to ST-03
+
+
 
 | Evidence ID | Required screenshot / evidence | Status |
 |---|---|---|
@@ -147,15 +228,15 @@ The following end-to-end checks were performed manually in the locally running H
 
 ## 7. Remaining Work
 
-The following planned tests have not yet been recorded as executed:
+The ten system-test scenarios ST-01 to ST-10 have been reported as passing by the user. The following work remains before D6 can be considered fully evidenced and complete:
 
-- Service and repository integration tests beyond the unit tests listed above.
-- Controller, role-based access, and security tests.
-- End-to-end system testing of complete requester, donor, and administrator workflows.
-- User acceptance testing.
-- Non-functional testing, including performance, usability, responsive layout, and browser compatibility checks.
-- Performance verification against the SRS target using 5,000 donor records and 20 matching runs.
-- Recording actual results and evidence for the remaining planned test cases.
+- Attach the requested screenshots for ST-01 to ST-10 and retain the final successful Maven output.
+- Execute and record any remaining planned test cases not covered by these ten walkthrough scenarios.
+- Run service/repository integration tests and additional controller/security tests where not already covered by the recorded scenarios.
+- Complete formal user acceptance testing and record participant, date, feedback, and outcome.
+- Perform and record non-functional testing (performance, usability, responsive layout, and browser compatibility).
+- Verify the SRS performance target using 5,000 donor records and 20 matching runs, if this target remains applicable to the submission.
+- Review the test-case list and RTM so each requirement is accurately marked as tested, partially tested, or not tested. User-confirmed walkthroughs are not a substitute for retained evidence.
 
 ## 8. Evidence – Automated Tests
 
@@ -169,4 +250,4 @@ Evidence should show the command, test count, failures/errors, and build result.
 
 ---
 
-**Status:** Six automated test classes and three user-confirmed system-test scenarios have been executed. The user confirmed that all 61 tests passed after correcting the donor matching test setup. Screenshot evidence for ST-01 to ST-03, further system tests, integration tests, UAT, and non-functional testing remain outstanding. Full Deliverable 6 execution remains in progress.
+**Status:** Six automated test classes and ten user-confirmed system-test scenarios have been executed. The user confirmed that all 61 tests passed after correcting the donor matching test setup. Screenshot evidence for ST-01 to ST-03, further system tests, integration tests, UAT, and non-functional testing remain outstanding. Full Deliverable 6 execution remains in progress.

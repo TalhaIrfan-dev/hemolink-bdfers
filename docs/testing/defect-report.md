@@ -14,7 +14,7 @@ This document records defects and test-related issues discovered during test exe
 | Fixed test-related issues | 1 |
 | Retested successfully | 1 |
 
-These counts describe the automated-test issue log. The three manual system-test scenarios ST-01 to ST-03 have also been reported as passing by the user; no additional defect was reported during those walkthroughs. Their screenshot evidence is still pending, and these results do not mean the complete application is defect-free.
+These counts describe the automated-test issue log. The ten manual system-test scenarios ST-01 to ST-10 have also been reported as passing by the user; no additional defect was reported during those walkthroughs. Their screenshot evidence is still pending, and these results do not mean the complete application is defect-free.
 
 ## 3. Defect Log
 
@@ -57,8 +57,8 @@ This was an issue in the test setup, not a confirmed defect in the production ap
 
 ## 5. System-Test Observations
 
-- ST-01 (Critical request and immediate donor matching), ST-02 (Normal request and admin approval), and ST-03 (donor response and eligibility advisory) were reported as passing by the user during manual walkthroughs.
-- No new application defect was reported during these three walkthroughs.
+- ST-01 through ST-10 were reported as passing by the user during manual walkthroughs. These cover critical and normal request workflows, donor eligibility and responses, consent-based contact disclosure, donation outcomes and fulfillment, request closure, donor administration, notifications, account settings/data isolation, and administrator dashboard/access control.
+- No new application defect was reported during these ten walkthroughs.
 - These observations are based on user confirmation; supporting screenshots have not yet been attached to the report.
 - Continue defect logging if later system, integration, UAT, or non-functional tests reveal failures.
 
@@ -72,4 +72,4 @@ This was an issue in the test setup, not a confirmed defect in the production ap
 
 ---
 
-**Status:** One test setup issue was corrected and successfully retested. No confirmed production application defect has been identified by the automated tests recorded so far. Defect tracking remains open during further testing.
+**Status:** One test setup issue was corrected and successfully retested. No confirmed production application defect has been reported during the ten user-confirmed system-test scenarios. This does not establish that the application is defect-free; defect tracking remains open until remaining planned tests, UAT, and non-functional testing are completed.
