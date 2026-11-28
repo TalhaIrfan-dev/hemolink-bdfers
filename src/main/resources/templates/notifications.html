@@ -50,35 +50,35 @@
             </th:block>
         </th:block>
 
+        
         <ul class="hl-notification-list" th:unless="${notifications.empty}">
             <li th:each="n : ${notifications.content}"
                 th:classappend="${!n.read} ? 'is-unread'">
 
                 <form th:action="@{/notifications/{id}/open(id=${n.id})}" method="post">
-                    <button type="submit"
-                            class="hl-notification"
-                            th:with="iconName=${@display.notificationIcon(n.type)}">
+                    <button type="submit" class="hl-notification">
 
-                        <span class="hl-notification-icon"
-                            th:classappend="${@display.notificationTone(n.type)}">
-
-                            <th:block th:replace="~{fragments/icons :: icon(${iconName})}"></th:block>
+                        <span class="hl-notification-icon">
+                            <th:block th:replace="~{fragments/icons :: icon('bell')}"></th:block>
                         </span>
 
                         <span class="hl-notification-body">
+
                             <span class="hl-notification-type">
                                 <span th:text="${n.typeLabel}">Type</span>
                                 <span class="hl-new-badge" th:unless="${n.read}">New</span>
                             </span>
 
                             <span class="hl-notification-message"
-                                th:text="${n.message}">Message</span>
+                                th:text="${n.message}">
+                                Message
+                            </span>
 
                             <span class="hl-notification-time"
-                                th:attr="title=${@display.dateTime(n.createdAt)}"
-                                th:text="${@display.relative(n.createdAt)}">
-                                10 minutes ago
+                                th:text="${#temporals.format(n.createdAt, 'dd MMM yyyy, hh:mm a')}">
+                                28 Nov 2026, 10:30 AM
                             </span>
+
                         </span>
 
                         <span class="hl-notification-go" aria-hidden="true">
@@ -89,6 +89,7 @@
                 </form>
             </li>
         </ul>
+
 
         <th:block th:replace="~{fragments/ui :: pager(${notifications},
                  @{/notifications(unread=${unreadOnly}, page=${notifications.number - 1})},
