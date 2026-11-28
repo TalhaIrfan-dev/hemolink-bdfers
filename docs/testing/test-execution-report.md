@@ -9,23 +9,53 @@ This report records the test execution performed for HemoLink. Results are limit
 | Item | Details |
 |---|---|
 | Project | HemoLink – Blood Donor Finder and Emergency Request System |
-| Backend | Java 21 / Spring Boot |
+| Backend | Java / Spring Boot |
+| Java runtime shown in test log | Java 23.0.2 |
+| Java compilation target | Java 21 |
 | Build tool | Maven Wrapper |
 | Test framework | JUnit 5 / Spring Boot Test |
-| Database | MySQL, as configured in the local application |
+| Database | MySQL 9.2, as shown in the local test log |
+| Active profile | `local` |
 | Execution date | 28 November 2026 |
 | Execution command | `.\mvnw.cmd test` (Windows PowerShell) |
 
-Machine details and exact browser/version were not recorded for these automated test runs.
+The test log shows the application connecting to the local `hemolink_db` database. Machine details and exact browser/version were not recorded for these automated test runs.
 
 ## 3. Execution Summary
 
+The first full run included all six test classes. Two methods in `DonorMatchingServiceTest` initially errored because the notification-service mock returned `null`. The test setup was corrected and the user confirmed that the subsequent test run passed.
+
 | Run | Test class / method | Test level | Result | Notes |
 |---|---|---|---|---|
-| 1 | `HemolinkApplicationTests.contextLoads()` | Spring application-context test | PASS | Spring application context loaded successfully. One test was reported with zero failures and zero errors. |
-| 2 | `BloodCompatibilityTest` | Unit testing | PASS | The team reported that the test class passed. It contains six test methods covering all eight recipient blood groups, compatible and incompatible donation combinations, null donor/recipient inputs, and a null-recipient exception. |
+| 1 | `HemolinkApplicationTests.contextLoads()` | Spring application-context test | PASS | Spring application context loaded successfully. One test, zero failures, and zero errors. |
+| 2 | `BloodCompatibilityTest` | Unit testing | PASS | Six test methods covering compatibility rules and null-input behavior. |
+| 3 | `RequestStatusPolicyTest` | Unit testing | PASS | Seventeen test methods covering request status transition rules. |
+| 4 | `TrendCalculatorTest` | Unit testing | PASS | Ten test methods covering trend period and date-bucket calculations. |
+| 5 | `EligibilityAdvisorTest` | Unit testing | PASS | Nineteen test methods covering donor eligibility advisory logic. |
+| 6 | `DonorMatchingServiceTest` | Unit testing | PASS after correction | Eight test methods. Two initially errored because the notification mock was not stubbed; the test setup was corrected and the user confirmed the retest passed. |
 
-The exact aggregate Maven test count and elapsed time for Run 2 have not been copied into this report. Add them from the Maven `Tests run` summary if the terminal output is available.
+### 3.1 Final Automated Test Summary
+
+| Measure | Final result |
+|---|---:|
+| Test classes | 6 |
+| Tests executed | 61 |
+| Passed | 61 |
+| Failed assertions | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+| Final build result | BUILD SUCCESS (confirmed by user after correction) |
+
+The six test classes contain 1 + 6 + 17 + 10 + 19 + 8 = **61 test methods**.
+
+### 3.2 Initial Run and Retest
+
+| Stage | Tests run | Passed | Failures | Errors | Result |
+|---|---:|---:|---:|---:|---|
+| Initial run | 61 | 59 | 0 | 2 | BUILD FAILURE |
+| Retest after test setup correction | 61 | 61 | 0 | 0 | BUILD SUCCESS (user-confirmed) |
+
+The initial Maven output is retained as evidence of the two test errors. The final successful retest output should also be saved or captured for the project submission.
 
 ## 4. Detailed Results – Blood Compatibility
 
@@ -40,27 +70,35 @@ The exact aggregate Maven test count and elapsed time for Run 2 have not been co
 
 ## 5. Defects and Observations
 
-- No failure was reported in the two automated test runs recorded above.
-- No defect was identified by these tests.
+- The initial full test run reported two errors in `DonorMatchingServiceTest`. The cause was incomplete Mockito test setup: the mocked notification service returned `null`, and the service attempted to set the notification message.
+- A notification mock stub was added to the test setup. The user confirmed that the subsequent test run passed.
+- This was a test setup issue, not a confirmed production application defect. It is documented in `defect-report.md` for traceability.
 - The application-context test confirms startup/context loading only; it does not verify all user workflows.
 - Blood compatibility unit tests verify the application's predefined lookup rules only. They do not replace clinical blood typing or hospital cross-matching.
-- Ensure the `BloodCompatibilityTest.java` source file is committed and pushed so the executed test is retained in the repository.
+- The current automated tests cover selected business logic and application startup; they do not establish that every SRS requirement has passed system testing.
 
 ## 6. Remaining Work
 
 The following planned tests have not yet been recorded as executed:
 
-- Request status transition policy.
-- Trend calculation and eligibility advisory.
-- Service and repository integration tests.
+- Service and repository integration tests beyond the unit tests listed above.
 - Controller, role-based access, and security tests.
-- End-to-end system testing and user acceptance testing.
-- Non-functional testing, including performance and responsive layout checks.
+- End-to-end system testing of complete requester, donor, and administrator workflows.
+- User acceptance testing.
+- Non-functional testing, including performance, usability, responsive layout, and browser compatibility checks.
+- Performance verification against the SRS target using 5,000 donor records and 20 matching runs.
+- Recording actual results and evidence for the remaining planned test cases.
 
 ## 7. Evidence
 
-Attach the Maven terminal output or screenshot for each run when preparing the final submission. Evidence should show the command, test count, failures/errors, and build result.
+| Evidence ID | Evidence | Status |
+|---|---|---|
+| E-01 | Initial Maven output showing 61 tests run, 59 passed, and 2 errors | Available in the captured terminal log |
+| E-02 | Corrected `DonorMatchingServiceTest` setup with notification mock stub | Retain the updated test source / commit |
+| E-03 | Final Maven output showing 61 tests passed, 0 failures, and 0 errors | Capture and save the successful retest output |
+
+Evidence should show the command, test count, failures/errors, and build result. The successful retest result is currently recorded based on the user's confirmation; attach its terminal output when available.
 
 ---
 
-**Status:** Initial automated testing completed; full Deliverable 6 execution remains in progress.
+**Status:** Six automated test classes have been executed. The user confirmed that all 61 tests passed after correcting the donor matching test setup. Full Deliverable 6 execution remains in progress.

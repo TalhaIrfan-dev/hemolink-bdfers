@@ -2,31 +2,67 @@
 
 ## 1. Purpose
 
-This document records defects discovered during test execution. It will be updated as additional test cases are executed.
+This document records defects and test-related issues discovered during test execution. It will be updated as additional test cases are executed.
 
 ## 2. Defect Summary
 
 | Item | Current count |
 |---|---:|
-| Defects identified in executed tests | 0 |
-| Open defects | 0 |
-| Fixed defects | 0 |
-| Retested defects | 0 |
+| Test-related issues identified | 1 |
+| Confirmed production application defects | 0 |
+| Open issues | 0 |
+| Fixed test-related issues | 1 |
+| Retested successfully | 1 |
 
-These counts apply only to the tests recorded in `test-execution-report.md`. They do not mean the complete application is defect-free.
+These counts apply only to the automated tests recorded in `test-execution-report.md`. They do not mean the complete application is defect-free.
 
 ## 3. Defect Log
 
-| Defect ID | Related Test Case | Description | Severity | Priority | Status | Reproduction Steps | Retest Result |
+| Defect ID | Related Test Case / Test | Description | Severity | Priority | Status | Reproduction Steps | Retest Result |
 |---|---|---|---|---|---|---|---|
-| — | — | No defects have been identified in the automated tests executed so far. | — | — | — | — | — |
+| DEF-TEST-001 | `DonorMatchingServiceTest` (2 methods) | The mocked notification service returned `null` because its `build(...)` method was not stubbed. `DonorMatchingService.generateMatches()` then attempted to call `setMessage(...)` on the null notification, causing a `NullPointerException` in two test methods. | Low | Medium | Fixed and retested | Run `.\mvnw.cmd test`. In the initial run, observe errors in `generateMatchesShouldCreateMatchesForCriticalPendingRequest` and `generateMatchesShouldNotCreateDuplicateForRepeatedCandidate`. | Notification mock setup was corrected to return a `Notification` object. The user confirmed the subsequent full test run passed: 61 tests, 0 failures, 0 errors. |
 
-## 4. Known Limitations / Pending Verification
+## 4. Issue Details
 
-- Only the Spring application-context test and blood compatibility unit tests have been recorded as passed.
-- Request workflows, security boundaries, notifications, database operations, and complete user journeys still require execution.
+### DEF-TEST-001 – Missing notification mock setup
+
+**Affected test methods**
+
+- `generateMatchesShouldCreateMatchesForCriticalPendingRequest`
+- `generateMatchesShouldNotCreateDuplicateForRepeatedCandidate`
+
+**Observed error**
+
+`NullPointerException: Cannot invoke "Notification.setMessage(String)" because "alert" is null`
+
+**Reported location**
+
+`DonorMatchingService.generateMatches()` at the line where the notification message is assigned. The initial test output identified line 127; source line numbers may change.
+
+**Cause**
+
+The test used a mocked notification service. Mockito returned `null` for the unstubbed `build(...)` method, while the service code expected a `Notification` object.
+
+**Correction**
+
+A Mockito stub was added in the `DonorMatchingServiceTest` setup so that the notification service returns a new `Notification` object for the matching notification call.
+
+**Retesting**
+
+The user confirmed that the complete Maven test run passed after the correction. The final reported result was 61 tests passed, zero failures, and zero errors.
+
+**Classification**
+
+This was an issue in the test setup, not a confirmed defect in the production application. It is retained in this report because it caused the initial automated test run to fail and required correction before the tests could pass.
+
+## 5. Known Limitations / Pending Verification
+
+- The six automated test classes currently recorded cover application-context loading and selected business logic.
+- Controller and repository integration behavior, role-based access, notifications in complete workflows, and end-to-end user journeys still require further testing.
 - Performance, usability, responsive design, and browser compatibility have not yet been verified.
+- The successful unit-test run does not prove that all functional and non-functional requirements have passed.
+- The successful retest output should be saved as supporting evidence when available.
 
 ---
 
-**Status:** No defects recorded so far; defect tracking remains open during further testing.
+**Status:** One test setup issue was corrected and successfully retested. No confirmed production application defect has been identified by the automated tests recorded so far. Defect tracking remains open during further testing.
