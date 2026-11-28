@@ -236,7 +236,8 @@ public class BloodRequestService {
         RequestAdminStatus status = request.getAdminStatus();
         boolean critical = request.getUrgency() == RequestUrgency.CRITICAL;
 
-        // 1. Submitted
+        
+        // 1. Request submitted
         timeline.add(new TimelineEntry(
                 "Request submitted",
                 request.getUnitsRequired() + " unit(s) of "
@@ -245,35 +246,74 @@ public class BloodRequestService {
                 request.getCreatedAt(),
                 State.DONE));
 
-        // 2. Administrator review (optional for Critical requests, D-15)
-        if (request.getReviewedAt() != null) {
-            boolean rejected = status == RequestAdminStatus.REJECTED;
-            timeline.add(new TimelineEntry(
-                    rejected ? "Rejected by an administrator" : "Approved by an administrator",
-                    rejected ? "Reason: " + request.getRejectionReason() : null,
-                    request.getReviewedAt(),
-                    State.DONE));
-        } else if (status == RequestAdminStatus.PENDING) {
-            timeline.add(new TimelineEntry(
-                    critical ? "Administrator review (optional)" : "Awaiting administrator approval",
-                    critical
-                            ? "Critical requests are matched immediately; an administrator may still review it."
-                            : "Matching starts after an administrator approves this request.",
-                    null,
-                    critical ? State.PENDING : State.CURRENT));
-        }
+        // Matching status
+        boolean matchingStarted =
+                request.getMatchingStatus() != MatchingStatus.NOT_STARTED;
 
-        // 3. Matching
-        boolean matchingStarted = request.getMatchingStatus() != MatchingStatus.NOT_STARTED;
-        timeline.add(new TimelineEntry(
-                "Donor matching",
-                matchingStarted
-                        ? matchCount + " potential donor(s) found, " + accepted + " accepted."
-                        : "Not started yet.",
-                null,
-                matchingStarted
-                        ? (RequestStatusPolicy.isActive(status) ? State.CURRENT : State.DONE)
-                        : State.PENDING));
+        if (critical) {
+            // 2. Critical requests: matching starts immediately.
+            timeline.add(new TimelineEntry(
+                    "Immediate donor matching",
+                    matchingStarted
+                            ? matchCount + " potential donor(s) found, "
+                                    + accepted + " accepted."
+                            : "Donor matching is starting.",
+                    null,
+                    matchingStarted
+                            ? (RequestStatusPolicy.isActive(status)
+                                    ? State.CURRENT : State.DONE)
+                            : State.CURRENT));
+
+            // 3. Administrator review is optional and does not delay matching.
+            if (request.getReviewedAt() != null) {
+                boolean rejected = status == RequestAdminStatus.REJECTED;
+                timeline.add(new TimelineEntry(
+                        rejected ? "Rejected by an administrator"
+                                : "Reviewed by an administrator",
+                        rejected
+                                ? "Reason: " + request.getRejectionReason()
+                                : "The administrator reviewed this request.",
+                        request.getReviewedAt(),
+                        State.DONE));
+            } else if (status == RequestAdminStatus.PENDING) {
+                timeline.add(new TimelineEntry(
+                        "Administrator review (optional)",
+                        "Donor matching started immediately. Administrator review "
+                                + "may take place while donor responses are in progress.",
+                        null,
+                        State.PENDING));
+            }
+        } else {
+            // 2. Normal requests: administrator approval is required first.
+            if (request.getReviewedAt() != null) {
+                boolean rejected = status == RequestAdminStatus.REJECTED;
+                timeline.add(new TimelineEntry(
+                        rejected ? "Rejected by an administrator"
+                                : "Approved by an administrator",
+                        rejected ? "Reason: " + request.getRejectionReason() : null,
+                        request.getReviewedAt(),
+                        State.DONE));
+            } else if (status == RequestAdminStatus.PENDING) {
+                timeline.add(new TimelineEntry(
+                        "Awaiting administrator approval",
+                        "Donor matching starts after an administrator approves this request.",
+                        null,
+                        State.CURRENT));
+            }
+
+            // 3. Matching starts only after approval.
+            timeline.add(new TimelineEntry(
+                    "Donor matching",
+                    matchingStarted
+                            ? matchCount + " potential donor(s) found, "
+                                    + accepted + " accepted."
+                            : "Not started yet.",
+                    null,
+                    matchingStarted
+                            ? (RequestStatusPolicy.isActive(status)
+                                    ? State.CURRENT : State.DONE)
+                            : State.PENDING));
+        }
 
         // 4. Donations
         LocalDateTime lastDonation = donationRecordRepository
