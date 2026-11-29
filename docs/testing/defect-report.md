@@ -1,80 +1,128 @@
 # HemoLink – Defect Report
 
 ## 1. Purpose
-
-This document records defects and test-related issues discovered during test execution. It will be updated as additional test cases are executed.
+This report records defects and test-related issues identified during HemoLink testing. It distinguishes production application defects from issues in the automated test setup. The report records the final automated regression result and remains active for any defects found during remaining UAT and non-functional testing.
 
 ## 2. Defect Summary
 
 | Item | Current count |
 |---|---:|
-| Test-related issues identified | 1 |
-| Confirmed production application defects | 0 |
-| Open issues | 0 |
-| Fixed test-related issues | 1 |
-| Retested successfully | 1 |
+| Test setup/configuration issues corrected and retested | 3 |
+| Additional integration-test assertion correction | 1 |
+| Confirmed application defects recorded in this report | 3 |
+| Application defects resolved | 1 (critical request timeline) |
+| Application defects deferred / marked Won't Fix | 2 (admin and requester dashboard charts) |
+| Open defects currently scheduled for correction | 0 |
+| Known unresolved defects retained in the record | 2 |
 
-These counts describe the automated-test issue log. The ten manual system-test scenarios ST-01 to ST-10 have also been reported as passing by the user; no additional defect was reported during those walkthroughs. Their screenshot evidence is still pending, and these results do not mean the complete application is defect-free.
+The two dashboard chart issues are intentionally retained as **Won't Fix / Deferred**, according to the project team's decision. They are unresolved application defects, not successful test results. “No open defects scheduled for correction” must not be interpreted as “no known defects.” Severity and priority for the three application defects were not supplied in the testing record and are therefore marked **Not formally assessed** rather than guessed.
+
+The final full-suite Maven run passed 122/122 automated tests. That result does not contradict the chart defects: the affected chart behavior was not demonstrated as correctly tested by the automated suite. Manual results remain user-confirmed; screenshots are pending unless listed as attached.
 
 ## 3. Defect Log
 
-| Defect ID | Related Test Case / Test | Description | Severity | Priority | Status | Reproduction Steps | Retest Result |
-|---|---|---|---|---|---|---|---|
-| DEF-TEST-001 | `DonorMatchingServiceTest` (2 methods) | The mocked notification service returned `null` because its `build(...)` method was not stubbed. `DonorMatchingService.generateMatches()` then attempted to call `setMessage(...)` on the null notification, causing a `NullPointerException` in two test methods. | Low | Medium | Fixed and retested | Run `.\mvnw.cmd test`. In the initial run, observe errors in `generateMatchesShouldCreateMatchesForCriticalPendingRequest` and `generateMatchesShouldNotCreateDuplicateForRepeatedCandidate`. | Notification mock setup was corrected to return a `Notification` object. The user confirmed the subsequent full test run passed: 61 tests, 0 failures, 0 errors. |
+| Defect ID | Related test / requirement | Description | Severity | Priority | Status | Correction / disposition and retest |
+|---|---|---|---|---|---|---|
+| DEF-TEST-001 | `DonorMatchingServiceTest` | Unstubbed mocked notification service returned null and caused two test errors. | Low | Medium | Fixed and retested | Mockito setup stub added; unit batch and final 122-test suite passed. Test setup issue, not a production defect. |
+| DEF-TEST-002 | Controller/MVC tests | Six controller tests errored because mocked services returned null view/response data rendered by Thymeleaf. | Low | Medium | Fixed and retested | Realistic DTO and empty-page fixtures added; final controller batch passed. Test setup issue, not a production defect. |
+| DEF-TEST-003 | `AdminControllerTest`, `MatchingControllerTest` | MVC slices lacked the Thymeleaf `display` helper bean. | Low | Medium | Fixed and retested | Imported `DisplayFormat` and `TimeConfig`; final controller batch passed. Test setup issue, not a production defect. |
+| DEF-APP-001 | FR-09; request tracking / critical request timeline | Critical request timeline did not work/display correctly during application testing. | Not formally assessed | Not formally assessed | **Resolved** | User confirms the issue was corrected. Exact fix reference and separate retest evidence were not supplied; do not invent them. |
+| DEF-APP-002 | FR-16; administrator dashboard charts | Charts on the administrator dashboard do not work correctly. | Not formally assessed | **Won't Fix (team decision)** | **Deferred / Won't Fix** | Known unresolved issue. Team has decided not to correct it for this release. Retain as a limitation; do not mark PASS. |
+| DEF-APP-003 | FR-21; requester dashboard charts | Charts on the requester dashboard do not work correctly. | Not formally assessed | **Won't Fix (team decision)** | **Deferred / Won't Fix** | Known unresolved issue. Team has decided not to correct it for this release. Retain as a limitation; do not mark PASS. |
 
-## 4. Issue Details
+One additional integration-test assertion correction is documented separately below. It was a test assertion correction, not a production application defect.
+
+## 4. Detailed Issue Record
 
 ### DEF-TEST-001 – Missing notification mock setup
 
-**Affected test methods**
+**Classification:** Automated test setup issue; not a confirmed production application defect.
 
+**Affected test methods**
 - `generateMatchesShouldCreateMatchesForCriticalPendingRequest`
 - `generateMatchesShouldNotCreateDuplicateForRepeatedCandidate`
 
 **Observed error**
-
-`NullPointerException: Cannot invoke "Notification.setMessage(String)" because "alert" is null`
+```text
+NullPointerException: Cannot invoke "Notification.setMessage(String)" because "alert" is null
+```
 
 **Reported location**
-
-`DonorMatchingService.generateMatches()` at the line where the notification message is assigned. The initial test output identified line 127; source line numbers may change.
+`DonorMatchingService.generateMatches()` at the line where the notification message is assigned. The initial output identified line 127; source line numbers can change.
 
 **Cause**
+The test used a mocked notification service. Mockito returned `null` for the unstubbed `build(...)` method, while the service expected a `Notification` object.
 
-The test used a mocked notification service. Mockito returned `null` for the unstubbed `build(...)` method, while the service code expected a `Notification` object.
+**Correction applied**
+The test setup was updated with a Mockito stub so the notification service returns a new `Notification` object for the matching notification call. The user reported adding the required `Notification` and `NotificationType` imports and a lenient stub in `DonorMatchingServiceTest.setUp()`.
 
-**Correction**
+**Retest**
+The initial correction was retested successfully in the 61-test unit batch. The final complete Maven suite subsequently passed with 122 tests, 0 failures, 0 errors, 0 skipped, and BUILD SUCCESS.
 
-A Mockito stub was added in the `DonorMatchingServiceTest` setup so that the notification service returns a new `Notification` object for the matching notification call.
+**Evidence**
+- Initial Maven output: retain the captured log showing 59 passed and 2 errors.
+- Correction: retain the corrected test source / Git commit.
+- Retest: attach final Maven output as `AUTO-E01.png` or a text log in the evidence folder.
 
-**Retesting**
+### DEF-APP-001 – Critical request timeline
 
-The user confirmed that the complete Maven test run passed after the correction. The final reported result was 61 tests passed, zero failures, and zero errors.
+**Classification:** Production application defect; resolved according to the user-provided project history.
 
-**Classification**
+**Observed behavior:** The critical request timeline was not working/displaying correctly.
 
-This was an issue in the test setup, not a confirmed defect in the production application. It is retained in this report because it caused the initial automated test run to fail and required correction before the tests could pass.
+**Current status:** Resolved. The precise correction, commit/PR, execution date, and standalone retest evidence have not been provided in the available record. The defect is recorded as resolved based on the user's confirmation, with evidence details left unspecified.
+
+### DEF-APP-002 – Administrator dashboard charts
+
+**Classification:** Production application defect; unresolved.
+
+**Observed behavior:** Charts on the administrator dashboard do not work correctly.
+
+**Current status:** Won't Fix / Deferred by team decision. The chart issue remains a known limitation. It must not be counted as fixed or passed in D6/D7 reporting.
+
+### DEF-APP-003 – Requester dashboard charts
+
+**Classification:** Production application defect; unresolved.
+
+**Observed behavior:** Charts on the requester dashboard do not work correctly.
+
+**Current status:** Won't Fix / Deferred by team decision. The chart issue remains a known limitation. It must not be counted as fixed or passed in D6/D7 reporting.
 
 ## 5. System-Test Observations
+- ST-01 through ST-10 were reported by the user as exercised, but the blanket PASS status must be qualified: the critical request timeline issue was subsequently corrected, and the administrator/requester dashboard chart issues remain unresolved (DEF-APP-002 and DEF-APP-003).
+- Scenarios covered Critical and Normal request workflows, donor advisory and response, contact consent/privacy, donation outcomes and fulfillment, request closure, donor administration, notifications, account settings/data isolation, and administrator dashboard/access control.
+- The timeline and chart defects above are known application defects from the project testing history; the two chart defects remain Won't Fix.
+- Screenshot collection for these scenarios has been assigned to a teammate. Results remain user-confirmed; the files will be attached and reviewed when returned.
+- If the assigned evidence collection team member discovers a failure or cannot reproduce a reported result, record a new defect or revise the relevant test status; do not silently retain PASS.
 
-- ST-01 through ST-10 were reported as passing by the user during manual walkthroughs. These cover critical and normal request workflows, donor eligibility and responses, consent-based contact disclosure, donation outcomes and fulfillment, request closure, donor administration, notifications, account settings/data isolation, and administrator dashboard/access control.
-- No new application defect was reported during these ten walkthroughs.
-- These observations are based on user confirmation; supporting screenshots have not yet been attached to the report.
-- Continue defect logging if later system, integration, UAT, or non-functional tests reveal failures.
+## 6. Known Limitations and Pending Verification
+- The final complete Maven suite passed: 122 tests, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS. This is the final automated regression result.
+- Controller tests cover selected routes, validation, view rendering, redirects, and access restrictions. Full service/repository/database integration coverage is not established by these results.
+- Formal UAT has not yet been documented with participants, dates, feedback, and outcomes.
+- Performance, usability, responsive design, maintainability review, and browser compatibility remain unverified.
+- The SRS performance target using 5,000 donor records and 20 matching runs has not been evidenced.
+- Some individual functional cases remain not run or partially covered; see `test-cases.md` and `requirements-traceability-matrix.md`.
+- Successful automated tests and user-confirmed walkthroughs do not prove every SRS requirement has passed.
+- The final full-suite screenshot is included as `AUTO-E04.png` in the updated package. Remaining screenshots have been assigned to a teammate and should be attached/reviewed when returned.
 
-## 6. Known Limitations / Pending Verification
+## 7. Defect Management Rules
+For every new issue, assign a unique defect ID and record:
+1. Summary and affected requirement/test case.
+2. Environment and preconditions.
+3. Exact reproduction steps and test data (synthetic only).
+4. Expected versus actual result.
+5. Severity and priority with rationale.
+6. Status (Open, In Progress, Fixed, Retest Passed, Reopened, or Deferred).
+7. Correction reference (commit/PR) and retest result.
+8. Evidence filenames/IDs.
 
-- The six automated test classes currently recorded cover application-context loading and selected business logic.
-- Controller and repository integration behavior, role-based access, notifications in complete workflows, and end-to-end user journeys still require further testing.
-- Performance, usability, responsive design, and browser compatibility have not yet been verified.
-- The successful unit-test run does not prove that all functional and non-functional requirements have passed.
-- The successful retest output should be saved as supporting evidence when available.
+Do not mark a defect Fixed until the correction is implemented. Do not mark it Retest Passed until the relevant test has been rerun successfully.
 
 ---
 
 **Status:** One test setup issue was corrected and successfully retested. No confirmed production application defect has been reported during the ten user-confirmed system-test scenarios. This does not establish that the application is defect-free; defect tracking remains open until remaining planned tests, UAT, and non-functional testing are completed.
 
-## 7. Additional Walkthrough Observations � 29 November 2026
+## 7. Additional Walkthrough Observations � 29 November 2026
 
 The following observations were recorded during manual system testing:
 
