@@ -1,14 +1,14 @@
 
 package com.hemolink.bdfers.service;
 
-import com.hemolink.bdfers.dto.response.TrendData;
-import org.junit.jupiter.api.Test;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+
+import com.hemolink.bdfers.dto.response.TrendData;
 
 class TrendCalculatorTest {
 
