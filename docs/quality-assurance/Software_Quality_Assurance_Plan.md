@@ -58,7 +58,7 @@ The following objectives define the expected quality of HemoLink.
 | --- | --- | --- | --- |
 | NFR-01 | Performance | Donor matching over 5,000 seeded donor records must average 2 seconds or less across 20 test runs. Standard pages must load within 3 seconds. The system must support 10 simultaneous users without errors under defined test conditions. | Timing tests and concurrent-user tests. Record machine specifications and dataset size. |
 | NFR-02 | Security | Passwords must use salted password hashes. Database queries must be parameterized, output must be escaped, and protected endpoints must enforce server-side authorization. Sessions must expire after 30 minutes of inactivity. | Database inspection, SQL injection tests, output-security checks, and authorization tests. |
-| NFR-03 | Privacy | Donor names and phone numbers must remain hidden from requesters until all contact-disclosure conditions in FR-15 are satisfied. Date of birth, weight, and other private eligibility information must not be exposed. Only dummy or sample personal data may be used during development and testing. | Privacy and access-control tests, decision-table testing, and sample-data review. |
+| NFR-03 | Privacy | Donor names and phone numbers must remain hidden from requesters until the donor accepts the specific request and explicitly consents to sharing contact information. Only the requester associated with that request may view the disclosed contact information. Administrator approval is not required for contact disclosure. Date of birth, weight, and other private eligibility information must not be exposed. Only dummy or sample personal data may be used during development and testing. | Privacy and access-control tests, decision-table testing, and sample-data review. |
 | NFR-04 | Reliability | Invalid inputs and unexpected errors must not expose internal technical details or corrupt existing records. The defined negative test suite must produce no HTTP 500 errors, and multi-step database updates must remain consistent. | Negative testing, error monitoring, fault testing, and database consistency checks. |
 | NFR-05 | Usability | At least 80% of predefined UAT tasks must be completed without assistance by at least three non-team testers. A first-time requester must be able to submit a blood request within 3 minutes. Validation messages must identify the affected field and explain the validation rule. | User Acceptance Testing, task-completion timing, and validation-message review. |
 | NFR-06 | Responsive design | Main pages must remain usable at a minimum screen width of 360 pixels and adapt to commonly used desktop, tablet, and mobile screen sizes. | Browser developer tools and responsive-layout testing at different screen sizes. |
@@ -342,17 +342,17 @@ Risks with high likelihood or high impact will receive greater attention and sho
 | Risk ID | Identified Risk | Likelihood | Impact | Mitigation Strategy |
 | --- | --- | --- | --- | --- |
 | R-01 | Unauthorized access to user accounts or protected functions | Medium | High | Use secure password hashing, authentication checks, role-based authorization, and session management. |
-| R-02 | Exposure of sensitive donor information | Medium | High | Restrict access to private donor information, review contact-disclosure rules, and verify authorization before displaying sensitive data. |
+| R-02 | Exposure of sensitive donor information | Medium | High | Reveal donor contact information only after acceptance of the specific request and explicit donor consent; restrict visibility to the requester associated with that request. Verify the rule with privacy and authorization tests. |
 | R-03 | Incorrect donor eligibility or blood-group matching results | Medium | High | Verify matching and eligibility rules against approved requirements, use boundary tests, and clearly communicate that results are advisory. |
 | R-04 | Invalid or inconsistent blood request status transitions | Medium | High | Validate allowed status transitions in the service layer and test both valid and invalid workflow operations. |
 | R-05 | Database failure, data loss, or inconsistent records | Medium | High | Use database constraints, transactions, migration scripts, and regular database backups. |
-| R-06 | Insufficient automated test coverage | High | High | Develop unit and integration tests for critical services, controllers, security rules, and database operations. |
+| R-06 | Insufficient or incomplete test verification | High | High | Maintain requirement-to-test mapping and add tests for critical workflows. Evaluate adequacy using test results and evidence; do not infer coverage from the automated test count alone. |
 | R-07 | Integration problems between application layers | Medium | Medium | Follow the approved layered architecture, use clear interfaces, and perform integration testing after connecting components. |
-| R-08 | Performance degradation with a large number of donor records | Medium | High | Test donor matching with at least 5,000 seeded donor records and measure the average execution time according to the SRS target. |
+| R-08 | Performance degradation with a large number of donor records | Medium | High | Execute the defined performance test with at least 5,000 seeded donor records and record measured results. Keep the performance target open until supported by execution evidence. |
 | R-09 | Team member unavailability or delayed task completion | Medium | Medium | Distribute responsibilities, document ongoing work, communicate progress, and support knowledge sharing among team members. |
 | R-10 | Merge conflicts or accidental changes to stable functionality | Medium | Medium | Use feature branches, focused commits, pull requests, peer reviews, and regression testing before merging. |
 | R-11 | Incorrect configuration or missing environment variables | Medium | Medium | Document setup requirements, maintain an example configuration file, and avoid committing real credentials or secrets. |
-| R-12 | Incomplete documentation or missing project evidence | Medium | Medium | Maintain documentation alongside development and organize review records, test evidence, and defect reports in the repository. |
+| R-12 | Incomplete documentation or missing project evidence | Medium | Medium | Maintain documentation alongside development; verify that review records, manual-test screenshots, UAT results, defect retest evidence, and final reports are present before claiming completion. |
 
 ## 5.3 Risk Mitigation and Contingency Actions
 
@@ -408,7 +408,7 @@ The risk register will be reviewed throughout development and updated whenever a
 
 Testing is an essential quality assurance activity for HemoLink. The purpose is to verify that the system meets its functional and non-functional requirements, behaves correctly under valid and invalid conditions, protects user information, and provides reliable functionality.
 
-The team will follow a structured testing approach throughout development. Testing will begin at the component level and continue through integration, complete system workflows, and user acceptance.
+The team will follow a structured testing approach throughout development. Testing begins at the component level and continues through application integration, complete system workflows, and user acceptance. Integration tests that use mocked repositories do not by themselves verify real MySQL/JPA repository integration or database transaction behavior.
 
 ## 6.1 Testing Objectives
 
@@ -551,7 +551,7 @@ Testing activities will be performed in the following sequence. The schedule is 
 | Phase 3 | Conduct code reviews during implementation and pull requests. | Code review records and corrective actions. |
 | Phase 4 | Prepare test scenarios, test cases, and test data. | Test plan, test cases, and requirements traceability. |
 | Phase 5 | Perform unit testing of important business logic and services. | Unit test results and defect records. |
-| Phase 6 | Perform integration testing of controllers, services, repositories, and database operations. | Integration test results. |
+| Phase 6 | Perform application integration tests across controllers and services. Identify tests that use mocked repositories; test real MySQL/JPA repository and transaction integration separately when available. | Integration test results, environment details, and documented limitations. |
 | Phase 7 | Perform system, functional, negative, boundary, security, and responsive testing. | System testing results and supporting evidence. |
 | Phase 8 | Conduct user acceptance testing with selected non-team users. | UAT results and user feedback. |
 | Phase 9 | Correct identified defects and perform retesting and regression testing. | Updated defect records and retest evidence. |
@@ -627,9 +627,9 @@ The team will use measurable indicators to evaluate software quality.
 | --- | --- | --- | --- |
 | QM-01 | Test Case Execution | Number of executed test cases compared with total planned test cases. | Execute all planned test cases or document justified exceptions. |
 | QM-02 | Test Pass Rate | Passed test cases divided by executed test cases, multiplied by 100. | Target at least 95% passing test cases, with no unresolved critical defects. |
-| QM-03 | Defect Density | Number of confirmed defects divided by the selected software size measure. | Monitor defect trends and investigate areas with unusually high defect counts. |
-| QM-04 | Defect Resolution | Number of resolved defects compared with total reported defects. | Resolve or formally document all critical and high-priority defects before final evaluation. |
-| QM-05 | Requirements Coverage | Number of requirements linked to test cases divided by total testable requirements, multiplied by 100. | Ensure every testable requirement has corresponding test coverage. |
+| QM-03 | Defect Density | Number of confirmed production application defects divided by a consistently defined software-size measure (for example, KLOC or module count). | Report only when a reliable size denominator and counting method are available; otherwise mark as not measured. |
+| QM-04 | Defect Status Distribution | Report confirmed production application defects by current status (for example, resolved, open, or deferred/Won't Fix). | Keep application defects separate from test setup/configuration issues. Do not call a status distribution defect-removal or retesting effectiveness; require retest evidence before describing a defect as verified resolved. |
+| QM-05 | Requirements-to-Test Mapping Coverage | Number of testable requirements mapped to one or more test cases divided by total testable requirements, multiplied by 100. | Ensure every testable requirement has a test-case mapping. Report execution and successful verification separately; mapping coverage alone does not mean requirements passed. |
 | QM-06 | Code Review Coverage | Number of merged changes reviewed by another team member compared with total merged changes. | Review every code change before merging into the main branch. |
 | QM-07 | Donor Matching Performance | Average execution time across 20 matching runs using at least 5,000 seeded donor records. | Meet the SRS target of an average execution time of no more than 2 seconds. |
 | QM-08 | UAT Task Completion | Successfully completed predefined tasks divided by total attempted tasks, multiplied by 100. | At least 80% of predefined tasks completed unassisted by at least three non-team testers. |
@@ -769,7 +769,8 @@ The following table will be maintained to record changes to the QA Plan.
 
 | Version | Date | Description | Prepared / Updated By |
 | --- | --- | --- | --- |
-| 1.0 | To be entered | Initial Software Quality Assurance Plan | Talha Irfan and Team |
+| 1.0 | Earlier version | Initial Software Quality Assurance Plan | Talha Irfan and Team |
+| 2.0 | 2026-11-29 | Updated to reflect approved contact-disclosure behavior and project status through Deliverables 5–7; clarified metric definitions, integration-test limitations, and known defects. | Talha Irfan and Team |
 
 ## 8.5 Final Quality Assurance Commitment
 
@@ -779,16 +780,44 @@ The team will focus on requirement compliance, secure handling of donor informat
 
 The final quality of HemoLink will be evaluated using review findings, actual test results, defect records, and measured quality metrics. The team will document known limitations and unresolved issues transparently rather than claiming that all quality objectives have been achieved without supporting evidence.
 
-Requirements alignment note — Before final acceptance, the team must reconcile the contact-disclosure conditions stated in SRS FR-15 (donor acceptance, explicit donor consent, and administrator approval) with the newer donor-controlled disclosure behavior described in the project decisions. Update the SRS, implementation, and test cases to reflect one approved rule. Privacy compliance must not be claimed until this discrepancy is resolved.
-
-Metric definition note — QM-02 (95% test pass rate) is an additional project target, not an SRS-stated requirement. QM-03 (defect density) must use a consistently defined size measure (for example, defects per KLOC or per module); record the chosen measure and calculation basis before reporting results.
-
-Risk register tracking note — For active monitoring, maintain an owner, current status, review date, and mitigation progress for every risk in the team's working risk register.
-
 ---
 
-## Open alignment and maintenance notes
+## Current Project Alignment and Quality Status (updated 2026-11-29)
 
-1. **Requirements alignment:** Before final acceptance, reconcile the contact-disclosure conditions in SRS FR-15 (donor acceptance, explicit donor consent, and administrator approval) with the newer donor-controlled disclosure behavior described in project decisions. Update the SRS, implementation, and test cases to reflect one approved rule. Do not claim privacy compliance until this discrepancy is resolved.
-2. **Metric definition:** QM-02 (95% test pass rate) is an additional project target, not an SRS-stated requirement. QM-03 (defect density) must use a consistently defined size measure (for example, defects per KLOC or per module); record the chosen measure and calculation basis before reporting results.
-3. **Risk register tracking:** Maintain an owner, current status, review date, and mitigation progress for every risk in the working risk register.
+### Approved donor contact-disclosure rule
+
+Donor contact information is disclosed only after the donor accepts the specific request and explicitly consents to sharing contact information. Only the requester associated with that request may view the disclosed contact information. Administrator approval is not required for this disclosure. The SRS, implementation, and test cases should use this same rule.
+
+### Testing status recorded through Deliverable 6
+
+- The recorded automated test run contains 122 tests: 122 passed, 0 failed, 0 errors, and 0 skipped.
+- The automated suite includes unit/application-context, MVC/controller, and integration test classes. Some integration workflows use mocked repositories; this does not establish real MySQL/JPA repository integration or actual database transaction behavior.
+- Ten manual system-testing scenarios (ST-01 to ST-10) were reported by the project team as passed. Screenshot evidence was pending at the reporting cut-off.
+- Formal UAT with at least three non-team testers has not been completed.
+- Performance, responsive-layout, cross-browser compatibility, and real database integration results must remain unverified unless separate execution evidence is recorded.
+- The 26.101-second Maven test-suite duration is not an application response-time measurement.
+
+### Known production application defects
+
+| Defect | Current recorded status |
+| --- | --- |
+| DEF-APP-001 — Critical request timeline | Reported resolved by the team; separate retest evidence is pending. |
+| DEF-APP-002 — Administrator dashboard charts | Deferred / Won't Fix. |
+| DEF-APP-003 — Requester dashboard charts | Deferred / Won't Fix. |
+
+These three production application defects must remain separate from the three corrected automated test setup/configuration issues recorded in the test execution history. Do not describe all defects as resolved or claim the application is defect-free.
+
+### Deliverable 7 metric alignment
+
+Deliverable 7 reports four project metrics:
+
+1. Automated Test Pass Rate: 122/122 = 100%.
+2. Requirements-to-Test Mapping Coverage: 29/29 = 100%. This is mapping coverage, not execution or successful verification coverage.
+3. Reported Manual System-Scenario Pass Rate: 10/10 = 100%, user-confirmed; screenshots were pending and this is not formal UAT.
+4. Recorded Application Defect Status Distribution: 1 of 3 reported as resolved and 2 of 3 deferred/Won't Fix. The timeline defect's separate retest evidence remains pending, so this is a status distribution rather than verified defect-removal effectiveness.
+
+The eight QM entries above remain the broader SQA monitoring framework. They are not required to have the same count or names as the four metrics selected for the Deliverable 7 report.
+
+### Risk register maintenance
+
+The risk register should continue to be maintained with an owner, current status, review date, and mitigation progress for each risk. Do not invent or retrospectively assign owners, dates, or closure statuses. Review privacy, test-verification, performance, documentation, and known-defect risks before final project acceptance.
