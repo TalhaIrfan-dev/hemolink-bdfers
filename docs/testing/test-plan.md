@@ -32,9 +32,13 @@ The following features will be tested:
 | Testing Type | Purpose |
 |---|---|
 | Unit Testing | Test individual methods or components, such as validation and matching logic. |
-| Integration Testing | Check that connected parts, such as controllers, services, repositories, and the database, work together. |
+| Integration Testing | Verify collaboration between selected services and selected MVC/Spring Security components. Repository dependencies are mocked in the current integration tests; real MySQL/JPA integration is not claimed. |
 | System Testing | Test the complete application against the SRS requirements. |
 | User Acceptance Testing (UAT) | Check the main workflows from the perspective of regular users and administrators. |
+
+### Current execution position
+
+The final automated Maven suite has completed successfully: 122 tests run, 122 passed, 0 failures, 0 errors, and 0 skipped (`BUILD SUCCESS`). The suite contains unit/application-context, MVC/controller, and service-level/MVC-security integration tests. Manual workflow checks were reported by the user, but results have known exceptions: the critical request timeline defect was reported corrected (DEF-APP-001), while administrator and requester dashboard charts remain defective and are marked Won't Fix (DEF-APP-002 and DEF-APP-003). Formal UAT and selected non-functional checks remain planned work. Screenshot collection has been assigned to a team member; evidence will be attached and reviewed when received.
 
 ## 5. Test Design Techniques
 
@@ -54,7 +58,7 @@ Testing will be performed on the HemoLink web application using the project tech
 - Database: MySQL
 - Access: A supported web browser on a computer
 
-The actual browser, machine details, database configuration, and test data used will be recorded during test execution.
+The automated test run used the Maven Wrapper on Windows PowerShell; the recorded environment includes Java 23.0.2 runtime, Java 21 compilation target, Spring Boot Test/JUnit 5/Mockito, and local MySQL 9.2 configuration. Browser and machine details for manual testing were not recorded.
 
 ## 7. Test Data
 

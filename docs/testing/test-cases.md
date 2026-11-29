@@ -34,6 +34,7 @@ This document is the detailed test-case register for HemoLink. IDs are stable an
 | TC-FR08-02 | FR-08 | Submit zero/negative units or invalid required values. | Invalid request is rejected. | | Not run |
 | TC-FR09-01 | FR-09 | Log in as requester and open request history. | Only the signed-in requester's requests and statuses are displayed. | Own-request isolation was confirmed in ST-04 and ST-09. | PASS (user-confirmed; evidence pending) |
 | TC-FR09-02 | FR-09 | Attempt to open another user's request or perform a prohibited status change. | Unauthorized access or invalid transition is rejected. | A requester could not access another requester's request in ST-04. | PASS (user-confirmed; evidence pending) |
+| TC-FR09-03 | FR-09 | Open a Critical request and inspect its request timeline/progress history. | Timeline events and their order/status are displayed correctly. | Timeline previously failed; user reports correction. Separate retest evidence not supplied. | Fixed (user-confirmed; retest evidence pending) |
 | TC-FR10-01 | FR-10 | Evaluate a compatible donor/recipient blood-group pair using configured rules. | Pair is identified as compatible according to project rules. | Automated compatibility tests passed; see AUTO-UT-02. | PASS (automated unit coverage; not a complete clinical test) |
 | TC-FR10-02 | FR-10 | Evaluate an incompatible donor/recipient blood-group pair. | Incompatible pair is not treated as compatible. | Automated compatibility tests passed; see AUTO-UT-02. | PASS (automated unit coverage; not a clinical confirmation) |
 | TC-FR11-01 | FR-11 | Create Critical request with active, available, compatible same-city donor(s). | Matching starts immediately; no admin approval is required before donor response workflow. | Critical request matched compatible active donors immediately without admin approval. | PASS (user-confirmed; ST-01; evidence pending) |
@@ -58,7 +59,7 @@ This document is the detailed test-case register for HemoLink. IDs are stable an
 
 | Test Case ID | Requirement | Preconditions / Input / Steps | Expected result | Actual result | Status |
 |---|---|---|---|---|---|
-| TC-FR16-01 | FR-16 | Admin opens dashboard; filter requests by status, urgency and city; inspect pagination. | Counts and filtered records reflect stored system data. | Dashboard counts, filters and pagination confirmed in ST-10. | PASS (user-confirmed; evidence pending) |
+| TC-FR16-01 | FR-16 | Admin opens dashboard; filter requests by status, urgency and city; inspect pagination and charts. | Counts, filtered records and dashboard charts reflect stored system data. | Request filtering/pagination confirmed; administrator dashboard charts do not work correctly (DEF-APP-002). | PARTIAL / FAIL for chart behavior; known Won't Fix |
 | TC-FR16-02 | FR-16 | Admin attempts rejection/closure without reason, then supplies a reason. | Reason is required; valid decision is recorded with reason. | Admin approve/reject/close actions with reasons confirmed in ST-10; specific missing-reason rejection not separately confirmed. | PARTIAL |
 | TC-FR17-01 | FR-17 | Admin searches donor records using available filters and navigates pages. | Matching donor records and pagination are displayed. | Donor deactivation/reactivation confirmed; search/filter/pagination not separately confirmed. | NOT RUN |
 | TC-FR17-02 | FR-17 | Admin deactivates donor with reason; verify matching/response restriction; reactivate; inspect history. | Reason/history retained; deactivated donor cannot match/respond; reactivation restores active status. | All listed behaviors confirmed in ST-07. | PASS (user-confirmed; evidence pending) |
@@ -75,7 +76,7 @@ This document is the detailed test-case register for HemoLink. IDs are stable an
 | TC-FR20-01 | FR-20 | Open own settings; update name/phone; inspect login email. | Permitted fields save; login email remains read-only. | Name/phone update and read-only email confirmed in ST-09. | PASS (user-confirmed; evidence pending) |
 | TC-FR20-02 | FR-20 | Attempt password change with incorrect current password or invalid new password. | Password change is rejected. | Not separately confirmed. | NOT RUN |
 | TC-FR20-03 | FR-20 | Change password using correct current password and valid new password; log in again. | New password is saved securely and works for subsequent login. | Password change confirmed in ST-09; hash verification/subsequent login not separately confirmed. | PARTIAL |
-| TC-FR21-01 | FR-21 | Regular user opens dashboard with own requests/activity. | Dashboard shows only that user's records and relevant statistics. | Requester dashboard own-record isolation confirmed in ST-09. | PASS (user-confirmed; evidence pending) |
+| TC-FR21-01 | FR-21 | Regular user opens dashboard with own requests/activity and charts. | Dashboard shows only that user's records and relevant statistics/charts. | Own-record isolation confirmed; requester dashboard charts do not work correctly (DEF-APP-003). | PARTIAL / FAIL for chart behavior; known Won't Fix |
 | TC-FR21-02 | FR-21 | User with donor profile opens dashboard. | Donor-specific status, availability, guidance, requests and donation information are shown. | Donor dashboard own-record isolation confirmed in ST-09; each displayed field not separately inspected. | PARTIAL |
 | TC-FR21-03 | FR-21 | User without donor profile opens dashboard. | Clear no-donor-profile state appears without fabricated donor data. | Not separately confirmed. | NOT RUN |
 
@@ -266,8 +267,8 @@ The ten scenarios below are the manual end-to-end walkthroughs reported by the u
 **Recorded result:** User confirmed all five checks passed. **Status:** PASS (user-confirmed; screenshot evidence pending).  
 **Evidence IDs:** ST10-E01 to ST10-E05.
 
-## 12. Integration Testing and UAT – Outstanding Register
-The recorded six automated classes do not establish that controller/repository/database integration tests have all been executed. The ten ST scenarios are user-confirmed manual system tests, not a substitute for formal UAT.
+## 12. Additional Database Integration and UAT – Outstanding Register
+The final automated suite completed with 122 passed tests, including all 14 methods in the six current integration test classes. These integration tests use mocked repositories and do not verify real MySQL/JPA persistence or transaction behavior. The ten ST scenarios are user-confirmed manual system tests, not a substitute for formal UAT.
 
 | Test ID | Type | Scenario | Expected result | Actual result | Status |
 |---|---|---|---|---|---|
@@ -290,7 +291,7 @@ The recorded six automated classes do not establish that controller/repository/d
 
 ## 9. Automated Integration Test Register
 
-The following register is based on the integration test source files in the supplied `src(6).zip`. The five classes listed as passed were executed together by the user on 29 November 2026: 13 tests, 0 failures, 0 errors, 0 skipped. The additional `BloodRequestWorkflowIntegrationTest` is present in source but has no confirmed execution result and is therefore marked NOT CONFIRMED.
+The following register is based on the integration test source files and the final full-suite Maven result supplied on 29 November 2026. All six classes and 14 methods are included in the successful full-suite execution: 122 tests total, 0 failures, 0 errors, and 0 skipped.
 
 | Integration ID | Test class / method | Integration behavior verified | Execution status |
 |---|---|---|---|
@@ -307,7 +308,7 @@ The following register is based on the integration test source files in the supp
 | IT-11 | `SecurityIntegrationTest.adminCanReachReviewController` | Administrator can reach the review controller. | PASS (user-confirmed) |
 | IT-12 | `SecurityIntegrationTest.regularUserCannotReachReviewController` | Regular user is denied review-controller access. | PASS (user-confirmed) |
 | IT-13 | `SecurityIntegrationTest.unauthenticatedRequestRedirectsToLogin` | Unauthenticated request redirects to `/login`. | PASS after assertion correction (user-confirmed) |
-| IT-14 | `BloodRequestWorkflowIntegrationTest.criticalRequestCreationShouldGenerateDonorMatchAndNotification` | Real request, matching, and notification services collaborate to create a critical-request match and donor notification. | NOT CONFIRMED – run separately before counting |
+| IT-14 | `BloodRequestWorkflowIntegrationTest.criticalRequestCreationShouldGenerateDonorMatchAndNotification` | Real request, matching, and notification services collaborate to create a critical-request match and donor notification. | PASS – included in final 122-test full-suite run |
 
 ### Integration test scope limitation
 

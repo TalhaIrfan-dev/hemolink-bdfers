@@ -14,19 +14,19 @@ This matrix links the HemoLink SRS requirements to the detailed test cases in `t
 | FR-06 | Donor Eligibility Assessment (Advisory) | TC-FR06-01, TC-FR06-02 | Automated advisory tests and user-confirmed Not Advised flow (AUTO-UT-05, ST-03); partial requirement coverage |
 | FR-07 | Blood Request Submission | TC-FR07-01, TC-FR07-02 | Valid Critical/Normal submission confirmed (ST-01/ST-02); negative validation not run |
 | FR-08 | Request Validation and Storage | TC-FR08-01, TC-FR08-02 | Not fully verified |
-| FR-09 | Request Tracking and Management | TC-FR09-01, TC-FR09-02 | Own-request isolation and closure restrictions confirmed (ST-04/ST-06/ST-09); partial |
+| FR-09 | Request Tracking and Management | TC-FR09-01, TC-FR09-02, TC-FR09-03 | Own-request isolation and closure restrictions confirmed; critical request timeline issue reported corrected, but separate retest evidence is pending (DEF-APP-001); partial |
 | FR-10 | Blood Group Compatibility | TC-FR10-01, TC-FR10-02 | Automated unit coverage passed (AUTO-UT-02); not clinical validation |
 | FR-11 | Automatic Donor Matching | TC-FR11-01, TC-FR11-02, TC-FR11-03 | Critical and Normal timing, deactivation exclusion, advisory behavior confirmed (ST-01/ST-02/ST-03/ST-07); partial |
 | FR-12 | Viewing Matching Results | TC-FR12-01, TC-FR12-02 | Anonymous results and own-request isolation confirmed; no-match case not verified |
 | FR-13 | Donor Notifications | TC-FR13-01, TC-FR13-02 | Workflow notifications and read/unread behavior confirmed (ST-01/ST-02/ST-08); evidence pending |
 | FR-14 | Donor Response Management | TC-FR14-01, TC-FR14-02 | Advisory, accept/decline and duplicate prevention confirmed (ST-03); evidence pending |
 | FR-15 | Donor Contact Privacy and Consent | TC-FR15-01, TC-FR15-02, TC-FR15-03 | Hidden-before-consent, visible-after-consent, requester isolation and health privacy confirmed (ST-04); revocation after closure/deactivation not separately verified |
-| FR-16 | Administrator Request Management | TC-FR16-01, TC-FR16-02 | Dashboard/filter/pagination and decisions with reasons confirmed (ST-10); missing-reason negative test not separately verified |
+| FR-16 | Administrator Request Management | TC-FR16-01, TC-FR16-02 | Request filtering/pagination and decisions with reasons confirmed; administrator dashboard charts remain defective and are Won't Fix (DEF-APP-002); partial |
 | FR-17 | Donor Record Administration | TC-FR17-01, TC-FR17-02 | Deactivation/reactivation/reason/history and matching restriction confirmed (ST-07); donor search/pagination not verified |
 | FR-18 | Donation Outcome Reporting | TC-FR18-01, TC-FR18-02 | Completed/Not Occurred, duplicate/excess-unit validation and fulfillment confirmed (ST-05); evidence pending |
 | FR-19 | Input Validation and Data Integrity | TC-FR19-01, TC-FR19-02, TC-FR19-03 | Selected authorization, duplicate and status restrictions confirmed; broad validation remains partial |
 | FR-20 | Account Settings | TC-FR20-01, TC-FR20-02, TC-FR20-03 | Name/phone, read-only email and password change confirmed (ST-09); password negative/hash verification not recorded |
-| FR-21 | Requester and Donor Dashboards | TC-FR21-01, TC-FR21-02, TC-FR21-03 | Own-record isolation confirmed (ST-09); individual dashboard content/no-profile state not fully verified |
+| FR-21 | Requester and Donor Dashboards | TC-FR21-01, TC-FR21-02, TC-FR21-03 | Own-record isolation confirmed; requester dashboard charts remain defective and are Won't Fix (DEF-APP-003); partial |
 
 ## 2. Non-Functional Requirements
 
@@ -86,7 +86,7 @@ This matrix links the HemoLink SRS requirements to the detailed test cases in `t
 | ST-07 | Donor deactivation/reactivation, reason/history, matching/response restrictions | FR-17, FR-11, FR-14 | PASS – user-confirmed; evidence pending |
 | ST-08 | Notification generation, recipient privacy, read/unread and navigation | FR-13, NFR-03 | PASS – user-confirmed; evidence pending |
 | ST-09 | Account settings and requester/donor data isolation | FR-20, FR-21, FR-09 | PASS – user-confirmed; evidence pending |
-| ST-10 | Admin dashboard, request filtering/decisions, role access and queues | FR-03, FR-16, FR-17 | PASS – user-confirmed; evidence pending |
+| ST-10 | Admin request filtering/decisions, role access and queues; dashboard chart defect | FR-03, FR-16, FR-17 | PARTIAL – non-chart workflows user-confirmed; charts fail (DEF-APP-002, Won't Fix); evidence pending |
 
 ## 6. Coverage Summary
 
@@ -97,17 +97,18 @@ This matrix links the HemoLink SRS requirements to the detailed test cases in `t
 | Total SRS requirements | 29 | Mapping exists; mapping does not mean all requirements passed |
 | Unit/application-context test classes | 6 | 61 tests reported passed |
 | Controller/MVC test classes | 12 | 47 tests reported passed |
-| Total automated test classes | 18 | 108 tests passed across separately executed batches |
+| Total automated test classes | 24 | 122 tests passed in final full-suite run |
 | Manual system scenarios | 10 | User-confirmed passed; screenshot evidence pending |
 | Formal UAT scenarios | 3 | Planned; not yet executed/recorded |
-| Integration scenarios | 4 | Planned; not yet executed/recorded |
+| Automated integration test methods | 14 | All 14 passed in final full-suite run; mocked repositories, no real DB integration |
+| Additional real database integration scenarios | 4 | Not run; MySQL/JPA persistence and transaction behavior unverified |
 
 ## 7. Traceability Notes and Limitations
 - Test case IDs are maintained in `test-cases.md`; this matrix does not create alternative IDs.
 - `PASS – user-confirmed` means the user reported the behavior during the walkthrough; it is not the same as independently reviewed screenshot evidence.
 - A scenario can exercise only part of a requirement. Partial coverage is explicitly identified above.
 - Unit tests verify isolated logic; controller/MVC tests verify web-layer behavior. Neither replaces service/repository integration, system testing, or UAT.
-- The 108 automated passes are cumulative across separately executed batches; a single full-suite run after all test classes were added remains pending.
+- The final full-suite run completed with 122 tests passed, 0 failures, 0 errors, and 0 skipped. The suite includes 24 test classes. Real MySQL/JPA repository integration remains outside the current automated integration scope.
 - Blood compatibility tests verify configured software rules only; they do not replace clinical blood typing or hospital cross-matching.
 - Evidence IDs and attachment status are maintained in `test-execution-report.md`.
 - Update this matrix whenever a test is executed, blocked, failed, corrected, or newly added.
@@ -122,7 +123,17 @@ This matrix links the HemoLink SRS requirements to the detailed test cases in `t
 | IT-05 to IT-07 | FR-06, FR-14 | Advisory outcomes and acknowledgement rules during donor acceptance. | PASS |
 | IT-08 to IT-10 | FR-18, FR-19 | Partial donation, fulfillment, and excessive-unit rejection. | PASS |
 | IT-11 to IT-13 | FR-03, FR-16 | Admin access, regular-user denial, and unauthenticated redirect. | PASS |
-| IT-14 | FR-07, FR-11, FR-13 | Critical request service orchestration, match creation, and notification. | NOT CONFIRMED – excluded from passed coverage |
+| IT-14 | FR-07, FR-11, FR-13 | Critical request service orchestration, match creation, and notification. | PASS – included in final 122-test full-suite run |
 
 **Interpretation:** These integration tests provide additional execution evidence for the listed workflows, but they do not make every associated requirement fully verified. Functional negative cases, UI behavior, data persistence, and other test conditions must be considered alongside the unit, MVC, and system tests. No actual MySQL/JPA integration coverage is claimed.
 
+
+## 7. Known Application Defects Affecting Traceability
+
+| Defect ID | Related requirement | Current status | RTM treatment |
+|---|---|---|---|
+| DEF-APP-001 | FR-09 – Critical request timeline | Resolved according to user confirmation; separate retest evidence pending | FR-09 remains partial until correction evidence/retest is attached. |
+| DEF-APP-002 | FR-16 – Administrator dashboard charts | Unresolved; Won't Fix by team decision | FR-16 is not fully verified; chart behavior is a known limitation. |
+| DEF-APP-003 | FR-21 – Requester dashboard charts | Unresolved; Won't Fix by team decision | FR-21 is not fully verified; chart behavior is a known limitation. |
+
+The 29/29 requirements-to-test mapping figure describes traceability links only. It is not a 100% execution or verification result.

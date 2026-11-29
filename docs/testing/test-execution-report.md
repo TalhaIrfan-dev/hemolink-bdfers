@@ -125,28 +125,47 @@ The first combined run compiled the test sources and executed 13 methods. Twelve
 | `DonationReportingIntegrationTest` | 3 | PASS |
 | **Confirmed integration subtotal** | **13** | **13 passed, 0 failed, 0 errors, 0 skipped** |
 
-A sixth class, `BloodRequestWorkflowIntegrationTest`, is present under `src/test/java/com/hemolink/bdfers/integration/` in the supplied source archive. It contains one test method, `criticalRequestCreationShouldGenerateDonorMatchAndNotification`, and combines real `BloodRequestService`, `DonorMatchingService`, and `NotificationService` implementations with mocked repositories. Its execution has not been confirmed; it is excluded from all passed totals until separately run.
+A sixth class, `BloodRequestWorkflowIntegrationTest`, contains one method, `criticalRequestCreationShouldGenerateDonorMatchAndNotification`. It combines real `BloodRequestService`, `DonorMatchingService`, and `NotificationService` implementations with mocked repositories. This method is included in the final 122-test full-suite result.
 
 **Integration scope:** service-level orchestration and selected MVC/Spring Security integration using mocked repositories. No actual MySQL/JPA database integration is demonstrated. Repository operations, persistence, database constraints, and transaction behavior against a real database remain unverified.
 
-### 3.8 Updated cumulative automated results
+### 3.8 Final full-suite Maven execution
+
+**Execution date:** 29 November 2026.  
+**Command:** `.\mvnw.cmd test` (Windows PowerShell; whitespace inside the code span is not part of the command).  
+**Evidence:** `AUTO-E04.png` (the user-provided terminal screenshot is included in `evidence/`).
+
+| Measure | Final result |
+|---|---:|
+| Tests run | **122** |
+| Passed | **122** |
+| Failures | **0** |
+| Errors | **0** |
+| Skipped | **0** |
+| Build | **BUILD SUCCESS** |
+| Total execution time | **26.101 seconds** |
+| Finished timestamp shown in terminal | `2026-11-29T14:24:57+05:00` |
+
+The final full-suite run includes the previously unconfirmed `BloodRequestWorkflowIntegrationTest` method. The earlier separate-batch figures remain as execution history; the final full-suite result is the authoritative overall automated result.
+
+### 3.9 Updated cumulative automated results
 
 | Measure | Confirmed result |
 |---|---:|
 | Unit/application-context tests | 61 passed |
 | Controller/MVC tests | 47 passed |
 | Integration tests | 13 passed |
-| **Total confirmed automated test methods** | **121 passed** |
-| **Confirmed test classes** | **23** (6 unit/application-context + 12 MVC + 5 integration) |
+| **Total automated test methods in final full-suite run** | **122 passed** |
+| **Test classes represented in final suite** | **24** (6 unit/application-context + 12 MVC + 6 integration) |
 | Confirmed failures/errors/skips in final reported batches | 0 / 0 / 0 |
-| Additional integration test present but not confirmed | 1 method in `BloodRequestWorkflowIntegrationTest` |
-| One final full-suite run | Pending |
+| `BloodRequestWorkflowIntegrationTest` | 1 method; included in final 122-test run |
+| Final full-suite run | **Completed – BUILD SUCCESS** |
 
-The 121 methods are cumulative results from separate Maven batches, not a single full-suite execution. The extra unconfirmed integration method is not included.
+The final 122-test result comes from one complete `mvn test` run after the integration test class was added. Earlier unit, MVC, and integration batch results are retained above as historical execution records.
 
 ## 4. Manual System Testing – Execution Results
 
-The following results were confirmed by the user during manual walkthroughs in the locally running application. The assigned team member must capture and attach evidence. All evidence IDs below are currently **pending upload**.
+The following results were confirmed by the user during manual walkthroughs in the locally running application. The assigned team member must capture and attach evidence. The screenshot collection for these scenarios has been assigned to a teammate. The files are not yet attached in this package; update each evidence status when the teammate supplies them.
 
 ### 4.1 ST-01 – Critical Blood Request and Immediate Donor Matching
 **Related requirements:** FR-07, FR-11, FR-12, FR-13, NFR-03  
@@ -219,17 +238,16 @@ User confirmed: relevant notifications generated; recipient-only visibility; unr
 
 ### 4.9 ST-09 – Account Settings and Data Isolation
 **Related requirements:** FR-20, FR-21, FR-09
-User confirmed: name and phone can be updated; login email remains read-only; password can be changed; users cannot modify another user's account; requester/donor dashboards show only their own relevant records.
+User confirmed: name and phone can be updated; login email remains read-only; password can be changed; users cannot modify another user's account; requester/donor dashboards isolate each user's own records. **Requester dashboard charts do not work correctly** and remain unresolved (DEF-APP-003; Won't Fix by team decision). Dashboard chart behavior is not a PASS.
 **Overall:** PASS (user-confirmed). Evidence pending: ST09-E01 to ST09-E05.
 
 ### 4.10 ST-10 – Administrator Dashboard and Access Control
 **Related requirements:** FR-03, FR-16, FR-17
-User confirmed: admin dashboard summary counts correct; request filtering/pagination works; approve/reject/close actions with reasons work; regular users are blocked from admin-only pages/actions; Critical and Pending Normal queues are correct.
-**Overall:** PASS (user-confirmed). Evidence pending: ST10-E01 to ST10-E05.
+User confirmed: admin request filtering/pagination, approve/reject/close actions with reasons, role restrictions, and Critical/Pending Normal queues work. **Administrator dashboard charts do not work correctly** and remain unresolved (DEF-APP-002; Won't Fix by team decision). The chart portion is therefore **FAIL / known limitation**; the other listed admin workflow checks remain user-confirmed PASS. Evidence pending: ST10-E01 to ST10-E05.
 
 ## 5. Screenshot and Test Evidence Register
 
-Store evidence under `docs/testing/evidence/`. Use exact filenames. Current status for all screenshots is **Pending upload**; do not change to Attached until the file exists and has been checked.
+Store evidence under `docs/testing/evidence/`. Use exact filenames. The full-suite screenshot `AUTO-E04.png` is included with this document package. The remaining automated and ST-01 to ST-10 screenshots have been assigned to a teammate for collection and will be added when received; they are not represented as already attached.
 
 ### 5.1 Automated Evidence
 
@@ -238,7 +256,7 @@ Store evidence under `docs/testing/evidence/`. Use exact filenames. Current stat
 | AUTO-E01 | `AUTO-E01.png` | Final unit/application-context test output: 61 passed, 0 failures, 0 errors. | Pending upload |
 | AUTO-E02 | `AUTO-E02.png` | Per-class summary for the six unit/application-context test classes. | Pending upload |
 | AUTO-E03 | `AUTO-E03.png` | Final eight-class controller batch: 28 passed, 0 failures, 0 errors. | Pending upload |
-| AUTO-E04 | `AUTO-E04.png` | One full-suite run after all 18 classes are present. Capture only after execution. | Not yet executed |
+| AUTO-E04 | `AUTO-E04.png` | Final full-suite output: 122 passed, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS. | Included in this package |
 
 
 ### 5.2 System-Test Evidence
@@ -302,28 +320,30 @@ Store evidence under `docs/testing/evidence/`. Use exact filenames. Current stat
 - Keep the original evidence filename and ID stable.
 
 ## 6. Defects and Observations
+- DEF-APP-001: Critical request timeline did not work/display correctly; user confirms it was corrected. Exact fix reference and separate retest evidence were not supplied.
+- DEF-APP-002: Administrator dashboard charts do not work correctly; unresolved and marked Won't Fix by team decision.
+- DEF-APP-003: Requester dashboard charts do not work correctly; unresolved and marked Won't Fix by team decision.
 - Initial unit-test run: two errors in `DonorMatchingServiceTest` caused by an unstubbed Mockito notification-service mock returning `null`; corrected and retested.
 - Initial controller batch: six rendering errors caused by null mocked view data. After realistic DTO/page fixtures were added, two errors remained because the `display` Thymeleaf helper was missing from two MVC test slices.
 - The `DisplayFormat` helper and its `TimeConfig` dependency were imported into those test slices; the final eight-class controller batch passed (28 passed, 0 failures, 0 errors).
 - These were test setup/configuration issues, not confirmed production application defects; see `DEF-TEST-001` to `DEF-TEST-003`.
 - Application-context and unit tests cover only their respective context/business logic; controller/MVC tests cover web-layer behavior.
 - Compatibility unit tests do not replace clinical cross-matching.
-- Ten manual scenarios are user-confirmed; screenshot evidence remains pending.
+- Ten manual scenarios are user-confirmed; their screenshot collection is assigned to a teammate and will be attached when returned.
 - Do not infer that all FR/NFR requirements have passed from these selected tests.
 
 ## 7. Remaining Work Before D6 Closure
-1. Run the full `.\mvnw.cmd test` suite after all 18 test classes are present; attach AUTO-E04 only after a successful run.
-2. Attach AUTO-E01 to AUTO-E03 terminal evidence and retain the relevant Maven outputs.
-3. Execute/capture the ST-01 to ST-10 evidence register and update each evidence status/link.
-4. Run `BloodRequestWorkflowIntegrationTest` separately; include its one method in totals only after a successful execution result is confirmed. Actual MySQL/JPA integration remains outside the current test scope.
-5. Complete formal UAT with participant/date/tasks/feedback/outcome.
-6. Execute non-functional checks: performance target (5,000 donor records and 20 runs if still applicable), usability, responsive design, maintainability review, and browser compatibility.
-7. Review every functional test case and RTM mapping; distinguish PASS, PARTIAL, NOT RUN, FAIL and BLOCKED.
-8. Update the defect report if new issues are found; retest corrections and retain evidence.
-9. Perform final evidence-link and document-consistency review.
+1. Final full-suite execution is complete: 122 passed, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS.
+2. AUTO-E04 is included. The teammate-assigned collection of remaining automated and ST-01 to ST-10 screenshots is underway; attach and review those files when received.
+3. Complete formal UAT with participant/date/tasks/feedback/outcome.
+4. Execute remaining non-functional checks: performance target (5,000 donor records and 20 runs if still applicable), usability, responsive design, maintainability review, and browser compatibility.
+5. Review functional test cases and RTM mappings; distinguish PASS, PARTIAL, NOT RUN, FAIL and BLOCKED.
+6. Keep DEF-APP-002 and DEF-APP-003 documented as Won't Fix; do not claim dashboard chart verification. Attach evidence of the DEF-APP-001 timeline correction if available.
+7. Perform final evidence-link and document-consistency review when the assigned evidence is received.
+8. Real MySQL/JPA repository and transaction integration remains outside the current automated test scope.
 
 ## 8. Overall Status
-**Automated testing:** 23 classes and 121 test methods are user-confirmed passed across separate batches (61 unit/application-context + 47 controller/MVC + 13 integration); zero failures/errors/skips in the final reported batches. One additional integration test method is present but not confirmed as executed. A single full-suite run after all classes were added is still pending.  
-**Manual system testing:** ST-01 to ST-10 reported passed by the user; screenshots pending.  
-**Defect record:** three test setup/configuration issues corrected and retested; one integration-test assertion was also corrected from `redirectedUrlPattern()` to `redirectedUrl()` after the application returned `/login`. This was a test assertion correction, not a production defect. No confirmed production application defect reported in these recorded runs.  
-**Deliverable 6:** still in progress until screenshot evidence, remaining integration/UAT/NFR work, and final traceability review are completed.
+**Automated testing:** The final full Maven suite completed with 122 tests run, 122 passed, 0 failures, 0 errors, 0 skipped, and BUILD SUCCESS in 26.101 seconds. The suite includes 24 test classes (6 unit/application-context, 12 MVC/controller, and 6 integration).  
+**Manual system testing:** Workflow checks were user-confirmed, but the blanket ST-01 to ST-10 PASS statement is qualified by the known defects: critical request timeline issue resolved (DEF-APP-001); administrator and requester dashboard charts remain unresolved/Won't Fix (DEF-APP-002/003). Screenshot collection is assigned to a teammate and will be attached when returned.  
+**Defect record:** three test setup/configuration issues corrected and retested; one integration-test assertion was also corrected from `redirectedUrlPattern()` to `redirectedUrl()` after the application returned `/login`. This was a test assertion correction, not a production defect. Application defects recorded: one resolved critical-request timeline issue and two unresolved dashboard chart issues marked Won't Fix.  
+**Deliverable 6:** automated execution is complete. Remaining D6 closure work includes formal UAT, outstanding non-functional verification, review of not-run/partial cases, and attachment/review of the screenshot evidence assigned to a teammate. The screenshot task is assigned and is not being treated as a blocker for continuing the remaining D6 work.
