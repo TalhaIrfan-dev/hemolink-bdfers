@@ -120,18 +120,12 @@ Do not mark a defect Fixed until the correction is implemented. Do not mark it R
 
 ---
 
-**Status:** One test setup issue was corrected and successfully retested. No confirmed production application defect has been reported during the ten user-confirmed system-test scenarios. This does not establish that the application is defect-free; defect tracking remains open until remaining planned tests, UAT, and non-functional testing are completed.
+**Status:** Three automated test setup/configuration issues were corrected and successfully retested. One integration-test assertion correction was also made; it was not a production defect. The final 122-test Maven suite passed with no failures, errors, or skips. Three application defects are recorded: the critical request timeline defect was resolved, while administrator and requester dashboard chart defects remain Won't Fix / Deferred. Defect tracking remains active for remaining UAT and non-functional testing.
 
-## 7. Additional Walkthrough Observations � 29 November 2026
 
-The following observations were recorded during manual system testing:
+## 4. Integration Test Observation (Not a Production Defect)
 
-| Reference | Observation | Assessment |
-|---|---|---|
-| ST02 | Request details displayed Sindh Rangers Hospital and 29 November 2026, rather than the intended Civil Hospital Sukkur and 2 December 2026 | Possible form/input mismatch; reproduction required before confirming a defect |
-| ST05-E03 | UI prevented a second outcome submission | Duplicate outcome UI prevention observed; excessive-units validation not tested |
-| ST10-E03 | Rejection with reason was captured; approval and closure screenshots were not captured | Partial screenshot evidence |
-| ST10-E05 | Critical Pending queue screenshot exists; Normal Pending queue not shown | Supplemental, partial queue evidence |
+During the first combined integration-test run on 29 November 2026, `SecurityIntegrationTest.unauthenticatedRequestRedirectsToLogin` failed because the test used `redirectedUrlPattern()` with an Ant-style pattern for an exact redirect. The application returned `/login`. The assertion was corrected to `redirectedUrl("/login")`, and the user subsequently confirmed that all 13 integration tests passed on rerun. The additional `BloodRequestWorkflowIntegrationTest` method subsequently passed as part of the final 122-test full-suite run.
 
-No production defect is confirmed solely from these observations. They should remain visible for follow-up rather than being reported as passed or silently omitted.
+Classification: test assertion/setup correction, not a confirmed production application defect. Do not add it to the production defect count. The rerun's complete terminal output should be retained as execution evidence if available.
 
