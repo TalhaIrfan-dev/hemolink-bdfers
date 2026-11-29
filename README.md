@@ -20,6 +20,7 @@
 **[✨ Features](#-key-features)** &nbsp;·&nbsp;
 **[🔄 How It Works](#-how-it-works)** &nbsp;·&nbsp;
 **[📁 Structure](#-project-structure)** &nbsp;·&nbsp;
+**[📚 Docs](#-project-documentation)** &nbsp;·&nbsp;
 **[👥 Team](#-meet-the-team)**
 
 <br>
@@ -250,7 +251,7 @@ Reviews the disclosure log
 | **AB-** | O-, A-, B-, AB- |
 | **AB+** | All groups |
 
-These rules identify *potential* donors only. They are not a clinical cross-match. See [`docs/blood-compatibility.md`](docs/blood-compatibility.md).
+These rules identify *potential* donors only. They are not a clinical cross-match. See section 7.3 of the [Software Design document](docs/Software-Design-and-GitHub/hemolink_SDS.docx).
 
 </details>
 
@@ -382,32 +383,84 @@ All seeded accounts use the password **`password`** (fictional data, for develop
 ```text
 hemolink-bdfers/
 │
-├── 📂 .github/                       Issue templates and pull request template
-├── 📂 database/                      SQL schema, migrations and demo data
-├── 📂 docs/                          Documentation and project deliverables
+├── .github/
+├── database/
+├── docs/
+│   │
+│   ├── Software-Requirements-Specification/
+│   │   └── hemolink_SRS.docx
+│   │
+│   ├── Software-Design-and-GitHub/
+│   │   └── hemolink_SDS.docx
+│   │
+│   ├── Software-Quality-Assurance-Plan/
+│   │   ├── hemolink_SQA_Plan.docx
+│   │   ├── Software_Quality_Assurance_Plan.md
+│   │   ├── risk-register.md
+│   │   └── review-records/
+│   │       └── review-record-template.md
+│   │
+│   ├── Software-Quality-Metrics/
+│   │   ├── hemolink_Software_Quality_Metrics_Report.docx
+│   │   └── software-quality-metrics-report.md
+│   │
+│   └── testing/
+│       ├── test-plan.md
+│       ├── test-cases.md
+│       ├── requirements-traceability-matrix.md
+│       ├── test-execution-report.md
+│       ├── defect-report.md
+│       ├── non-functional-test-record.md
+│       ├── uat-report.md
+│       └── evidence/
 │
-├── 📂 src/
-│   ├── 📂 main/
-│   │   ├── 📂 java/com/hemolink/bdfers/
-│   │   │   ├── config/               Security and time configuration
-│   │   │   ├── controller/           Web controllers
-│   │   │   ├── dto/                  Request and response objects
-│   │   │   ├── entity/               JPA entities
-│   │   │   ├── enums/                Statuses, blood groups, roles
-│   │   │   ├── exception/            Business exceptions
-│   │   │   ├── repository/           Spring Data repositories
-│   │   │   ├── service/              Business logic
-│   │   │   └── util/                 Helpers
-│   │   └── 📂 resources/
-│   │       ├── templates/            Thymeleaf pages
-│   │       └── static/               CSS, JavaScript
-│   └── 📂 test/                      Unit and integration tests
-│
-├── 📄 README.md
-├── 📄 CONTRIBUTING.md
-├── 📄 pom.xml
-└── 📄 LICENSE
+├── src/
+├── target/
+├── README.md
+├── CONTRIBUTING.md
+├── pom.xml
+└── LICENSE
 ```
+
+<br>
+
+---
+
+<br>
+
+## 📚 Project Documentation
+
+All project documents are organized under the `docs/` directory.
+
+### 1. Software Requirements Specification
+
+- [HemoLink SRS](docs/Software-Requirements-Specification/hemolink_SRS.docx)
+
+### 2. Software Design and GitHub
+
+- [HemoLink Software Design Document](docs/Software-Design-and-GitHub/hemolink_SDS.docx)
+
+### 3. Software Quality Assurance Plan
+
+- [Software Quality Assurance Plan (DOCX)](docs/Software-Quality-Assurance-Plan/hemolink_SQA_Plan.docx)
+- [Software Quality Assurance Plan (Markdown)](docs/Software-Quality-Assurance-Plan/Software_Quality_Assurance_Plan.md)
+- [Risk Register](docs/Software-Quality-Assurance-Plan/risk-register.md)
+- [Review Record Template](docs/Software-Quality-Assurance-Plan/review-records/review-record-template.md)
+
+### 4. Software Quality Metrics
+
+- [Software Quality Metrics Report (DOCX)](docs/Software-Quality-Metrics/hemolink_Software_Quality_Metrics_Report.docx)
+- [Software Quality Metrics Report (Markdown)](docs/Software-Quality-Metrics/software-quality-metrics-report.md)
+
+### 5. Testing Documentation
+
+- [Test Plan](docs/testing/test-plan.md)
+- [Test Cases](docs/testing/test-cases.md)
+- [Requirements Traceability Matrix](docs/testing/requirements-traceability-matrix.md)
+- [Test Execution Report](docs/testing/test-execution-report.md)
+- [Defect Report](docs/testing/defect-report.md)
+- [Non-Functional Test Record](docs/testing/non-functional-test-record.md)
+- [UAT Report](docs/testing/uat-report.md)
 
 <br>
 
