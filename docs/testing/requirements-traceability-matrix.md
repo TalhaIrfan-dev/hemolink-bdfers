@@ -111,3 +111,18 @@ This matrix links the HemoLink SRS requirements to the detailed test cases in `t
 - Blood compatibility tests verify configured software rules only; they do not replace clinical blood typing or hospital cross-matching.
 - Evidence IDs and attachment status are maintained in `test-execution-report.md`.
 - Update this matrix whenever a test is executed, blocked, failed, corrected, or newly added.
+
+
+## 4. Integration Test Traceability
+
+| Integration test ID | Related SRS requirement(s) | Coverage demonstrated | Execution |
+|---|---|---|---|
+| IT-01, IT-02 | FR-07, FR-11, FR-13, FR-16 | Critical immediate matching; Normal request waits for approval and admin notification. | PASS |
+| IT-03, IT-04 | FR-11, FR-13, FR-16 | Normal approval starts matching; rejection prevents matching. | PASS |
+| IT-05 to IT-07 | FR-06, FR-14 | Advisory outcomes and acknowledgement rules during donor acceptance. | PASS |
+| IT-08 to IT-10 | FR-18, FR-19 | Partial donation, fulfillment, and excessive-unit rejection. | PASS |
+| IT-11 to IT-13 | FR-03, FR-16 | Admin access, regular-user denial, and unauthenticated redirect. | PASS |
+| IT-14 | FR-07, FR-11, FR-13 | Critical request service orchestration, match creation, and notification. | NOT CONFIRMED – excluded from passed coverage |
+
+**Interpretation:** These integration tests provide additional execution evidence for the listed workflows, but they do not make every associated requirement fully verified. Functional negative cases, UI behavior, data persistence, and other test conditions must be considered alongside the unit, MVC, and system tests. No actual MySQL/JPA integration coverage is claimed.
+

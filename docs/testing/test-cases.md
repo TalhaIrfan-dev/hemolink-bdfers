@@ -286,3 +286,30 @@ The recorded six automated classes do not establish that controller/repository/d
 - **NOT RUN:** no execution result has been recorded.
 - **BLOCKED:** execution could not proceed because of an identified dependency.
 - **Evidence pending:** result is reported, but supporting evidence has not yet been attached.
+
+
+## 9. Automated Integration Test Register
+
+The following register is based on the integration test source files in the supplied `src(6).zip`. The five classes listed as passed were executed together by the user on 29 November 2026: 13 tests, 0 failures, 0 errors, 0 skipped. The additional `BloodRequestWorkflowIntegrationTest` is present in source but has no confirmed execution result and is therefore marked NOT CONFIRMED.
+
+| Integration ID | Test class / method | Integration behavior verified | Execution status |
+|---|---|---|---|
+| IT-01 | `RequestMatchingIntegrationTest.criticalSubmissionCreatesMatchAndNotifiesCorrectDonor` | Critical request submission, donor match creation, and correct donor notification. | PASS (user-confirmed) |
+| IT-02 | `RequestMatchingIntegrationTest.normalSubmissionWaitsForApprovalAndOnlyNotifiesAdmin` | Normal request does not start donor matching before approval; admin notification behavior. | PASS (user-confirmed) |
+| IT-03 | `NormalRequestApprovalWorkflowIntegrationTest.approvingNormalRequestShouldStartMatchingAndNotifyMatchedDonor` | Approval starts matching and notifies the matched donor. | PASS (user-confirmed) |
+| IT-04 | `NormalRequestApprovalWorkflowIntegrationTest.rejectingNormalRequestShouldNotStartDonorMatching` | Rejection prevents donor matching. | PASS (user-confirmed) |
+| IT-05 | `DonorAcceptanceIntegrationTest.looksOkAllowsAcceptanceWithoutAcknowledgement` | Donor with an advisory result of Looks OK can accept without acknowledgement. | PASS (user-confirmed) |
+| IT-06 | `DonorAcceptanceIntegrationTest.notAdvisedAllowsAcceptanceAfterAcknowledgement` | Not Advised result permits acceptance after acknowledgement. | PASS (user-confirmed) |
+| IT-07 | `DonorAcceptanceIntegrationTest.notAdvisedWithoutAcknowledgementRejectsAcceptance` | Not Advised result without acknowledgement is rejected. | PASS (user-confirmed) |
+| IT-08 | `DonationReportingIntegrationTest.partialDonationKeepsCriticalRequestPending` | Partial donation leaves request pending. | PASS (user-confirmed) |
+| IT-09 | `DonationReportingIntegrationTest.finalDonationFulfilsCriticalPendingRequest` | Final donation fulfills request when required units are reached. | PASS (user-confirmed) |
+| IT-10 | `DonationReportingIntegrationTest.excessiveUnitsAreRejectedBeforeUpdates` | Excessive donation units are rejected before updates. | PASS (user-confirmed) |
+| IT-11 | `SecurityIntegrationTest.adminCanReachReviewController` | Administrator can reach the review controller. | PASS (user-confirmed) |
+| IT-12 | `SecurityIntegrationTest.regularUserCannotReachReviewController` | Regular user is denied review-controller access. | PASS (user-confirmed) |
+| IT-13 | `SecurityIntegrationTest.unauthenticatedRequestRedirectsToLogin` | Unauthenticated request redirects to `/login`. | PASS after assertion correction (user-confirmed) |
+| IT-14 | `BloodRequestWorkflowIntegrationTest.criticalRequestCreationShouldGenerateDonorMatchAndNotification` | Real request, matching, and notification services collaborate to create a critical-request match and donor notification. | NOT CONFIRMED – run separately before counting |
+
+### Integration test scope limitation
+
+The service-level integration tests instantiate real service classes and mock repository dependencies. The security test exercises MVC/Spring Security behavior with mocked application dependencies. These tests verify service orchestration and selected web/security integration, but they do not establish database integration with MySQL, JPA persistence, repository query correctness, or transaction behavior against a real database.
+

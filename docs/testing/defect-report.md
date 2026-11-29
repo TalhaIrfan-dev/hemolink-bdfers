@@ -7,7 +7,7 @@ This report records defects and test-related issues identified during HemoLink t
 
 | Item | Current count |
 |---|---:|
-| Test-related issues identified | 3 |
+| Test-related issues identified | 3 (plus 1 corrected integration-test assertion) |
 | Confirmed production application defects identified in recorded tests | 0 |
 | Open recorded issues | 0 |
 | Fixed test-related issues | 3 |
@@ -95,3 +95,11 @@ Do not mark a defect Fixed until the correction is implemented. Do not mark it R
 ---
 
 **Status:** Three automated test setup/configuration issues were corrected and successfully retested. No confirmed production application defect has been reported in the recorded tests to date. Defect tracking remains active while outstanding planned testing is completed.
+
+
+## 4. Integration Test Observation (Not a Production Defect)
+
+During the first combined integration-test run on 29 November 2026, `SecurityIntegrationTest.unauthenticatedRequestRedirectsToLogin` failed because the test used `redirectedUrlPattern()` with an Ant-style pattern for an exact redirect. The application returned `/login`. The assertion was corrected to `redirectedUrl("/login")`, and the user subsequently confirmed that all 13 integration tests passed on rerun.
+
+Classification: test assertion/setup correction, not a confirmed production application defect. Do not add it to the production defect count. The rerun's complete terminal output should be retained as execution evidence if available.
+

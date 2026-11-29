@@ -57,21 +57,21 @@ The following controller tests use Spring MVC test slices (`@WebMvcTest` / MockM
 | AUTO-MVC-12 | `NotificationControllerTest` | 4 | Notification list/filter, mark-all-read, and open/read behavior. | PASS (user-confirmed) |
 | **Subtotal** | **12 classes** | **47** | | **47 passed** |
 
-### 3.3 Cumulative automated result across confirmed batches
+### 3.3 Cumulative unit and controller/MVC result across confirmed batches
 
 | Measure | Result |
 |---|---:|
 | Unit/application-context test classes | 6 |
 | Controller/MVC test classes | 12 |
-| **Total automated test classes** | **18** |
+| Unit/application-context and controller/MVC classes | 18 |
 | Unit/application-context tests passed | 61 |
 | Controller/MVC tests passed | 47 |
-| **Total test methods passed across the recorded batches** | **108** |
+| **Subtotal before integration tests** | **108 tests across 18 classes** |
 | Failed assertions in final confirmed batches | 0 |
 | Errors in final confirmed batches | 0 |
 | Skipped in final confirmed batches | 0 |
 
-**Important execution qualification:** 108 is the cumulative total from separately executed and user-confirmed test batches. It is not a claim that one final `mvn test` command was run after all 18 classes were present. The latest eight-class controller batch ran 28 tests and was confirmed fully passed. A final full-suite run remains recommended after all test files are in the project.
+**Important execution qualification:** 108 is the cumulative total from separately executed and user-confirmed unit/application-context and controller/MVC batches. It is not a claim that one final `mvn test` command was run after all classes were present. Integration results are recorded separately below.
 
 ### 3.4 Controller batch history and corrections
 
@@ -104,6 +104,45 @@ The two initial errors occurred in `DonorMatchingServiceTest` because the mocked
 | Null recipient in `compatibleDonorGroups` | Throw `IllegalArgumentException`. | Test passed. | PASS |
 
 These tests verify configured software rules only, not clinical compatibility.
+
+
+### 3.7 Service-level and MVC/Security integration test execution
+
+**Execution date:** 29 November 2026 (user-provided terminal output and follow-up confirmation).  
+**Command used:**
+```powershell
+.\mvnw.cmd "-Dtest=RequestMatchingIntegrationTest,NormalRequestApprovalWorkflowIntegrationTest,DonorAcceptanceIntegrationTest,SecurityIntegrationTest,DonationReportingIntegrationTest" test
+```
+
+The first combined run compiled the test sources and executed 13 methods. Twelve passed; one assertion failed because `redirectedUrlPattern()` was used for the exact redirect `/login`. The test assertion was corrected to use `redirectedUrl("/login")`. The user subsequently confirmed that all tests passed on rerun. The rerun's full terminal output was not supplied in the record, so this result is recorded as user-confirmed rather than independently log-verified.
+
+| Test class | Methods | Confirmed result |
+|---|---:|---|
+| `RequestMatchingIntegrationTest` | 2 | PASS |
+| `NormalRequestApprovalWorkflowIntegrationTest` | 2 | PASS |
+| `DonorAcceptanceIntegrationTest` | 3 | PASS |
+| `SecurityIntegrationTest` | 3 | PASS after redirect assertion correction |
+| `DonationReportingIntegrationTest` | 3 | PASS |
+| **Confirmed integration subtotal** | **13** | **13 passed, 0 failed, 0 errors, 0 skipped** |
+
+A sixth class, `BloodRequestWorkflowIntegrationTest`, is present under `src/test/java/com/hemolink/bdfers/integration/` in the supplied source archive. It contains one test method, `criticalRequestCreationShouldGenerateDonorMatchAndNotification`, and combines real `BloodRequestService`, `DonorMatchingService`, and `NotificationService` implementations with mocked repositories. Its execution has not been confirmed; it is excluded from all passed totals until separately run.
+
+**Integration scope:** service-level orchestration and selected MVC/Spring Security integration using mocked repositories. No actual MySQL/JPA database integration is demonstrated. Repository operations, persistence, database constraints, and transaction behavior against a real database remain unverified.
+
+### 3.8 Updated cumulative automated results
+
+| Measure | Confirmed result |
+|---|---:|
+| Unit/application-context tests | 61 passed |
+| Controller/MVC tests | 47 passed |
+| Integration tests | 13 passed |
+| **Total confirmed automated test methods** | **121 passed** |
+| **Confirmed test classes** | **23** (6 unit/application-context + 12 MVC + 5 integration) |
+| Confirmed failures/errors/skips in final reported batches | 0 / 0 / 0 |
+| Additional integration test present but not confirmed | 1 method in `BloodRequestWorkflowIntegrationTest` |
+| One final full-suite run | Pending |
+
+The 121 methods are cumulative results from separate Maven batches, not a single full-suite execution. The extra unconfirmed integration method is not included.
 
 ## 4. Manual System Testing – Execution Results
 
@@ -276,7 +315,7 @@ Store evidence under `docs/testing/evidence/`. Use exact filenames. Current stat
 1. Run the full `.\mvnw.cmd test` suite after all 18 test classes are present; attach AUTO-E04 only after a successful run.
 2. Attach AUTO-E01 to AUTO-E03 terminal evidence and retain the relevant Maven outputs.
 3. Execute/capture the ST-01 to ST-10 evidence register and update each evidence status/link.
-4. Complete the outstanding integration scenarios IT-01 to IT-04 or document why they are not applicable/not completed.
+4. Run `BloodRequestWorkflowIntegrationTest` separately; include its one method in totals only after a successful execution result is confirmed. Actual MySQL/JPA integration remains outside the current test scope.
 5. Complete formal UAT with participant/date/tasks/feedback/outcome.
 6. Execute non-functional checks: performance target (5,000 donor records and 20 runs if still applicable), usability, responsive design, maintainability review, and browser compatibility.
 7. Review every functional test case and RTM mapping; distinguish PASS, PARTIAL, NOT RUN, FAIL and BLOCKED.
@@ -284,7 +323,7 @@ Store evidence under `docs/testing/evidence/`. Use exact filenames. Current stat
 9. Perform final evidence-link and document-consistency review.
 
 ## 8. Overall Status
-**Automated testing:** 18 classes and 108 tests passed across separately executed, user-confirmed batches (61 unit/application-context + 47 controller/MVC); zero failures/errors in the final runs. A single full-suite run after all classes were added is still pending.  
+**Automated testing:** 23 classes and 121 test methods are user-confirmed passed across separate batches (61 unit/application-context + 47 controller/MVC + 13 integration); zero failures/errors/skips in the final reported batches. One additional integration test method is present but not confirmed as executed. A single full-suite run after all classes were added is still pending.  
 **Manual system testing:** ST-01 to ST-10 reported passed by the user; screenshots pending.  
-**Defect record:** three test setup/configuration issues corrected and retested; no confirmed production application defect reported in these walkthroughs.  
+**Defect record:** three test setup/configuration issues corrected and retested; one integration-test assertion was also corrected from `redirectedUrlPattern()` to `redirectedUrl()` after the application returned `/login`. This was a test assertion correction, not a production defect. No confirmed production application defect reported in these recorded runs.  
 **Deliverable 6:** still in progress until screenshot evidence, remaining integration/UAT/NFR work, and final traceability review are completed.
