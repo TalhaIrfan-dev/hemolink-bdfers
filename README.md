@@ -405,14 +405,18 @@ hemolink-bdfers/
 │   │   └── software-quality-metrics-report.md
 │   │
 │   └── testing/
-│       ├── test-plan.md
-│       ├── test-cases.md
-│       ├── requirements-traceability-matrix.md
-│       ├── test-execution-report.md
-│       ├── defect-report.md
-│       ├── non-functional-test-record.md
-│       ├── uat-report.md
-│       └── evidence/
+│       │
+│       ├── Test-Plan-and-Test-Cases/
+│       │   ├── test-plan.md
+│       │   ├── test-cases.md
+│       │   └── requirements-traceability-matrix.md
+│       │
+│       └── Test-Execution-and-Defect-Report/
+│           ├── test-execution-report.md
+│           ├── defect-report.md
+│           ├── non-functional-test-record.md
+│           ├── uat-report.md
+│           └── evidence/
 │
 ├── src/
 ├── target/
@@ -454,13 +458,13 @@ All project documents are organized under the `docs/` directory.
 
 ### 5. Testing Documentation
 
-- [Test Plan](docs/testing/test-plan.md)
-- [Test Cases](docs/testing/test-cases.md)
-- [Requirements Traceability Matrix](docs/testing/requirements-traceability-matrix.md)
-- [Test Execution Report](docs/testing/test-execution-report.md)
-- [Defect Report](docs/testing/defect-report.md)
-- [Non-Functional Test Record](docs/testing/non-functional-test-record.md)
-- [UAT Report](docs/testing/uat-report.md)
+- [Test Plan](docs/testing/Test-Plan-and-Test-Cases/test-plan.md)
+- [Test Cases](docs/testing/Test-Plan-and-Test-Cases/test-cases.md)
+- [Requirements Traceability Matrix](docs/testing/Test-Plan-and-Test-Cases/requirements-traceability-matrix.md)
+- [Test Execution Report](docs/testing/Test-Execution-and-Defect-Report/test-execution-report.md)
+- [Defect Report](docs/testing/Test-Execution-and-Defect-Report/defect-report.md)
+- [Non-Functional Test Record](docs/testing/Test-Execution-and-Defect-Report/non-functional-test-record.md)
+- [UAT Report](docs/testing/Test-Execution-and-Defect-Report/uat-report.md)
 
 <br>
 
