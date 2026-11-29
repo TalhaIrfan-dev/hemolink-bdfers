@@ -73,3 +73,17 @@ This was an issue in the test setup, not a confirmed defect in the production ap
 ---
 
 **Status:** One test setup issue was corrected and successfully retested. No confirmed production application defect has been reported during the ten user-confirmed system-test scenarios. This does not establish that the application is defect-free; defect tracking remains open until remaining planned tests, UAT, and non-functional testing are completed.
+
+## 7. Additional Walkthrough Observations — 29 November 2026
+
+The following observations were recorded during manual system testing:
+
+| Reference | Observation | Assessment |
+|---|---|---|
+| ST02 | Request details displayed Sindh Rangers Hospital and 29 November 2026, rather than the intended Civil Hospital Sukkur and 2 December 2026 | Possible form/input mismatch; reproduction required before confirming a defect |
+| ST05-E03 | UI prevented a second outcome submission | Duplicate outcome UI prevention observed; excessive-units validation not tested |
+| ST10-E03 | Rejection with reason was captured; approval and closure screenshots were not captured | Partial screenshot evidence |
+| ST10-E05 | Critical Pending queue screenshot exists; Normal Pending queue not shown | Supplemental, partial queue evidence |
+
+No production defect is confirmed solely from these observations. They should remain visible for follow-up rather than being reported as passed or silently omitted.
+

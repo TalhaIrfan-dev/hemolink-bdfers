@@ -251,3 +251,38 @@ Evidence should show the command, test count, failures/errors, and build result.
 ---
 
 **Status:** Six automated test classes and ten user-confirmed system-test scenarios have been executed. The user confirmed that all 61 tests passed after correcting the donor matching test setup. Screenshot evidence for ST-01 to ST-03, further system tests, integration tests, UAT, and non-functional testing remain outstanding. Full Deliverable 6 execution remains in progress.
+
+## 6.13 Evidence Attachment Update — 29 November 2026
+
+The following evidence files have been captured in `docs/testing/evidence/`. This register supersedes the earlier "Pending upload" labels for files listed here.
+
+| Evidence IDs | Captured evidence |
+|---|---|
+| AUTO-E01, AUTO-E02, AUTO-E03 | Initial test output, test setup correction, and final successful Maven run |
+| ST01-E01 to ST01-E04 | Critical request submission, matching status, donor matched request, and donor notification |
+| ST02-E01 to ST02-E07 | Normal request submission, pending state, no matching/notification while pending, admin approval, matching, and donor notification |
+| ST03-E01 to ST03-E06 | Health-check form, eligibility guidance, acknowledgement, accepted response, declined response, and duplicate-response UI prevention |
+| ST04-E01 to ST04-E05 | Contact hidden before consent, consent confirmation, contact shared, access isolation, and requester-visible donor privacy |
+| ST05-E01 to ST05-E04 | Completed donation, not-occurred outcome, duplicate outcome UI prevention, and fulfilled request |
+| ST06-E01 to ST06-E02 | Admin closure with reason and closed-request action restrictions |
+| ST07-E01 to ST07-E03 | Donor deactivation, response restriction, and reactivation history |
+| ST08-E01 to ST08-E03 | Unread notifications, mark-all-as-read, and notification privacy |
+| ST09-E01 to ST09-E03 | Profile update, password change confirmation, and account data access restriction |
+| ST10-E01 to ST10-E04 | Admin dashboard, request filters, admin rejection with reason, and regular-user admin access denial |
+
+Final automated run on 29 November 2026:
+- Command: `.\mvnw.cmd test`
+- Runtime: Java 21.0.13.1
+- Database: MySQL 8.0.46, `hemolink_db`
+- Tests: 61 run, 61 passed, 0 failures, 0 errors, 0 skipped
+- Result: `BUILD SUCCESS`
+- Final output screenshot: `AUTO-E03.png`
+
+### Evidence limitations and observations
+
+- ST05-E03 demonstrates that a second donation outcome cannot be submitted through the displayed UI. Excessive-units validation was not separately tested.
+- ST10-E03 captures an admin rejection with reason. Approval and closure actions were exercised during the walkthrough, but separate screenshot evidence for those actions was not captured.
+- ST10-E05 is present as supplemental evidence of the Critical Pending queue. The Normal Pending queue was not available in that screenshot. ST10-E05 was not part of the original evidence register.
+- During ST02, the submitted request displayed Sindh Rangers Hospital and a needed-by time of 29 November 2026, although Civil Hospital Sukkur and 2 December 2026 had been intended during test preparation. This is a possible form/input mismatch requiring further reproduction; it is not classified as a confirmed production defect.
+- The manual walkthrough evidence records observed UI behavior only. It does not establish completion of all planned functional or non-functional test cases.
+
