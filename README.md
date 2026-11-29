@@ -58,7 +58,7 @@ One trusted platform that connects the right people at the right time.
 
 ▸ Donors register and set their availability<br>
 ▸ Requests are matched by blood group and city<br>
-▸ Contact details are shared **only** when a donor agrees
+▸ Contact details are shared **only** after donor acceptance and separate explicit consent
 
 </td>
 </tr>
@@ -73,7 +73,7 @@ One trusted platform that connects the right people at the right time.
 
 <table>
 <tr>
-<td align="center" width="140"><h2>3</h2><sub><b>USER ROLES</b></sub></td>
+<td align="center" width="140"><h2>3</h2><sub><b>USER TYPES</b></sub></td>
 <td align="center" width="140"><h2>8</h2><sub><b>BLOOD GROUPS</b></sub></td>
 <td align="center" width="140"><h2>2</h2><sub><b>URGENCY LEVELS</b></sub></td>
 <td align="center" width="140"><h2>5</h2><sub><b>REQUEST STATUSES</b></sub></td>
@@ -96,11 +96,11 @@ One trusted platform that connects the right people at the right time.
 <tr>
 <td width="33%" valign="top">
 <h3>🔑 Accounts</h3>
-Registration, login, logout and role-based access for donors, requesters and admins.
+Registration, login, logout and role-based access (USER and ADMIN). A registered user can act as a donor and a requester.
 </td>
 <td width="33%" valign="top">
 <h3>🩺 Donor Profiles</h3>
-Blood group, city, weight, last donation and availability, with advisory eligibility guidance.
+Blood group, city, date of birth, weight, last donation and availability, with advisory eligibility guidance.
 </td>
 <td width="33%" valign="top">
 <h3>🆘 Emergency Requests</h3>
@@ -110,7 +110,7 @@ Create requests with blood group, units, hospital, city, date and urgency (Norma
 <tr>
 <td width="33%" valign="top">
 <h3>🎯 Smart Matching</h3>
-Finds compatible donors in the same city who are active and available right now.
+Finds compatible, active and available donors in the same city, excluding the requester and duplicate matches.
 </td>
 <td width="33%" valign="top">
 <h3>📍 Request Tracking</h3>
@@ -124,7 +124,7 @@ In-app alerts for matches, responses, approvals, closures and donations.
 <tr>
 <td width="33%" valign="top">
 <h3>📈 Dashboards</h3>
-Separate requester, donor and admin dashboards with trend charts.
+Separate requester, donor and admin dashboards with summary statistics and trend charts. Admin and requester chart defects are known limitations.
 </td>
 <td width="33%" valign="top">
 <h3>🛡️ Administration</h3>
@@ -154,7 +154,7 @@ Input validation, backend authorization and donor-controlled contact sharing.
 Manages profile and availability<br>
 Responds to matched requests<br>
 Chooses whether to share contact<br>
-Reports completed donations
+Reports donation outcomes
 </td>
 <td width="33%" valign="top" align="center">
 <h3>🆘 Requester</h3>
@@ -162,7 +162,7 @@ Reports completed donations
 <br><br>
 Creates and closes requests<br>
 Sees anonymous match results<br>
-Views contacts donors agreed to share<br>
+Views contacts after donor acceptance and explicit consent<br>
 Tracks request progress
 </td>
 <td width="33%" valign="top" align="center">
@@ -177,7 +177,7 @@ Reviews the disclosure log
 </tr>
 </table>
 
-> 💡 A registered user can be both a donor and a requester.
+> 💡 A registered user can be both a donor and a requester. The two authorization roles are `USER` and `ADMIN`.
 
 <br>
 
@@ -197,29 +197,45 @@ Reviews the disclosure log
         ┌─────┴──────────────┐
      Critical              Normal
         │                    │
-        │            Admin reviews and approves
-        │                    │
+        │            Admin reviews request
+        │                │          └── Rejected → End
+        │             Approved
         └─────────┬──────────┘
                   ▼
-        Matching starts
+        Matching starts (active, available, compatible donors)
                   │
                   ▼
-        Compatible donors in the same city are alerted
+        Matched donors receive in-app alerts
                   │
                   ▼
-        Donor responds
-        ┌─────────┴───────────────┐
-    Declines                   Accepts
-        │                         │
-        ▼                         ▼
-  Request stays open     Donor chooses to share contact details
-  for other donors                │
-                                  ▼
-                       Requester contacts the donor
-                                  │
-                                  ▼
-                 Donation reported, request fulfilled
+        Donor chooses a response
+        ┌─────────┴───────────────────────┐
+     Decline                        Proceed to accept
+        │                                 │
+        ▼                                 ▼
+  Other donors remain             Health check and advisory
+  eligible for matching            (acknowledge if Not Advised)
+                                          │
+                                          ▼
+                                    Donor accepts
+                                          │
+                                 Share contact details?
+                                 ┌────────┴─────────┐
+                                No                 Yes
+                                 │                   │
+                         Contact stays hidden  Requester can view contact
+                                 └─────────┬─────────┘
+                                           ▼
+                                       Donation outcome reported
+                                                     │
+                                       Required units reached?
+                                         ┌───────────┴──────────┐
+                                        No                     Yes
+                                         │                       │
+                                 Request remains active    Request fulfilled
 ```
+
+> Contact details are disclosed only to the request owner while the request and donor remain active. Health guidance is advisory and does not exclude donors from matching.
 
 ### 🚦 Request status life cycle
 
@@ -265,11 +281,11 @@ These rules identify *potential* donors only. They are not a clinical cross-matc
 
 | | Layer | Technology |
 |:---:|---|---|
-| ⚙️ | **Backend** | Java 21, Spring Boot, Spring Security |
+| ⚙️ | **Backend** | Java 21, Spring Boot 4.2.0, Spring Security |
 | 🎨 | **Frontend** | HTML, CSS, JavaScript, Thymeleaf, Chart.js |
 | 🗄️ | **Database** | MySQL 8 |
 | 🔗 | **Data access** | Spring Data JPA, Hibernate |
-| 📦 | **Build** | Maven (wrapper included) |
+| 📦 | **Build** | Maven (wrapper scripts included; see Quick Start) |
 | 🧪 | **Unit testing** | JUnit 5, Mockito |
 | 🌐 | **Integration and web testing** | Spring Boot Test, MockMvc |
 | 📮 | **API testing** | Postman (if required) |
@@ -283,34 +299,34 @@ These rules identify *potential* donors only. They are not a clinical cross-matc
 
 ## 🚀 Quick Start
 
-> Get HemoLink running on your own computer in about ten minutes.
+> Get HemoLink running on your own computer using the steps below.
 
 ### 📋 Before you begin
 
 | ☕ JDK 21 | 🐬 MySQL 8.0.16+ | 📦 Maven |
 |:---:|:---:|:---:|
-| Required | Required and running | Not needed (wrapper included) |
+| Required | Required and running | Installed Maven or a complete Maven Wrapper |
 
 <br>
 
 ### 1️⃣ &nbsp;Clone the repository
 
 ```bash
-git clone https://github.com/<owner>/hemolink-bdfers.git
+git clone https://github.com/TalhaIrfan-dev/hemolink-bdfers.git
 cd hemolink-bdfers
 ```
 
 ### 2️⃣ &nbsp;Create the database
 
-Run the scripts **in this order** (in MySQL Workbench, or with the `mysql` command):
+Run the scripts **in this order** (in MySQL Workbench, or with the `mysql` command in Bash or Command Prompt):
 
 ```bash
-mysql -u root -p < database/database_schema.sql
+mysql -u root -p < database/database_schema.sql                     # fresh install only
 mysql -u root -p hemolink_db < database/003_guidance_and_health_checks.sql
 mysql -u root -p hemolink_db < database/004_request_review_tracking.sql
 mysql -u root -p hemolink_db < database/005_donor_status_history.sql
 mysql -u root -p hemolink_db < database/006_notification_type.sql
-mysql -u root -p hemolink_db < database/007_query_indexes.sql
+mysql -u root -p hemolink_db < database/007_query_indexes.sql         # optional, recommended
 mysql -u root -p hemolink_db < database/seed_dummy_data.sql          # optional demo data
 mysql -u root -p hemolink_db < database/seed_demo_activity.sql       # optional, after the line above
 ```
@@ -343,6 +359,9 @@ spring.datasource.password=YOUR_PASSWORD
 ./mvnw spring-boot:run
 ```
 
+> [!NOTE]
+> The Maven Wrapper requires `.mvn/wrapper/maven-wrapper.properties`. If that file is missing from your copy, use an installed Maven (`mvn spring-boot:run`) or restore the wrapper configuration.
+
 Then open **http://localhost:8080** 🎉
 
 ### 5️⃣ &nbsp;Log in with a demo account
@@ -366,7 +385,7 @@ All seeded accounts use the password **`password`** (fictional data, for develop
 | `Access denied for user 'root'` | The password in `application-local.properties` is wrong |
 | `Schema-validation: missing table/column` | A database script was not applied; run them in the order above |
 | `Unknown database 'hemolink_db'` | Run `database_schema.sql` first |
-| `Communications link failure` | MySQL is not running; start the **MySQL80** service |
+| `Communications link failure` | MySQL is not running; start your MySQL service (the service name may vary) |
 | `Port 8080 was already in use` | Close the other program or change `server.port` in `application.properties` |
 | Build error about the Java version | Install JDK 21 |
 
@@ -383,7 +402,6 @@ All seeded accounts use the password **`password`** (fictional data, for develop
 ```text
 hemolink-bdfers/
 │
-├── .github/
 ├── database/
 ├── docs/
 │   │
@@ -394,7 +412,7 @@ hemolink-bdfers/
 │   │   └── hemolink_SDS.docx
 │   │
 │   ├── Software-Quality-Assurance-Plan/
-│   │   ├── hemolink_SQA_Plan.docx
+│   │   ├── hemolinkd_SQA_Plan.docx
 │   │   ├── Software_Quality_Assurance_Plan.md
 │   │   ├── risk-register.md
 │   │   └── review-records/
@@ -421,7 +439,6 @@ hemolink-bdfers/
 ├── src/
 ├── target/
 ├── README.md
-├── CONTRIBUTING.md
 ├── pom.xml
 └── LICENSE
 ```
@@ -434,7 +451,7 @@ hemolink-bdfers/
 
 ## 📚 Project Documentation
 
-All project documents are organized under the `docs/` directory.
+The repository documents are organized under the `docs/` directory. The final project report (D8) is supplied separately in the submission.
 
 ### 1. Software Requirements Specification
 
@@ -446,7 +463,7 @@ All project documents are organized under the `docs/` directory.
 
 ### 3. Software Quality Assurance Plan
 
-- [Software Quality Assurance Plan (DOCX)](docs/Software-Quality-Assurance-Plan/hemolink_SQA_Plan.docx)
+- [Software Quality Assurance Plan (DOCX)](docs/Software-Quality-Assurance-Plan/hemolinkd_SQA_Plan.docx)
 - [Software Quality Assurance Plan (Markdown)](docs/Software-Quality-Assurance-Plan/Software_Quality_Assurance_Plan.md)
 - [Risk Register](docs/Software-Quality-Assurance-Plan/risk-register.md)
 - [Review Record Template](docs/Software-Quality-Assurance-Plan/review-records/review-record-template.md)
@@ -482,7 +499,7 @@ All project documents are organized under the `docs/` directory.
 | 🏗️ **Design** | Architecture and design reviews |
 | 💻 **Coding** | Coding standards and code reviews |
 | 🔀 **Collaboration** | Feature branches, pull requests and GitHub Issues |
-| 🧪 **Testing** | Test planning and test-case design; unit, integration, system and acceptance testing |
+| 🧪 **Testing** | Test planning and test-case design; unit, application-context, controller/MVC, component integration and manual system testing |
 | 🐞 **Defects** | Identification, classification, tracking and retesting |
 | 📊 **Metrics** | Quality measurement using actual project data |
 
@@ -537,7 +554,7 @@ All project documents are organized under the `docs/` directory.
 
 ## 📌 Project Status
 
-**Current phase:** Implementation and quality evaluation
+**Current phase:** Final academic submission
 
 ```text
 Accounts, roles and security             ▰▰▰▰▰▰▰▰▰▰   ✅ Done
@@ -545,10 +562,24 @@ Donor profiles and availability          ▰▰▰▰▰▰▰▰▰▰   ✅ Do
 Blood requests and tracking              ▰▰▰▰▰▰▰▰▰▰   ✅ Done
 Matching and consent-based sharing       ▰▰▰▰▰▰▰▰▰▰   ✅ Done
 Admin review and donor management        ▰▰▰▰▰▰▰▰▰▰   ✅ Done
-Notifications and dashboards             ▰▰▰▰▰▰▰▰▰▰   ✅ Done
-Automated test suite                     ▰▰▰▱▱▱▱▱▱▱   🚧 In progress
-Test execution, defects and metrics      ▰▰▱▱▱▱▱▱▱▱   🚧 In progress
+Notifications                            ▰▰▰▰▰▰▰▰▰▰   ✅ Done
+Dashboards                               ▰▰▰▰▰▰▰▰▰▰   ⚠️ Known chart defects
+Automated test suite                     ▰▰▰▰▰▰▰▰▰▰   ✅ 122/122 passed
+Test execution, defects and metrics      ▰▰▰▰▰▰▰▰▰▰   ✅ Done within submitted scope
 ```
+
+| Quality metric | Recorded result |
+|---|---:|
+| Automated test pass rate | 122/122 (100%) |
+| Requirements-to-test mapping | 29/29 (100%) |
+| Manual system scenarios | 10 team-reported non-chart workflows passed; ST-10 is partial when charts are included |
+| Application defects | 1 reported resolved; 2 deferred / Won't Fix |
+
+> [!NOTE]
+> The final automated run on 29 November 2026 covered 24 classes (60 unit tests, 1 application-context test, 47 controller/MVC tests and 14 integration tests), with zero failures, errors or skipped tests. See the [Test Execution Report](docs/testing/Test-Execution-and-Defect-Report/test-execution-report.md) and [Defect Report](docs/testing/Test-Execution-and-Defect-Report/defect-report.md).
+
+> [!IMPORTANT]
+> The project is complete within the submitted academic scope. Formal UAT, performance, responsive and cross-browser verification, comprehensive security checks and real MySQL/JPA integration testing were not fully performed due to time constraints. The integration tests cover selected component workflows, not full database integration. Requirements mapping does not mean every requirement passed. The administrator and requester dashboard chart defects are deferred; the Critical request timeline defect is reported resolved, with separate retest evidence not confirmed.
 
 <br>
 
@@ -599,7 +630,7 @@ Test execution, defects and metrics      ▰▰▱▱▱▱▱▱▱▱   🚧 I
 | 🔍 | Open a **pull request** and ask a teammate to review it |
 | 🐞 | Track tasks and defects in **GitHub Issues** using the issue templates |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow.
+These are the collaboration practices defined in the project’s quality assurance plan.
 
 <br>
 
