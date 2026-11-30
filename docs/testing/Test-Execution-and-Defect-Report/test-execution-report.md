@@ -247,15 +247,15 @@ User confirmed: admin request filtering/pagination, approve/reject/close actions
 
 ## 5. Screenshot and Test Evidence Register
 
-Store evidence under `docs/testing/evidence/`. Use exact filenames. The full-suite screenshot `AUTO-E04.png` is included with this document package. The remaining automated and ST-01 to ST-10 screenshots have been assigned to a teammate for collection and will be added when received; they are not represented as already attached.
+Store evidence under `docs/testing/evidence/`. Use exact filenames. The full-suite screenshot `AUTO-E04.png` is included with this document package. The remaining automated and ST-01 to ST-10 screenshots have been added also.
 
 ### 5.1 Automated Evidence
 
 | Evidence ID | Filename | Evidence required | Status |
 |---|---|---|---|
-| AUTO-E01 | `AUTO-E01.png` | Final unit/application-context test output: 61 passed, 0 failures, 0 errors. | Pending upload |
-| AUTO-E02 | `AUTO-E02.png` | Per-class summary for the six unit/application-context test classes. | Pending upload |
-| AUTO-E03 | `AUTO-E03.png` | Final eight-class controller batch: 28 passed, 0 failures, 0 errors. | Pending upload |
+| AUTO-E01 | `AUTO-E01.png` | Final unit/application-context test output: 61 passed, 0 failures, 0 errors. | uploaded |
+| AUTO-E02 | `AUTO-E02.png` | Per-class summary for the six unit/application-context test classes. | uploaded |
+| AUTO-E03 | `AUTO-E03.png` | Final eight-class controller batch: 28 passed, 0 failures, 0 errors. | uploaded |
 | AUTO-E04 | `AUTO-E04.png` | Final full-suite output: 122 passed, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS. | Included in this package |
 
 
@@ -263,54 +263,54 @@ Store evidence under `docs/testing/evidence/`. Use exact filenames. The full-sui
 
 | Evidence ID | Filename | Evidence required | Status |
 |---|---|---|---|
-| ST01-E01 | `ST01-E01.png` | Critical request submission/confirmation. | Pending upload |
-| ST01-E02 | `ST01-E02.png` | Critical request status. | Pending upload |
-| ST01-E03 | `ST01-E03.png` | Immediate anonymous matching results. | Pending upload |
-| ST01-E04 | `ST01-E04.png` | Donor in-app notification for Critical request. | Pending upload |
-| ST02-E01 | `ST02-E01.png` | Normal request submission. | Pending upload |
-| ST02-E02 | `ST02-E02.png` | Initial Pending status. | Pending upload |
-| ST02-E03 | `ST02-E03.png` | No matching while Pending. | Pending upload |
-| ST02-E04 | `ST02-E04.png` | No donor notification while Pending, if the UI can evidence it. | Pending upload |
-| ST02-E05 | `ST02-E05.png` | Admin approval / Approved status. | Pending upload |
-| ST02-E06 | `ST02-E06.png` | Matching after approval. | Pending upload |
-| ST02-E07 | `ST02-E07.png` | Donor notification after approval. | Pending upload |
-| ST03-E01 | `ST03-E01.png` | Health-check form. | Pending upload |
-| ST03-E02 | `ST03-E02.png` | Not Advised guidance. | Pending upload |
-| ST03-E03 | `ST03-E03.png` | Acknowledgement and continue action. | Pending upload |
-| ST03-E04 | `ST03-E04.png` | Accepted donor response. | Pending upload |
-| ST03-E05 | `ST03-E05.png` | Declined donor response. | Pending upload |
-| ST03-E06 | `ST03-E06.png` | Duplicate response prevention. | Pending upload |
-| ST04-E01 | `ST04-E01.png` | Requester view before consent; contact hidden. | Pending upload |
-| ST04-E02 | `ST04-E02.png` | Donor explicit consent action. | Pending upload |
-| ST04-E03 | `ST04-E03.png` | Requester view after consent; permitted contact visible. | Pending upload |
-| ST04-E04 | `ST04-E04.png` | Another requester blocked from accessing request. | Pending upload |
-| ST04-E05 | `ST04-E05.png` | Requester-visible details showing no private health information. | Pending upload |
-| ST05-E01 | `ST05-E01.png` | Completed donation outcome with date and units. | Pending upload |
-| ST05-E02 | `ST05-E02.png` | Not Occurred outcome. | Pending upload |
-| ST05-E03 | `ST05-E03.png` | Duplicate/excessive-units validation. | Pending upload |
-| ST05-E04 | `ST05-E04.png` | Request Fulfilled after required units reached. | Pending upload |
-| ST06-E01 | `ST06-E01.png` | Admin closure with reason. | Pending upload |
-| ST06-E02 | `ST06-E02.png` | Closed/final status displayed. | Pending upload |
-| ST06-E03 | `ST06-E03.png` | Donor response/donation update blocked after closure. | Pending upload |
-| ST07-E01 | `ST07-E01.png` | Donor deactivation with reason. | Pending upload |
-| ST07-E02 | `ST07-E02.png` | Deactivated donor excluded from matching / response blocked. | Pending upload |
-| ST07-E03 | `ST07-E03.png` | Donor reactivation. | Pending upload |
-| ST07-E04 | `ST07-E04.png` | Activation/deactivation history. | Pending upload |
-| ST08-E01 | `ST08-E01.png` | Recipient notification list. | Pending upload |
-| ST08-E02 | `ST08-E02.png` | Unread notification and unread count. | Pending upload |
-| ST08-E03 | `ST08-E03.png` | Opened notification marked read and navigation. | Pending upload |
-| ST08-E04 | `ST08-E04.png` | Mark all as read. | Pending upload |
-| ST08-E05 | `ST08-E05.png` | Notification content without private health information. | Pending upload |
-| ST09-E01 | `ST09-E01.png` | Profile update and read-only login email. | Pending upload |
-| ST09-E02 | `ST09-E02.png` | Password change confirmation (do not show password). | Pending upload |
-| ST09-E03 | `ST09-E03.png` | Own requester dashboard records. | Pending upload |
-| ST09-E04 | `ST09-E04.png` | Own donor dashboard records. | Pending upload |
-| ST09-E05 | `ST09-E05.png` | Unauthorized attempt to modify another account blocked. | Pending upload |
-| ST10-E01 | `ST10-E01.png` | Admin dashboard summary. | Pending upload |
-| ST10-E02 | `ST10-E02.png` | Request filtering and pagination. | Pending upload |
-| ST10-E03 | `ST10-E03.png` | Admin decision with reason. | Pending upload |
-| ST10-E04 | `ST10-E04.png` | Regular user denied admin-only access. | Pending upload |
-| ST10-E05 | `ST10-E05.png` | Critical and Pending Normal queues. | Pending upload |
+| ST01-E01 | `ST01-E01.png` | Critical request submission/confirmation. | uploaded |
+| ST01-E02 | `ST01-E02.png` | Critical request status. | uploaded |
+| ST01-E03 | `ST01-E03.png` | Immediate anonymous matching results. |  uploaded |
+| ST01-E04 | `ST01-E04.png` | Donor in-app notification for Critical request. | uploaded |
+| ST02-E01 | `ST02-E01.png` | Normal request submission. | uploaded |
+| ST02-E02 | `ST02-E02.png` | Initial Pending status. | uploaded |
+| ST02-E03 | `ST02-E03.png` | No matching while Pending. | uploaded |
+| ST02-E04 | `ST02-E04.png` | No donor notification while Pending, if the UI can evidence it. | uploaded |
+| ST02-E05 | `ST02-E05.png` | Admin approval / Approved status. | uploaded |
+| ST02-E06 | `ST02-E06.png` | Matching after approval. | uploaded |
+| ST02-E07 | `ST02-E07.png` | Donor notification after approval. | uploaded |
+| ST03-E01 | `ST03-E01.png` | Health-check form. | uploaded |
+| ST03-E02 | `ST03-E02.png` | Not Advised guidance. | uploaded |
+| ST03-E03 | `ST03-E03.png` | Acknowledgement and continue action. | uploaded |
+| ST03-E04 | `ST03-E04.png` | Accepted donor response. | uploaded |
+| ST03-E05 | `ST03-E05.png` | Declined donor response. | uploaded |
+| ST03-E06 | `ST03-E06.png` | Duplicate response prevention. | uploaded |
+| ST04-E01 | `ST04-E01.png` | Requester view before consent; contact hidden. | uploaded |
+| ST04-E02 | `ST04-E02.png` | Donor explicit consent action. | uploaded |
+| ST04-E03 | `ST04-E03.png` | Requester view after consent; permitted contact visible. | uploaded |
+| ST04-E04 | `ST04-E04.png` | Another requester blocked from accessing request. | uploaded |
+| ST04-E05 | `ST04-E05.png` | Requester-visible details showing no private health information. | uploaded |
+| ST05-E01 | `ST05-E01.png` | Completed donation outcome with date and units. | uploaded |
+| ST05-E02 | `ST05-E02.png` | Not Occurred outcome. | uploaded |
+| ST05-E03 | `ST05-E03.png` | Duplicate/excessive-units validation. | uploaded |
+| ST05-E04 | `ST05-E04.png` | Request Fulfilled after required units reached. | uploaded |
+| ST06-E01 | `ST06-E01.png` | Admin closure with reason. | uploaded |
+| ST06-E02 | `ST06-E02.png` | Closed/final status displayed. | uploaded |
+| ST06-E03 | `ST06-E03.png` | Donor response/donation update blocked after closure. | uploaded |
+| ST07-E01 | `ST07-E01.png` | Donor deactivation with reason. | uploaded |
+| ST07-E02 | `ST07-E02.png` | Deactivated donor excluded from matching / response blocked. | uploaded |
+| ST07-E03 | `ST07-E03.png` | Donor reactivation. | uploaded |
+| ST07-E04 | `ST07-E04.png` | Activation/deactivation history. | uploaded |
+| ST08-E01 | `ST08-E01.png` | Recipient notification list. | uploaded |
+| ST08-E02 | `ST08-E02.png` | Unread notification and unread count. | uploaded |
+| ST08-E03 | `ST08-E03.png` | Opened notification marked read and navigation. | uploaded |
+| ST08-E04 | `ST08-E04.png` | Mark all as read. | uploaded |
+| ST08-E05 | `ST08-E05.png` | Notification content without private health information. | uploaded |
+| ST09-E01 | `ST09-E01.png` | Profile update and read-only login email. | uploaded |
+| ST09-E02 | `ST09-E02.png` | Password change confirmation (do not show password). | uploaded |
+| ST09-E03 | `ST09-E03.png` | Own requester dashboard records. | uploaded |
+| ST09-E04 | `ST09-E04.png` | Own donor dashboard records. | uploaded |
+| ST09-E05 | `ST09-E05.png` | Unauthorized attempt to modify another account blocked. | uploaded |
+| ST10-E01 | `ST10-E01.png` | Admin dashboard summary. | uploaded |
+| ST10-E02 | `ST10-E02.png` | Request filtering and pagination. | uploaded |
+| ST10-E03 | `ST10-E03.png` | Admin decision with reason. | uploaded |
+| ST10-E04 | `ST10-E04.png` | Regular user denied admin-only access. | uploaded |
+| ST10-E05 | `ST10-E05.png` | Critical and Pending Normal queues. | uploaded |
 
 ### 5.3 Evidence Handling Rules
 - Capture genuine application/terminal output; do not fabricate or edit results.
